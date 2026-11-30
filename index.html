@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="belle-ver" content="20261130200231">
+<meta name="belle-ver" content="20261130200626">
 <title>Agenda Social Belle</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#A11176">
@@ -14,10 +14,10 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>try{var t=localStorage.getItem('belle_theme');if(t)document.documentElement.dataset.theme=t;}catch(_){}</script>
-<script src="config.js?v=20261130200231"></script>
+<script src="config.js?v=20261130200626"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=20261130200231"></script>
-<script src="respostas.js?v=20261130200231"></script>
+<script src="shim.js?v=20261130200626"></script>
+<script src="respostas.js?v=20261130200626"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Open+Sans:wght@400;600&display=swap">
 <style>
@@ -1214,13 +1214,15 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
     const l=it.kind==='feed'?feedOn(it.date):storiesOn(it.date).filter(x=>x.kind===it.kind);
     return l.slice().sort((a,b)=>(a.rowIdx||0)-(b.rowIdx||0)||(a.n||0)-(b.n||0));
   }
-  /* Horário sugerido pelas métricas de IG e Facebook (30/11/2026): horários ativos do Business Suite + histórico de alcance.
+  /* Horário sugerido: pico de seguidores online do Instagram por dia da semana (instagram/audiencia.json, 30 dias até 28/11/2026)
+     e horários ativos do Business Suite (Facebook). Story de arte única no segundo pico do dia (13h).
      Ordem: horário da Kaká na planilha (stories) > coluna "Horário sugerido" da planilha > regra por dia e formato. */
   const hhmm=t=>{ const m=String(t||'').match(/^(\d{1,2})(?::|h)(\d{2})?/i); return m?pad(+m[1])+':'+(m[2]||'00'):''; };
   function horaRegra(it){
     if(it.kind==='destaque') return '';
-    if(it.kind==='feed'){ if(/reels|v[ií]deo/i.test(it.formato||'')) return '20:00'; const wd=fromIso(it.date).getDay(); return wd===0?'22:00':wd===6?'10:00':'21:00'; }
-    return it.seq?'20:00':'09:00';
+    const pico=['20:00','21:00','21:00','20:00','19:00','19:00','20:00'][fromIso(it.date).getDay()]; /* dom, seg, ter, qua, qui, sex, sáb */
+    if(it.kind==='feed') return pico;
+    return it.seq?pico:'13:00';
   }
   function suggestHora(it){
     if(it.kind!=='feed'){ const ph=stPlanHora(it.planHora); if(ph) return ph; }
@@ -1232,8 +1234,8 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
   async function horaAuto(){
     if(horaAutoBusy||!dbReady||!loaded||RO()) return; horaAutoBusy=true;
     try{
-      const t=todayIso(), list=feed.concat(stories).filter(x=>x.date>=t&&x.kind!=='destaque'&&statusOf(x)!=='Publicado'&&!M(x.id).hora&&!M(x.id).horaAuto);
-      let n=0; for(const x of list){ const h=suggestHora(x); if(!h) continue; await saveItem(x.id,{hora:h,horaAuto:h},true); n++; }
+      const t=todayIso(), list=feed.concat(stories).filter(x=>x.date>=t&&x.kind!=='destaque'&&statusOf(x)!=='Publicado'&&(!M(x.id).hora&&!M(x.id).horaAuto||M(x.id).horaAuto&&M(x.id).hora===M(x.id).horaAuto&&!alarmOk(x)));
+      let n=0; for(const x of list){ const h=suggestHora(x); if(!h||h===M(x.id).hora) continue; await saveItem(x.id,{hora:h,horaAuto:h},true); n++; }
       if(n){ renderAll(); toast(n===1?'1 publicação ganhou o horário sugerido':n+' publicações ganharam o horário sugerido'); }
     }catch(_){ }
     finally{ horaAutoBusy=false; }
@@ -2777,7 +2779,7 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
     h+='<div class="blk" id="blk-hora"><h4>Horário e alarme</h4><div class="hgrid">'
       +'<label class="f" for="f-hora">Horário<input class="in" id="f-hora" type="time" value="'+esc(m.hora||'')+'"><span class="hsug edonly">'+['12:00','18:00','19:00','20:00'].map(x=>'<button type="button" class="'+(x==='18:00'?'pk':'')+(m.hora===x?' on':'')+'" data-act="hsug" data-h="'+x+'">'+x.replace(':00','h')+'</button>').join('')+'</span></label>'
       +'<label class="f" for="f-meta">Agendamento<select class="in" id="f-meta">'+mo('nao','Ainda não agendado')+mo('ag','Agendado no Meta')+mo('agig','Agendado no Instagram')+mo('manual','Postado manual')+mo('pub','Já publicado')+'</select></label></div>'
-      +(m.hora&&m.horaAuto===m.hora&&st!=='Publicado'?'<p class="hint">Horário sugerido pelas métricas do Instagram e do Facebook. Pode trocar à vontade.</p>':'')
+      +(m.hora&&m.horaAuto===m.hora&&st!=='Publicado'?'<p class="hint">Horário sugerido pelo pico de seguidores online neste dia da semana. Pode trocar à vontade.</p>':'')
       +(sg&&sg!==m.hora&&st!=='Publicado'?'<p class="hint">Sugestão pelas métricas: <button class="linkbtn" data-act="sugg" data-h="'+sg+'">usar '+sg+'</button></p>':'')
       +'<div style="margin-top:12px">'+al+'</div>'
       +(m.hora&&alOn&&needAlarm(it)?'<p class="hint">Se preferir, <a id="gcal" data-act="alarm" target="_blank" rel="noopener" href="'+esc(gcalUrl(it,m.hora))+'">crie o alarme manualmente</a>.</p>':'')+'</div>';

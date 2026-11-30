@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T08:20:19-03:00",
+  "generated_at": "2026-11-30T13:20:15-03:00",
   "customer_id": "5616239123",
   "currency": "BRL",
   "period": {
@@ -19,26 +19,26 @@
       "name": "[PMAX][LEADS] Belle - Cadastro no trial",
       "status": "ENABLED",
       "channel": "PERFORMANCE_MAX",
-      "budget_daily": 162.0,
+      "budget_daily": 194.4,
       "budget_resource": "customers/5616239123/campaignBudgets/14650649218",
       "budget_shared": false,
-      "impressions": 22014,
-      "clicks": 3424,
-      "spend": 4098.32,
+      "impressions": 22013,
+      "clicks": 3423,
+      "spend": 4097.95,
       "conversions": 247.7,
       "conversion_value": 0.0,
       "conversions_todas": 247.7,
       "conversion_value_todas": 0.0,
-      "cpa": 16.55,
+      "cpa": 16.54,
       "decide": "SCALE",
-      "decide_reason": "CPA 16.55 <= scale_at 60"
+      "decide_reason": "CPA 16.54 <= scale_at 60"
     },
     {
       "id": "22808230053",
       "name": "[PMAX][TRAFEGO] Conheça o Belle Software (topo de funil)",
       "status": "ENABLED",
       "channel": "PERFORMANCE_MAX",
-      "budget_daily": 129.6,
+      "budget_daily": 155.52,
       "budget_resource": "customers/5616239123/campaignBudgets/14768243741",
       "budget_shared": false,
       "impressions": 22065,
@@ -57,7 +57,7 @@
       "name": "[SEARCH][TRAFEGO] Branding Belle",
       "status": "ENABLED",
       "channel": "SEARCH",
-      "budget_daily": 128.4,
+      "budget_daily": 154.08,
       "budget_resource": "customers/5616239123/campaignBudgets/13936392922",
       "budget_shared": false,
       "impressions": 18731,
@@ -865,9 +865,9 @@
     }
   ],
   "totals": {
-    "spend": 18356.18,
-    "impressions": 98680,
-    "clicks": 13802,
+    "spend": 18355.81,
+    "impressions": 98679,
+    "clicks": 13801,
     "conversions": 526.9
   },
   "kpi": {

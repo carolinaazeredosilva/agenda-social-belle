@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="belle-ver" content="20261127122537">
+<meta name="belle-ver" content="20261130200231">
 <title>Agenda Social Belle</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#A11176">
@@ -14,10 +14,10 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>try{var t=localStorage.getItem('belle_theme');if(t)document.documentElement.dataset.theme=t;}catch(_){}</script>
-<script src="config.js?v=20261127122537"></script>
+<script src="config.js?v=20261130200231"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=20261127122537"></script>
-<script src="respostas.js?v=20261127122537"></script>
+<script src="shim.js?v=20261130200231"></script>
+<script src="respostas.js?v=20261130200231"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Open+Sans:wght@400;600&display=swap">
 <style>
@@ -987,7 +987,7 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
       esp:colIndex(head,h=>h.startsWith('especialidade')), tema:colIndex(head,h=>h==='tema'), pilar:colIndex(head,h=>h==='pilar'),
       ig:colIndex(head,h=>h==='ig'), fb:colIndex(head,h=>h==='fb'), tt:colIndex(head,h=>h==='tiktok'), yt:colIndex(head,h=>h.startsWith('yt')), li:colIndex(head,h=>h==='linkedin'),
       gancho:colIndex(head,h=>h.startsWith('gancho')), roteiro:colIndex(head,h=>h.startsWith('roteiro')), legenda:colIndex(head,h=>h.startsWith('legenda')),
-      cta:colIndex(head,h=>h==='cta')
+      cta:colIndex(head,h=>h==='cta'), sug:colIndex(head,h=>h.startsWith('horario sug'))
     };
     const g=(r,i)=>i>=0&&r[i]!=null?String(r[i]):'';
     const perDate={}; const out=[];
@@ -997,7 +997,7 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
       const redes=[]; [['Instagram',c.ig],['Facebook',c.fb],['TikTok',c.tt],['YT Shorts',c.yt],['LinkedIn',c.li]].forEach(p=>{ if(norm(g(r,p[1]))==='x') redes.push(p[0]); });
       const st=normStatus(g(r,c.status));
       out.push({id:'f_'+d+'_'+ord,kind:'feed',date:d,sheetStatus:st,formato:g(r,c.formato),esp:g(r,c.esp),tema:g(r,c.tema)||g(r,c.esp),pilar:g(r,c.pilar),
-        redes,gancho:g(r,c.gancho),roteiro:g(r,c.roteiro),legenda:g(r,c.legenda),cta:g(r,c.cta)});
+        redes,gancho:g(r,c.gancho),roteiro:g(r,c.roteiro),legenda:g(r,c.legenda),cta:g(r,c.cta),sugHora:g(r,c.sug)});
     }
     return out;
   }
@@ -1020,7 +1020,7 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
   }
   /* Aba Stories: uma linha por story. Colunas lidas pelo nome do cabeçalho (a ordem não importa):
      Data · Horário · Sequência · Ordem ("Único" ou "2 de 5") · O que é · Copy · Interação / figurinha · Pilar · Onde postar · Salvar no destaque · Status · Observações */
-  const ST_COLS={data:h=>h==='data',hora:h=>h.startsWith('horario')||h==='hora',seq:h=>h.startsWith('sequencia'),ordem:h=>h==='ordem',
+  const ST_COLS={data:h=>h==='data',hora:h=>(h.startsWith('horario')&&h.indexOf('sug')<0)||h==='hora',sug:h=>h.startsWith('horario sug'),seq:h=>h.startsWith('sequencia'),ordem:h=>h==='ordem',
     tipo:h=>h==='o que e'||h==='tipo',copy:h=>h==='copy'||h.startsWith('conteudo'),inter:h=>h.startsWith('interacao'),pilar:h=>h==='pilar',
     onde:h=>h.startsWith('onde'),dest:h=>h.startsWith('salvar'),status:h=>h==='status',obs:h=>h.startsWith('observ')};
   const ST_REQ=[['data','Data'],['copy','Copy'],['status','Status']];
@@ -1043,7 +1043,7 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
       const seq=g(r,c.seq), ord=g(r,c.ordem), om=ord.match(/(\d+)\s*(?:de|\/)\s*(\d+)/i), tipo=g(r,c.tipo), dest=g(r,c.dest).replace(/^[-—–\s]+$/,'');
       const it={kind:/destaque/i.test(tipo)?'destaque':'story',date:d,ri:k,rowIdx,seq,seqSlug:stSlug(seq),n:om?+om[1]:1,of:om?+om[2]:1,tipo,
         copy:g(r,c.copy),sticker:g(r,c.inter).replace(/^[-—–\s]+$/,''),pilar:g(r,c.pilar),onde:g(r,c.onde),destaque:dest,sheetStatus:normStatus(g(r,c.status)),
-        obs:g(r,c.obs),planHora:g(r,c.hora),share:/compartilh/i.test(tipo),lab:false,rowNote:''};
+        obs:g(r,c.obs),planHora:g(r,c.hora),sugHora:g(r,c.sug),share:/compartilh/i.test(tipo),lab:false,rowNote:''};
       const fk=d+'|'+it.seqSlug; if(seq){ if(!first[fk]) first[fk]=it; else if(first[fk].obs&&first[fk].obs!==it.obs) it.seqObs=first[fk].obs; }
       out.push(it);
     }
@@ -1140,7 +1140,7 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
     }catch(e){
       loadErr=e&&e.code?e:{code:'upstream_error',message:String(e&&e.message||e)};
     }
-    loaded=true; setBusy(false); renderAll(); stMigrate(); impKick(); stCatchUp();
+    loaded=true; setBusy(false); renderAll(); stMigrate(); impKick(); stCatchUp(); horaAuto();
   }
   function setBusy(on){ const b=$('#btn-refresh'); b.classList.toggle('spin',!!on); }
 
@@ -1214,11 +1214,29 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
     const l=it.kind==='feed'?feedOn(it.date):storiesOn(it.date).filter(x=>x.kind===it.kind);
     return l.slice().sort((a,b)=>(a.rowIdx||0)-(b.rowIdx||0)||(a.n||0)-(b.n||0));
   }
-  function suggestHora(it){
-    if(it.kind==='feed') return norm(it.formato).indexOf('reels')>=0?'18:30':'12:00';
-    const ph=stPlanHora(it.planHora); if(ph) return ph;
+  /* Horário sugerido pelas métricas de IG e Facebook (30/11/2026): horários ativos do Business Suite + histórico de alcance.
+     Ordem: horário da Kaká na planilha (stories) > coluna "Horário sugerido" da planilha > regra por dia e formato. */
+  const hhmm=t=>{ const m=String(t||'').match(/^(\d{1,2})(?::|h)(\d{2})?/i); return m?pad(+m[1])+':'+(m[2]||'00'):''; };
+  function horaRegra(it){
     if(it.kind==='destaque') return '';
-    const t=12*60+(it.rowIdx||0)*30; return pad(Math.floor(t/60)%24)+':'+pad(t%60);
+    if(it.kind==='feed'){ if(/reels|v[ií]deo/i.test(it.formato||'')) return '20:00'; const wd=fromIso(it.date).getDay(); return wd===0?'22:00':wd===6?'10:00':'21:00'; }
+    return it.seq?'20:00':'09:00';
+  }
+  function suggestHora(it){
+    if(it.kind!=='feed'){ const ph=stPlanHora(it.planHora); if(ph) return ph; }
+    if(it.kind==='destaque') return '';
+    return hhmm(it.sugHora)||horaRegra(it);
+  }
+  /* Preenche o horário sugerido no app em tudo que ainda vai sair e está sem horário (uma vez por item: se apagar, não volta) */
+  let horaAutoBusy=false;
+  async function horaAuto(){
+    if(horaAutoBusy||!dbReady||!loaded||RO()) return; horaAutoBusy=true;
+    try{
+      const t=todayIso(), list=feed.concat(stories).filter(x=>x.date>=t&&x.kind!=='destaque'&&statusOf(x)!=='Publicado'&&!M(x.id).hora&&!M(x.id).horaAuto);
+      let n=0; for(const x of list){ const h=suggestHora(x); if(!h) continue; await saveItem(x.id,{hora:h,horaAuto:h},true); n++; }
+      if(n){ renderAll(); toast(n===1?'1 publicação ganhou o horário sugerido':n+' publicações ganharam o horário sugerido'); }
+    }catch(_){ }
+    finally{ horaAutoBusy=false; }
   }
   function evOf(it,hora){
     const p=hora.split(':').map(Number); const e0=fromIso(it.date); e0.setHours(p[0],p[1]+15,0,0);
@@ -2759,7 +2777,8 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
     h+='<div class="blk" id="blk-hora"><h4>Horário e alarme</h4><div class="hgrid">'
       +'<label class="f" for="f-hora">Horário<input class="in" id="f-hora" type="time" value="'+esc(m.hora||'')+'"><span class="hsug edonly">'+['12:00','18:00','19:00','20:00'].map(x=>'<button type="button" class="'+(x==='18:00'?'pk':'')+(m.hora===x?' on':'')+'" data-act="hsug" data-h="'+x+'">'+x.replace(':00','h')+'</button>').join('')+'</span></label>'
       +'<label class="f" for="f-meta">Agendamento<select class="in" id="f-meta">'+mo('nao','Ainda não agendado')+mo('ag','Agendado no Meta')+mo('agig','Agendado no Instagram')+mo('manual','Postado manual')+mo('pub','Já publicado')+'</select></label></div>'
-      +(sg&&sg!==m.hora&&st!=='Publicado'?'<p class="hint">Sugestão para este tipo de post: <button class="linkbtn" data-act="sugg" data-h="'+sg+'">usar '+sg+'</button></p>':'')
+      +(m.hora&&m.horaAuto===m.hora&&st!=='Publicado'?'<p class="hint">Horário sugerido pelas métricas do Instagram e do Facebook. Pode trocar à vontade.</p>':'')
+      +(sg&&sg!==m.hora&&st!=='Publicado'?'<p class="hint">Sugestão pelas métricas: <button class="linkbtn" data-act="sugg" data-h="'+sg+'">usar '+sg+'</button></p>':'')
       +'<div style="margin-top:12px">'+al+'</div>'
       +(m.hora&&alOn&&needAlarm(it)?'<p class="hint">Se preferir, <a id="gcal" data-act="alarm" target="_blank" rel="noopener" href="'+esc(gcalUrl(it,m.hora))+'">crie o alarme manualmente</a>.</p>':'')+'</div>';
     // checklist
@@ -3095,7 +3114,7 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
       try{ db.collection('itens').onSnapshot(snap=>{
         const next=new Map(); snap.docs.forEach(d=>{ next.set(d.id,d.data()||{}); });
         queues.forEach((_,id)=>{ if(next.has(id)&&meta.has(id)&&timers.has(id)) next.set(id,meta.get(id)); });
-        meta=next; dbReady=true; renderAll(); stMigrate(); impKick(); stCatchUp();
+        meta=next; dbReady=true; renderAll(); stMigrate(); impKick(); stCatchUp(); horaAuto();
       },()=>{ toast('Não consegui sincronizar os checklists'); }); }catch(_){}
     }
     load();

@@ -219,6 +219,59 @@ def posts(ig, desde):
             return out
 
 
+def audiencia(ig, hoje):
+    """Seguidores online por hora (Instagram e, se o token alcançar, página do Facebook) nos últimos 30 dias.
+    A Meta devolve as horas no fuso do Pacífico; guardamos cru e o offset para converter para Brasília."""
+    out = {'gerado_em': datetime.now(BRT).isoformat(timespec='minutes'), 'fuso_meta': 'America/Los_Angeles',
+           'instagram': [], 'facebook': [], 'avisos': []}
+    for i in range(30, 0, -1):
+        ini = hoje - timedelta(days=i)
+        try:
+            d = get(ig + '/insights', metric='online_followers', period='lifetime',
+                    since=int(ini.timestamp()), until=int((ini + timedelta(days=1)).timestamp()))
+            for m in d.get('data', []):
+                for v in m.get('values', []):
+                    if v.get('value'):
+                        out['instagram'].append({'end_time': v.get('end_time'), 'horas': v['value']})
+        except ApiErro as e:
+            out['avisos'].append('IG online_followers %s: %s' % (ini.date(), e))
+    try:
+        pags = get('me/accounts', fields='id,name,access_token,instagram_business_account', limit=100).get('data', [])
+        pag = next((p for p in pags if (p.get('instagram_business_account') or {}).get('id') == ig), pags[0] if pags else None)
+        if not pag:
+            out['avisos'].append('Facebook: o token não enxerga nenhuma página')
+        else:
+            out['facebook_pagina'] = pag.get('name')
+            ptok = pag.get('access_token') or TOKEN
+            for met in ('page_fans_online', 'page_fans_online_per_day'):
+                try:
+                    url = API + '/' + pag['id'] + '/insights?' + urllib.parse.urlencode({
+                        'metric': met, 'period': 'day', 'since': int((hoje - timedelta(days=30)).timestamp()),
+                        'until': int(hoje.timestamp()), 'access_token': ptok})
+                    with urllib.request.urlopen(url, timeout=40) as r:
+                        d = json.load(r)
+                    for m in d.get('data', []):
+                        for v in m.get('values', []):
+                            out['facebook'].append({'metrica': met, 'end_time': v.get('end_time'), 'valor': v.get('value')})
+                except urllib.error.HTTPError as e:
+                    try:
+                        msg = json.load(e).get('error', {}).get('message')
+                    except Exception:
+                        msg = e.code
+                    out['avisos'].append('Facebook %s: %s' % (met, msg))
+            try:
+                url = API + '/' + pag['id'] + '/posts?' + urllib.parse.urlencode({
+                    'fields': 'created_time,message,insights.metric(post_impressions_unique)', 'limit': 50,
+                    'access_token': ptok})
+                with urllib.request.urlopen(url, timeout=40) as r:
+                    out['facebook_posts'] = json.load(r).get('data', [])
+            except urllib.error.HTTPError as e:
+                out['avisos'].append('Facebook posts: erro %s' % e.code)
+    except ApiErro as e:
+        out['avisos'].append('Facebook: %s' % e)
+    gravar('audiencia.json', out)
+
+
 def main():
     agora = datetime.now(BRT)
     if not TOKEN:
@@ -254,6 +307,11 @@ def main():
     st, vivos = stories(ig, agora)
     corte = (hoje - timedelta(days=60)).date().isoformat()
     ps = posts(ig, corte)
+
+    try:
+        audiencia(ig, hoje)
+    except Exception as e:
+        avisos.append('audiencia: %s' % e)
 
     gravar('metricas.json', {
         'generated_at': agora.isoformat(timespec='seconds'),

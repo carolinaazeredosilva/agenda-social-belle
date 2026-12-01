@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="belle-ver" content="20261201170126">
+<meta name="belle-ver" content="20261201171133">
 <title>Agenda Social Belle</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#A11176">
@@ -14,10 +14,10 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>try{var t=localStorage.getItem('belle_theme');if(t)document.documentElement.dataset.theme=t;}catch(_){}</script>
-<script src="config.js?v=20261201170126"></script>
+<script src="config.js?v=20261201171133"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=20261201170126"></script>
-<script src="respostas.js?v=20261201170126"></script>
+<script src="shim.js?v=20261201171133"></script>
+<script src="respostas.js?v=20261201171133"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Open+Sans:wght@400;600&display=swap">
 <style>
@@ -1306,7 +1306,7 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
       +STATUSES.map(s=>'<option value="'+esc(s)+'"'+(s===st?' selected':'')+'>'+esc(s)+'</option>').join('')+'</select></span>';
   }
   function cardHTML(it){
-    const m=M(it.id), st=statusOf(it), done=st==='Publicado';
+    const m=M(it.id), st=statusOf(it), done=st==='Publicado', byStatus=st==='Agendado'||st==='Publicado';
     const stk=stickersOf(it.sticker);
     const main=it.kind==='feed'?(it.gancho||it.tema||'Sem título'):(it.copy||it.sticker||'Sem texto');
     const head=it.kind==='feed'?esc(it.formato||'Feed')+' · '+esc(it.tema||''):esc(stHead(it));
@@ -1316,7 +1316,7 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
     if(impUpd.has(it.id)) chips.push('<span class="chip upd" title="A arte mudou na pasta. Abra para recarregar.">'+ic.refresh+'arte nova</span>');
     if(artIds(it).length) chips.push('<span class="chip">'+ic.img+artIds(it).length+'</span>'); else if(m.semArte) chips.push('<span class="chip">'+ic.swap+'repost</span>');
     return '<div class="card'+(it.kind==='story'?' st':'')+'" style="cursor:pointer" role="button" tabindex="0" data-act="open" data-id="'+esc(it.id)+'">'
-      +'<button class="ck" data-act="done" data-id="'+esc(it.id)+'" aria-pressed="'+(!!m.feito)+'" aria-label="'+(m.feito?'Desmarcar como pronto':'Marcar como pronto')+'" title="'+(m.feito?'Pronto ✓ (toque para desmarcar)':'Marcar como pronto')+'">'+ic.check+'</button>'
+      +'<button class="ck" data-act="done" data-id="'+esc(it.id)+'" aria-pressed="'+(!!m.feito||byStatus)+'" aria-label="'+(m.feito?'Desmarcar como pronto':byStatus?st:'Marcar como pronto')+'" title="'+(m.feito?'Pronto ✓ (toque para desmarcar)':byStatus?st+' ✓':'Marcar como pronto')+'">'+ic.check+'</button>'
       +'<div class="main"><div class="t">'+head+' '+selHTML(it,st)+'</div><div class="x">'+esc(main)+'</div><div class="chips">'+chips.join('')+'</div></div>'
       +(it.kind==='story'?'<span class="grip" data-act="grip" title="Segure e arraste para mudar a ordem" aria-label="Arrastar para mudar a ordem"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.4"/><circle cx="15" cy="6" r="1.4"/><circle cx="9" cy="12" r="1.4"/><circle cx="15" cy="12" r="1.4"/><circle cx="9" cy="18" r="1.4"/><circle cx="15" cy="18" r="1.4"/></svg></span>':'')
       +thumbHTML(it)+'</div>';
@@ -2890,7 +2890,7 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
           .catch(e=>{ toast(e&&e.code==='popup_closed'?'Login do Google cancelado':'Não consegui remover do Google Agenda. Tente de novo.'); });
       } else { await saveItem(it.id,{alarme:false,gHora:null},true); renderAll(); renderSheet(); toast(ev?'Alarme desmarcado':'Alarme desmarcado (era manual: apague no Google Agenda)'); }
       return; }
-    if(act==='done'){ e.stopPropagation(); const it=itemById(el.dataset.id); if(!it) return; const on=!M(it.id).feito; await saveItem(it.id,{feito:on},true); renderAll(); toast(on?'Marcado como pronto':'Desmarcado'); return; }
+    if(act==='done'){ e.stopPropagation(); const it=itemById(el.dataset.id); if(!it) return; const sx=statusOf(it); if(!M(it.id).feito&&(sx==='Agendado'||sx==='Publicado')){ toast('Já está '+sx.toLowerCase()+'. Mude o status para tirar o check.'); return; } const on=!M(it.id).feito; await saveItem(it.id,{feito:on},true); renderAll(); toast(on?'Marcado como pronto':'Desmarcado'); return; }
     if(act==='open'){ if(org) return; openItem(el.dataset.id); return; }
     if(act==='close'){ closeItem(); return; }
     if(act==='fold'){ const o=el.getAttribute('aria-expanded')==='true'; el.setAttribute('aria-expanded',String(!o)); $('#tree').hidden=o; try{ localStorage.setItem('belle_fold',o?'1':''); }catch(_){} return; }

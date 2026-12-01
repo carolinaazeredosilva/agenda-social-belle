@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="belle-ver" content="20261130200626">
+<meta name="belle-ver" content="20261201170126">
 <title>Agenda Social Belle</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#A11176">
@@ -14,10 +14,10 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>try{var t=localStorage.getItem('belle_theme');if(t)document.documentElement.dataset.theme=t;}catch(_){}</script>
-<script src="config.js?v=20261130200626"></script>
+<script src="config.js?v=20261201170126"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=20261130200626"></script>
-<script src="respostas.js?v=20261130200626"></script>
+<script src="shim.js?v=20261201170126"></script>
+<script src="respostas.js?v=20261201170126"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Open+Sans:wght@400;600&display=swap">
 <style>
@@ -897,7 +897,11 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
 
 <script>
 (function(){
-  const SHEET_ID='1iEN3AKjzzQcGcVVFjm1qB5kxCizmHHLOxRk-wo2tCz4';
+  /* Planilhas, da mais nova para a mais antiga (uma por mês). A mais nova vale para os dias que ela tem;
+     as antigas só entram nos dias que a nova não tem. Cada item grava na planilha de onde veio. */
+  const SHEETS=((window.BELLE_CONFIG&&BELLE_CONFIG.PLANILHAS)||[(window.BELLE_CONFIG&&BELLE_CONFIG.PLANILHA)||'1iEN3AKjzzQcGcVVFjm1qB5kxCizmHHLOxRk-wo2tCz4']).filter(Boolean);
+  const SHEET_ID=SHEETS[0];
+  const srcOf=it=>(it&&it.src)||SHEET_ID;
   const SERVER='Google Sheets';
   const ABA_FEED=(window.BELLE_CONFIG&&BELLE_CONFIG.ABA_FEED)||'Calendário', ABA_ST=(window.BELLE_CONFIG&&BELLE_CONFIG.ABA_STORIES)||'Stories';
   const STATUSES=['Ideia','Em produção','Aprovado','Agendado','Publicado'];
@@ -1101,7 +1105,7 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
     try{
       const oldIds=[]; meta.forEach((v,id)=>{ if(/^s_\d{4}-\d\d-\d\d_\d+_(\d+|d)$/.test(id)&&v&&Object.keys(v).length) oldIds.push(id); });
       if(!oldIds.length){ await saveItem('sys_alias',{v:2,map:{},quando:Date.now()},true); return; }
-      const res=await mcp.callTool(SERVER,'get_values',{spreadsheetId:SHEET_ID,range:ABA_OLD+'!A1:Z400'});
+      const res=await mcp.callTool(SERVER,'get_values',{spreadsheetId:SHEETS[SHEETS.length-1],range:ABA_OLD+'!A1:Z400'});
       const oldList=parseStoriesOld(payloadValues(res)); if(!oldList.length) return;
       const has=new Set(oldIds), map=buildAlias(oldList,stories,id=>has.has(id));
       ALIAS=map; await saveItem('sys_alias',{v:2,map,quando:Date.now(),ligados:Object.keys(map).length,antigos:oldIds.length},true);
@@ -1131,11 +1135,19 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
     if(!mcp){ loadErr={code:'not_granted'}; loaded=true; renderAll(); return; }
     setBusy(true);
     try{
-      const [a,b]=await Promise.all([
-        mcp.callTool(SERVER,'get_values',{spreadsheetId:SHEET_ID,range:ABA_FEED+'!A3:R300'}),
-        mcp.callTool(SERVER,'get_values',{spreadsheetId:SHEET_ID,range:ABA_ST+'!A1:Z400'})
-      ]);
-      feed=parseFeed(payloadValues(a)); stories=parseStories(payloadValues(b));
+      const errs=[], got=await Promise.all(SHEETS.map((sid,i)=>Promise.all([
+        mcp.callTool(SERVER,'get_values',{spreadsheetId:sid,range:ABA_FEED+'!A1:Z300'}),
+        mcp.callTool(SERVER,'get_values',{spreadsheetId:sid,range:ABA_ST+'!A1:Z400'})
+      ]).catch(e=>{ errs[i]=e; return null; })));
+      if(got.every(g=>!g)) throw errs[0];
+      if(!got[0]) setTimeout(()=>toast('Não consegui ler a planilha mais nova. Confira se ela está compartilhada como "Qualquer pessoa com o link".'),1200);
+      const F=[], S=[], fd=new Set(), sd=new Set(); let err0='';
+      got.forEach((g,i)=>{ if(!g) return; const sid=SHEETS[i];
+        const f=parseFeed(payloadValues(g[0])).filter(x=>!fd.has(x.date)), st=parseStories(payloadValues(g[1])).filter(x=>!sd.has(x.date));
+        if(i===0) err0=stFmtErr;
+        f.forEach(x=>{ x.src=sid; F.push(x); }); st.forEach(x=>{ x.src=sid; S.push(x); });
+        f.forEach(x=>fd.add(x.date)); st.forEach(x=>sd.add(x.date)); });
+      stFmtErr=err0; feed=F; stories=S;
       loadErr=null; lastRead=Date.now();
     }catch(e){
       loadErr=e&&e.code?e:{code:'upstream_error',message:String(e&&e.message||e)};
@@ -1163,7 +1175,7 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
     if(stBusy||!stQ.size||RO()||!window.belleSheets||!window.belleSheets.setStatuses) return; stBusy=true;
     const its=[...stQ.values()]; stQ=new Map();
     const list=its.map(it=>({id:it.id,kind:it.kind==='feed'?'feed':'story',date:it.date,ord:it.kind==='feed'?+it.id.split('_')[2]:it.rowIdx,status:wantSheet(it),check:it.kind==='feed'?'':it.copy}));
-    try{ const done=await window.belleSheets.setStatuses(SHEET_ID,list,parseDate); const ok=new Set(done.map(x=>x.id)); its.forEach(it=>{ const l=list.find(x=>x.id===it.id); if(ok.has(it.id)) it.sheetStatus=l.status; }); }
+    try{ const done=[]; for(const sid of new Set(its.map(srcOf))){ const ids=new Set(its.filter(it=>srcOf(it)===sid).map(it=>it.id)); (await window.belleSheets.setStatuses(sid,list.filter(l=>ids.has(l.id)),parseDate)).forEach(x=>done.push(x)); } const ok=new Set(done.map(x=>x.id)); its.forEach(it=>{ const l=list.find(x=>x.id===it.id); if(ok.has(it.id)) it.sheetStatus=l.status; }); }
     catch(e){ its.forEach(it=>stQ.set(it.id,it)); }
     finally{ stBusy=false; stSide(); }
   }
@@ -1715,7 +1727,7 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
     const ch=orgChanges(); if(!ch.length) return;
     if(!window.belleSheets){ toast('Gravação na planilha indisponível'); return; }
     org.busy=true; renderAll();
-    const pr=window.belleSheets.applyDates(SHEET_ID,ch.map(c=>({from:c.it.date,ord:+c.it.id.split('_')[2],to:c.to})),parseDate);
+    const pr=Promise.all([...new Set(ch.map(c=>srcOf(c.it)))].map(sid=>window.belleSheets.applyDates(sid,ch.filter(c=>srcOf(c.it)===sid).map(c=>({from:c.it.date,ord:+c.it.id.split('_')[2],to:c.to})),parseDate))).then(r=>({updated:r.reduce((a,x)=>a+((x&&x.updated)||0),0)}));
     try{
       const r=await pr;
       // leva os dados do app (artes, horários, checklists) para os novos ids
@@ -1984,15 +1996,15 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
     sheetBusy=true; renderSheet(); let newOpen=it.id;
     try{
       if(it.kind==='feed'){
-        await window.belleSheets.moveRow({sheetId:SHEET_ID,kind:'feed',date:it.date,ord:+it.id.split('_')[2],to},parseDate);
+        await window.belleSheets.moveRow({sheetId:srcOf(it),kind:'feed',date:it.date,ord:+it.id.split('_')[2],to},parseDate);
         const per={}, pairs=[]; feed.forEach(x=>{ const nd=x.id===it.id?to:x.date; const o=per[nd]=(per[nd]==null?0:per[nd]+1); pairs.push([x.id,'f_'+nd+'_'+o]); if(x.id===it.id) newOpen='f_'+nd+'_'+o; });
         await moveMeta(pairs);
       }else if(split){
-        await window.belleSheets.splitStory({sheetId:SHEET_ID,date:it.date,ord:it.rowIdx,n:it.n,old:it.copy,to},parseDate,labelled);
+        await window.belleSheets.splitStory({sheetId:srcOf(it),date:it.date,ord:it.rowIdx,n:it.n,old:it.copy,to},parseDate,labelled);
         const k=new Set(stories.filter(x=>x.date===to).map(x=>x.rowIdx)).size; newOpen='s_'+to+'_'+k+'_1';
         await moveMeta([[it.id,newOpen]]);
       }else{
-        await window.belleSheets.moveRow({sheetId:SHEET_ID,kind:'story',date:it.date,ord:it.rowIdx,to},parseDate);
+        await window.belleSheets.moveRow({sheetId:srcOf(it),kind:'story',date:it.date,ord:it.rowIdx,to},parseDate);
         const sim=stAssignIds(stories.slice().sort((a,b)=>a.ri-b.ri).map(x=>({old:x.id,date:x.id===it.id?to:x.date,seqSlug:x.seqSlug,n:x.n})));
         const pairs=sim.map(x=>{ if(x.old===it.id) newOpen=x.id; return [x.old,x.id]; });
         await moveMeta(pairs);
@@ -3007,7 +3019,7 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
       if(val.trim()===(it[f]||'').trim()){ editF=null; renderSheet(); return; }
       if(!window.belleSheets||!window.belleSheets.updateText){ toast('Gravação na planilha indisponível'); return; }
       const ord=it.kind==='feed'?+it.id.split('_')[2]:it.rowIdx;
-      const pr=window.belleSheets.updateText({sheetId:SHEET_ID,kind:it.kind,date:it.date,ord:ord,n:it.kind==='story'?it.n:null,field:f,old:it[f]||'',value:val},parseDate,labelled);
+      const pr=window.belleSheets.updateText({sheetId:srcOf(it),kind:it.kind,date:it.date,ord:ord,n:it.kind==='story'?it.n:null,field:f,old:it[f]||'',value:val},parseDate,labelled);
       editBusy=true; renderSheet(); const keep=val;
       pr.then(()=>{ it[f]=keep; editF=null; editBusy=false; renderAll(); renderSheet(); toast('Salvo na planilha'); setTimeout(load,3000); })
         .catch(e=>{ editBusy=false; renderSheet(); const ta2=$('#t-edit'); if(ta2) ta2.value=keep; toast(e&&e.message?e.message:'Não consegui salvar na planilha'); });

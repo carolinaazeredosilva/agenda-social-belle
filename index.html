@@ -701,6 +701,10 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
 .wkc{flex:0 0 min(100%,520px);scroll-snap-align:start;background:var(--bg);border-radius:16px;padding:10px}
 @media (min-width:1200px){.wkx{display:grid;grid-template-columns:1fr 1fr;overflow:visible}.wkc{flex:none}}
 .wkc.cur{outline:2px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+.wkc .wkh em{font-style:normal;font-weight:700;color:var(--accent);margin-left:6px}
+.ovwk h3 small{flex:1}.wknav{display:flex;gap:6px;align-items:center;flex:none}
+.wknav .hj{width:auto;padding:0 12px;font-size:12px;font-weight:700}
+@media (min-width:1200px){.wknav{display:none}}
 .wkc .wkh{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:8px;gap:8px}.wkc .wkh b{color:var(--ink)}
 .wkc .wkh .ok{color:var(--s-green)}.wkc .wkh .warm{color:#B88A00}.wkc .wkh .hot{color:var(--danger)}
 .wkg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
@@ -1531,14 +1535,22 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
   }
   function ovWeeks(){
     const t=todayIso(); let mon=(function(){ const d=fromIso(t); d.setDate(d.getDate()-((d.getDay()+6)%7)-7); return iso(d); })();
-    let h='<section class="vcard ovwk"><h3><span>Semanas</span><small>feed seg, qua e sex · toque num dia para abrir</small></h3><div class="wkx">';
+    let h='<section class="vcard ovwk"><h3><span>Semanas</span><small>feed seg, qua e sex · toque num dia para abrir</small><span class="wknav"><button class="iconbtn sm" data-act="wkx" data-n="-1" aria-label="Semana anterior">'+ic.left+'</button><button class="iconbtn sm hj" data-act="wkx" data-n="0" aria-label="Voltar para esta semana">Hoje</button><button class="iconbtn sm" data-act="wkx" data-n="1" aria-label="Próxima semana">'+ic.right+'</button></span></h3><div class="wkx">';
     for(let w=0;w<4;w++){ const wd=[0,1,2,3,4,5,6].map(i=>addDays(mon,i)), nf=wd.reduce((a,d)=>a+feedOn(d).length,0), ns=wd.reduce((a,d)=>a+storiesOn(d).filter(x=>x.kind==='story').length,0);
-      h+='<div class="wkc'+(wd.includes(t)?' cur':'')+'"><div class="wkh"><b>'+shortDay(wd[0])+' a '+shortDay(wd[6])+'</b><span class="'+(nf>FEED_MAX?'hot':nf<FEED_DOW.length?'warm':'ok')+'">'+nf+(nf===1?' post':' posts')+' · '+ns+' st</span></div><div class="wkg">';
+      h+='<div class="wkc'+(wd.includes(t)?' cur':'')+'"><div class="wkh"><b>'+shortDay(wd[0])+' a '+shortDay(wd[6])+(wd.includes(t)?'<em>esta semana</em>':'')+'</b><span class="'+(nf>FEED_MAX?'hot':nf<FEED_DOW.length?'warm':'ok')+'">'+nf+(nf===1?' post':' posts')+' · '+ns+' st</span></div><div class="wkg">';
       wd.forEach(d=>{ const st=dayState3(d), f=feedOn(d), s=storiesOn(d).filter(x=>x.kind==='story').length;
         h+='<button class="dc3 '+st+(d<t?' past':'')+(d===t?' today':'')+'" data-act="goto" data-d="'+d+'" aria-label="'+esc(longDay(d))+(st?', '+ST3[st]:'')+'"><span class="w">'+WD[fromIso(d).getDay()]+'</span><span class="n">'+fromIso(d).getDate()+'</span>'+(st?'<svg viewBox="0 0 24 24" class="si">'+ICS3[st]+'</svg>':'<span class="si"></span>')+'<span class="fr">'+(f.length?f.map(()=>'<i></i>').join(''):FEED_DOW.indexOf(fromIso(d).getDay())>=0&&d>=t?'<i class="gap"></i>':'')+'</span><span class="sc">'+(s?s+' st':'–')+'</span></button>'; });
       h+='</div></div>'; mon=addDays(mon,7); }
     return h+'</div><div class="legend"><span><i class="lg r"></i>! falta organizar</span><span><i class="lg y"></i>◷ aprovado, falta agendar</span><span><i class="lg gr"></i>✓ tudo certo</span><span><i style="background:var(--accent)"></i>post no feed</span><span><i style="border:2px dashed var(--danger);background:transparent;box-sizing:border-box"></i>dia de feed vazio</span></div></section>';
   }
+  // No celular a faixa de semanas mostra uma por vez: abre na semana atual (e não na anterior)
+  // e, ao redesenhar a mesma tela, mantém a semana que a pessoa estava vendo.
+  function wkFocus(keep){ const x=$('#view .wkx'); if(!x) return; if(keep!=null){ x.scrollLeft=keep; return; }
+    const c=x.querySelector('.wkc.cur'); if(c) x.scrollLeft=c.offsetLeft-x.offsetLeft; }
+  function wkStep(n){ const x=$('#view .wkx'); if(!x) return; const cs=[...x.querySelectorAll('.wkc')]; if(!cs.length) return;
+    if(n===0){ const c=x.querySelector('.wkc.cur'); if(c) x.scrollTo({left:c.offsetLeft-x.offsetLeft,behavior:'smooth'}); return; }
+    let i=0, best=1e9; cs.forEach((c,k)=>{ const d=Math.abs(c.offsetLeft-x.offsetLeft-x.scrollLeft); if(d<best){ best=d; i=k; } });
+    const j=Math.max(0,Math.min(cs.length-1,i+n)); x.scrollTo({left:cs[j].offsetLeft-x.offsetLeft,behavior:'smooth'}); }
   function renderPainel(){ mtLoad(); return ovInsight()+'<div class="ovg">'+ovHoje()+ovAtencao()+'</div>'+ovKpis()+ovChart()+ovWeeks(); }
   function renderPainelOld(){
     const t=todayIso(), days=[]; for(let i=0;i<hz;i++) days.push(addDays(t,i)); const end=days[days.length-1];
@@ -2696,10 +2708,11 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
     const nLate=loaded?feed.filter(x=>x.date>=todayIso()&&x.date<=addDays(todayIso(),6)&&statusOf(x)!=='Agendado'&&statusOf(x)!=='Publicado').length:0, nIdeas=(()=>{ try{ return idList().filter(x=>!x.usada).length; }catch(_){ return 0; } })();
     [['painel','Visão geral',ic.dash],['trafego','Meta Ads',ic.metaads],['google','Google Ads',ic.gads],['ga4','GA4',ic.ga4],['cal','Calendário',ic.month,nLate,'Posts dos próximos 7 dias ainda sem agendar'],['feed','Prévia do feed',ic.grid],['prog','Programar posts',ic.send],['ideias','Ideias',ic.bulb,nIdeas,'Ideias guardadas ainda não usadas'],['metricas','Plataformas',ic.ig],['posts','Posts',ic.img],['respostas','Respostas',ic.ig,(window.belleRespostas?belleRespostas.count():0),'Comentários e DMs esperando resposta'],['trends','Trending topics',ic.trend],['eventos','Eventos',ic.star,evList().length,'Eventos ativos'],['config','Configurações',ic.gear]].forEach(t=>{ const b=$('#tab-'+t[0]); if(!b) return; b.innerHTML=t[2]+'<span class="lb">'+t[1]+'</span>'+(t[3]?'<span class="ct" title="'+t[4]+'">'+t[3]+'</span>':''); b.title=t[1]; b.setAttribute('aria-selected',String(view===t[0])); });
     const v=$('#view'); const evTyping=()=>{ const a=document.activeElement; return !!(a&&v.contains(a)&&/INPUT|TEXTAREA/.test(a.tagName)); };
+    const wkOld=v.dataset.v==='painel'&&view==='painel'?v.querySelector('.wkx'):null, wkLeft=wkOld?wkOld.scrollLeft:null;
     if(!loaded&&!feed.length&&view!=='trafego'&&view!=='google'&&view!=='ga4'&&view!=='metricas'&&view!=='respostas'&&view!=='config'){ v.innerHTML='<p class="empty">Carregando os posts e stories da planilha Estratégia Social…</p>'; }
     else if((view==='eventos'||view==='ideias'||view==='respostas')&&v.dataset.v===view&&evTyping()){ }
     else v.innerHTML=view==='config'?renderConfig():view==='painel'?renderPainel():view==='hoje'?renderHoje():view==='cal'?renderCal():view==='prog'?renderProg():view==='eventos'?renderEventos():view==='ideias'?renderIdeias():view==='insights'?renderInsights():view==='trafego'?renderTrafego():view==='google'?renderGoogle():view==='ga4'?renderGa4():view==='metricas'?renderMetricas():view==='posts'?renderPosts():view==='respostas'?belleRespostas.render(renderAll):view==='trends'?renderTrends():renderFeed();
-    v.dataset.v=view; evHydrate();
+    v.dataset.v=view; evHydrate(); wkFocus(wkLeft);
     if(dayOpen) renderDay();
     if(openId&&!inSheetFocus()) renderSheet();
     $('#qidea').hidden=view!=='painel';
@@ -2962,6 +2975,7 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
       const a=mv[k], da=a.nd, db=o.nd; org.dates[a.id]=db; org.dates[o.id]=da; renderAll(); return; }
     if(act==='day'){ sel=el.dataset.d; renderAll(); return; }
     if(act==='today'){ sel=todayIso(); renderAll(); return; }
+    if(act==='wkx'){ wkStep(Number(el.dataset.n)); return; }
     if(act==='wk'){ sel=addDays(sel,7*Number(el.dataset.n)); renderAll(); return; }
     if(act==='goto'){ openDay(el.dataset.d); return; }
     if(act==='dclose'){ closeDay(); return; }

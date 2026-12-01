@@ -8,7 +8,9 @@ window.BELLE_CONFIG={
   NOMES:{'carolinaazeredosilva@gmail.com':'Carolina','mariocesarseibel@gmail.com':'Mário'},
   AVISO_MIN:5,
   WHATSAPP:'https://wa.me/551132305180',
-  PLANILHA:'1iEN3AKjzzQcGcVVFjm1qB5kxCizmHHLOxRk-wo2tCz4',
+  PLANILHA:'1RFwjDGnIlmnaEQgu3hLn1FmTnQ50RIFIH0mNErorILM',
+  /* Uma planilha por mês, da mais nova para a mais antiga. Ao criar a de um mês novo, coloque o id dela no começo da lista e em PLANILHA. */
+  PLANILHAS:['1RFwjDGnIlmnaEQgu3hLn1FmTnQ50RIFIH0mNErorILM','1iEN3AKjzzQcGcVVFjm1qB5kxCizmHHLOxRk-wo2tCz4'],
   /* Nomes das abas da planilha. Se renomear uma aba, mude aqui. */
   ABA_FEED:'Calendário',
   ABA_STORIES:'Stories'

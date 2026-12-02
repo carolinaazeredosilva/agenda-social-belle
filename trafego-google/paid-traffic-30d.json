@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-01T13:20:14-03:00",
+  "generated_at": "2026-12-02T07:52:41-03:00",
   "customer_id": "5616239123",
   "currency": "BRL",
   "period": {
-    "start": "2026-11-01",
-    "end": "2026-11-30",
+    "start": "2026-11-02",
+    "end": "2026-12-01",
     "days": 30
   },
   "kpi_acoes": [
@@ -22,16 +22,16 @@
       "budget_daily": 194.4,
       "budget_resource": "customers/5616239123/campaignBudgets/14650649218",
       "budget_shared": false,
-      "impressions": 21340,
-      "clicks": 3335,
-      "spend": 3984.84,
-      "conversions": 237.7,
+      "impressions": 20996,
+      "clicks": 3378,
+      "spend": 4022.2,
+      "conversions": 244.7,
       "conversion_value": 0.0,
-      "conversions_todas": 237.7,
+      "conversions_todas": 244.7,
       "conversion_value_todas": 0.0,
-      "cpa": 16.76,
+      "cpa": 16.44,
       "decide": "SCALE",
-      "decide_reason": "CPA 16.76 <= scale_at 60"
+      "decide_reason": "CPA 16.44 <= scale_at 60"
     },
     {
       "id": "22808230053",
@@ -41,16 +41,16 @@
       "budget_daily": 155.52,
       "budget_resource": "customers/5616239123/campaignBudgets/14768243741",
       "budget_shared": false,
-      "impressions": 21446,
-      "clicks": 3285,
-      "spend": 3402.89,
-      "conversions": 143.94,
+      "impressions": 21960,
+      "clicks": 3341,
+      "spend": 3475.3,
+      "conversions": 149.94,
       "conversion_value": 0.0,
-      "conversions_todas": 143.94,
+      "conversions_todas": 149.94,
       "conversion_value_todas": 0.0,
-      "cpa": 23.64,
+      "cpa": 23.18,
       "decide": "SCALE",
-      "decide_reason": "CPA 23.64 <= scale_at 60"
+      "decide_reason": "CPA 23.18 <= scale_at 60"
     },
     {
       "id": "21708075117",
@@ -60,16 +60,16 @@
       "budget_daily": 154.08,
       "budget_resource": "customers/5616239123/campaignBudgets/13936392922",
       "budget_shared": false,
-      "impressions": 18158,
-      "clicks": 5530,
-      "spend": 2971.99,
-      "conversions": 69.26,
+      "impressions": 19151,
+      "clicks": 5792,
+      "spend": 3119.95,
+      "conversions": 74.26,
       "conversion_value": 0.0,
-      "conversions_todas": 69.26,
+      "conversions_todas": 74.26,
       "conversion_value_todas": 0.0,
-      "cpa": 42.91,
+      "cpa": 42.01,
       "decide": "SCALE",
-      "decide_reason": "CPA 42.91 <= scale_at 60"
+      "decide_reason": "CPA 42.01 <= scale_at 60"
     },
     {
       "id": "22422796256",
@@ -79,16 +79,16 @@
       "budget_daily": 70.0,
       "budget_resource": "customers/5616239123/campaignBudgets/14476103473",
       "budget_shared": false,
-      "impressions": 2753,
-      "clicks": 282,
-      "spend": 2850.89,
-      "conversions": 26.5,
+      "impressions": 2638,
+      "clicks": 268,
+      "spend": 2705.0,
+      "conversions": 27.5,
       "conversion_value": 0.0,
-      "conversions_todas": 26.5,
+      "conversions_todas": 27.5,
       "conversion_value_todas": 0.0,
-      "cpa": 107.58,
+      "cpa": 98.36,
       "decide": "KEEP",
-      "decide_reason": "CPA 107.58 entre os limiares"
+      "decide_reason": "CPA 98.36 entre os limiares"
     },
     {
       "id": "21603539756",
@@ -98,16 +98,16 @@
       "budget_daily": 56.0,
       "budget_resource": "customers/5616239123/campaignBudgets/13850455632",
       "budget_shared": false,
-      "impressions": 3336,
-      "clicks": 292,
-      "spend": 2669.38,
-      "conversions": 27.5,
+      "impressions": 3215,
+      "clicks": 275,
+      "spend": 2550.62,
+      "conversions": 24.5,
       "conversion_value": 0.0,
-      "conversions_todas": 27.5,
+      "conversions_todas": 24.5,
       "conversion_value_todas": 0.0,
-      "cpa": 97.07,
+      "cpa": 104.11,
       "decide": "KEEP",
-      "decide_reason": "CPA 97.07 entre os limiares"
+      "decide_reason": "CPA 104.11 entre os limiares"
     },
     {
       "id": "24217852936",
@@ -117,14 +117,14 @@
       "budget_daily": 52.65,
       "budget_resource": "customers/5616239123/campaignBudgets/15845870635",
       "budget_shared": false,
-      "impressions": 24328,
-      "clicks": 418,
-      "spend": 831.95,
-      "conversions": 1.0,
+      "impressions": 22511,
+      "clicks": 373,
+      "spend": 746.8,
+      "conversions": 0.0,
       "conversion_value": 0.0,
-      "conversions_todas": 1.0,
+      "conversions_todas": 0.0,
       "conversion_value_todas": 0.0,
-      "cpa": 831.95
+      "cpa": null
     },
     {
       "id": "24462563257",
@@ -134,16 +134,16 @@
       "budget_daily": 25.0,
       "budget_resource": "customers/5616239123/campaignBudgets/16024981674",
       "budget_shared": false,
-      "impressions": 1144,
-      "clicks": 109,
-      "spend": 473.61,
+      "impressions": 1208,
+      "clicks": 119,
+      "spend": 502.99,
       "conversions": 1.0,
       "conversion_value": 0.0,
       "conversions_todas": 10.98,
       "conversion_value_todas": 0.0,
-      "cpa": 473.61,
+      "cpa": 502.99,
       "decide": "KILL",
-      "decide_reason": "CPA 473.61 >= kill_at 150"
+      "decide_reason": "CPA 502.99 >= kill_at 150"
     },
     {
       "id": "24542195906",
@@ -153,16 +153,16 @@
       "budget_daily": 60.0,
       "budget_resource": "customers/5616239123/campaignBudgets/16106568870",
       "budget_shared": false,
-      "impressions": 1048,
-      "clicks": 56,
-      "spend": 340.48,
-      "conversions": 3.0,
+      "impressions": 1167,
+      "clicks": 64,
+      "spend": 404.8,
+      "conversions": 4.0,
       "conversion_value": 0.0,
-      "conversions_todas": 3.0,
+      "conversions_todas": 4.0,
       "conversion_value_todas": 0.0,
-      "cpa": 113.49,
+      "cpa": 101.2,
       "decide": "KEEP",
-      "decide_reason": "CPA 113.49 entre os limiares"
+      "decide_reason": "CPA 101.20 entre os limiares"
     },
     {
       "id": "24548083588",
@@ -172,16 +172,16 @@
       "budget_daily": 60.0,
       "budget_resource": "customers/5616239123/campaignBudgets/16101667145",
       "budget_shared": false,
-      "impressions": 306,
-      "clicks": 54,
-      "spend": 244.68,
+      "impressions": 361,
+      "clicks": 63,
+      "spend": 304.43,
       "conversions": 2.0,
       "conversion_value": 0.0,
       "conversions_todas": 2.0,
       "conversion_value_todas": 0.0,
-      "cpa": 122.34,
-      "decide": "KEEP",
-      "decide_reason": "CPA 122.34 entre os limiares"
+      "cpa": 152.22,
+      "decide": "KILL",
+      "decide_reason": "CPA 152.22 >= kill_at 150"
     },
     {
       "id": "84871980",
@@ -865,14 +865,14 @@
     }
   ],
   "totals": {
-    "spend": 17770.71,
-    "impressions": 93859,
-    "clicks": 13361,
-    "conversions": 511.9
+    "spend": 17832.09,
+    "impressions": 93207,
+    "clicks": 13673,
+    "conversions": 527.9
   },
   "kpi": {
     "nome": "cpa",
-    "valor": 34.72,
+    "valor": 33.78,
     "scale_at": 60,
     "kill_at": 150,
     "gasto_minimo_para_julgar": 150

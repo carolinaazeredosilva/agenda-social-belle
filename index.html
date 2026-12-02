@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="belle-ver" content="20261202181026">
+<meta name="belle-ver" content="20261202182132">
 <title>Agenda Social Belle</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#A11176">
@@ -14,10 +14,10 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>try{var t=localStorage.getItem('belle_theme');if(t)document.documentElement.dataset.theme=t;}catch(_){}</script>
-<script src="config.js?v=20261202181026"></script>
+<script src="config.js?v=20261202182132"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=20261202181026"></script>
-<script src="respostas.js?v=20261202181026"></script>
+<script src="shim.js?v=20261202182132"></script>
+<script src="respostas.js?v=20261202182132"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Open+Sans:wght@400;600&display=swap">
 <style>
@@ -1542,7 +1542,7 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
       +'<div class="ovax">'+L.filter((x,i)=>i%step===0||i===L.length-1).map(x=>'<span>'+shortDay(x.data)+'</span>').join('')+'</div></section>';
   }
   function ovWeeks(){
-    const t=todayIso(); let mon=(function(){ const d=fromIso(t); d.setDate(d.getDate()-((d.getDay()+6)%7)-7); return iso(d); })();
+    const t=todayIso(); let mon=(function(){ const d=fromIso(t); d.setDate(d.getDate()-((d.getDay()+6)%7)); return iso(d); })(); // começa na semana atual: semanas que já terminaram saem da tela
     let h='<section class="vcard ovwk"><h3><span>Semanas</span><small>feed seg, qua e sex · toque num dia para abrir</small><span class="wknav"><button class="iconbtn sm" data-act="wkx" data-n="-1" aria-label="Semana anterior">'+ic.left+'</button><button class="iconbtn sm hj" data-act="wkx" data-n="0" aria-label="Voltar para esta semana">Hoje</button><button class="iconbtn sm" data-act="wkx" data-n="1" aria-label="Próxima semana">'+ic.right+'</button></span></h3><div class="wkx">';
     for(let w=0;w<4;w++){ const wd=[0,1,2,3,4,5,6].map(i=>addDays(mon,i)), nf=wd.reduce((a,d)=>a+feedOn(d).length,0), ns=wd.reduce((a,d)=>a+storiesOn(d).filter(x=>x.kind==='story').length,0);
       h+='<div class="wkc'+(wd.includes(t)?' cur':'')+'"><div class="wkh"><b>'+shortDay(wd[0])+' a '+shortDay(wd[6])+(wd.includes(t)?'<em>esta semana</em>':'')+'</b><span class="'+(nf>FEED_MAX?'hot':nf<FEED_DOW.length?'warm':'ok')+'">'+nf+(nf===1?' post':' posts')+' · '+ns+' st</span></div><div class="wkg">';

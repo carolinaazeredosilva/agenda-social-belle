@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T08:20:24-03:00",
+  "generated_at": "2026-12-07T13:20:10-03:00",
   "customer_id": "5616239123",
   "currency": "BRL",
   "period": {
@@ -19,10 +19,10 @@
       "name": "[PMAX][LEADS] Belle - Cadastro no trial",
       "status": "ENABLED",
       "channel": "PERFORMANCE_MAX",
-      "budget_daily": 194.4,
+      "budget_daily": 233.28,
       "budget_resource": "customers/5616239123/campaignBudgets/14650649218",
       "budget_shared": false,
-      "impressions": 4517,
+      "impressions": 4518,
       "clicks": 596,
       "spend": 948.86,
       "conversions": 37.0,
@@ -38,10 +38,10 @@
       "name": "[PMAX][TRAFEGO] Conheça o Belle Software (topo de funil)",
       "status": "ENABLED",
       "channel": "PERFORMANCE_MAX",
-      "budget_daily": 155.52,
+      "budget_daily": 186.62,
       "budget_resource": "customers/5616239123/campaignBudgets/14768243741",
       "budget_shared": false,
-      "impressions": 12038,
+      "impressions": 12037,
       "clicks": 715,
       "spend": 926.71,
       "conversions": 23.0,
@@ -57,7 +57,7 @@
       "name": "[SEARCH][TRAFEGO] Branding Belle",
       "status": "ENABLED",
       "channel": "SEARCH",
-      "budget_daily": 154.08,
+      "budget_daily": 184.9,
       "budget_resource": "customers/5616239123/campaignBudgets/13936392922",
       "budget_shared": false,
       "impressions": 4700,
@@ -106,8 +106,8 @@
       "conversions_todas": 2.0,
       "conversion_value_todas": 0.0,
       "cpa": 186.4,
-      "decide": "KILL",
-      "decide_reason": "CPA 186.40 >= kill_at 150"
+      "decide": "KEEP",
+      "decide_reason": "CPA 186.40 entre os limiares"
     },
     {
       "id": "24542195906",
@@ -893,7 +893,7 @@
     "nome": "cpa",
     "valor": 46.58,
     "scale_at": 60,
-    "kill_at": 150,
+    "kill_at": 300,
     "gasto_minimo_para_julgar": 150
   }
 }

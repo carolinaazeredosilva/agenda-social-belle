@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T08:20:40-03:00",
+  "generated_at": "2026-12-07T13:20:24-03:00",
   "property_id": "322913055",
   "period": {
     "start": "2026-12-03",
@@ -24,7 +24,7 @@
       "campaign": "(direct)",
       "grupo": "direto",
       "sessions": 1179,
-      "engaged_sessions": 312,
+      "engaged_sessions": 313,
       "users": 687,
       "new_users": 379,
       "key_events": 60,
@@ -37,8 +37,8 @@
       "medium": "cpc",
       "campaign": "[SEARCH][TRAFEGO] Branding Belle",
       "grupo": "google_pago",
-      "sessions": 915,
-      "engaged_sessions": 249,
+      "sessions": 916,
+      "engaged_sessions": 251,
       "users": 480,
       "new_users": 169,
       "key_events": 62,
@@ -52,7 +52,7 @@
       "campaign": "(organic)",
       "grupo": "busca_organica",
       "sessions": 600,
-      "engaged_sessions": 166,
+      "engaged_sessions": 170,
       "users": 295,
       "new_users": 77,
       "key_events": 38,
@@ -66,7 +66,7 @@
       "campaign": "leads_lp_automacao",
       "grupo": "meta_pago",
       "sessions": 586,
-      "engaged_sessions": 209,
+      "engaged_sessions": 211,
       "users": 581,
       "new_users": 565,
       "key_events": 10,
@@ -80,7 +80,7 @@
       "campaign": "[PMAX][TRAFEGO] Conheça o Belle Software (topo de funil)",
       "grupo": "google_pago",
       "sessions": 333,
-      "engaged_sessions": 150,
+      "engaged_sessions": 151,
       "users": 256,
       "new_users": 196,
       "key_events": 150,
@@ -94,7 +94,7 @@
       "campaign": "[PMAX][LEADS] Belle - Cadastro no trial",
       "grupo": "google_pago",
       "sessions": 203,
-      "engaged_sessions": 129,
+      "engaged_sessions": 130,
       "users": 190,
       "new_users": 178,
       "key_events": 2,
@@ -108,7 +108,7 @@
       "campaign": "(organic)",
       "grupo": "busca_organica",
       "sessions": 177,
-      "engaged_sessions": 52,
+      "engaged_sessions": 54,
       "users": 101,
       "new_users": 26,
       "key_events": 14,
@@ -133,7 +133,7 @@
       "medium": "paid_social",
       "campaign": "leads_lp_teste_gratis_abo",
       "grupo": "meta_pago",
-      "sessions": 124,
+      "sessions": 123,
       "engaged_sessions": 7,
       "users": 124,
       "new_users": 121,
@@ -169,26 +169,12 @@
       "medium": "cpc",
       "campaign": "(not set)",
       "grupo": "google_pago",
-      "sessions": 52,
+      "sessions": 53,
       "engaged_sessions": 22,
-      "users": 26,
+      "users": 27,
       "new_users": 1,
       "key_events": 0,
       "eventos": {}
-    },
-    {
-      "source": "(not set)",
-      "medium": "(not set)",
-      "campaign": "(not set)",
-      "grupo": "outros",
-      "sessions": 50,
-      "engaged_sessions": 0,
-      "users": 49,
-      "new_users": 0,
-      "key_events": 14,
-      "eventos": {
-        "Clique_teste_gratis": 14
-      }
     },
     {
       "source": "an",
@@ -227,6 +213,20 @@
       "new_users": 18,
       "key_events": 0,
       "eventos": {}
+    },
+    {
+      "source": "(not set)",
+      "medium": "(not set)",
+      "campaign": "(not set)",
+      "grupo": "outros",
+      "sessions": 25,
+      "engaged_sessions": 0,
+      "users": 25,
+      "new_users": 0,
+      "key_events": 12,
+      "eventos": {
+        "Clique_teste_gratis": 12
+      }
     },
     {
       "source": "google",
@@ -363,9 +363,9 @@
       "engaged_sessions": 7,
       "users": 13,
       "new_users": 11,
-      "key_events": 4,
+      "key_events": 6,
       "eventos": {
-        "Clique_teste_gratis": 4
+        "Clique_teste_gratis": 6
       }
     },
     {
@@ -443,20 +443,6 @@
       "eventos": {}
     },
     {
-      "source": "facebook.com",
-      "medium": "referral",
-      "campaign": "(referral)",
-      "grupo": "meta_organico",
-      "sessions": 7,
-      "engaged_sessions": 5,
-      "users": 5,
-      "new_users": 4,
-      "key_events": 4,
-      "eventos": {
-        "Clique_teste_gratis": 4
-      }
-    },
-    {
       "source": "wa",
       "medium": "paid_social",
       "campaign": "cadencia_icp",
@@ -468,6 +454,20 @@
       "key_events": 24,
       "eventos": {
         "Clique_teste_gratis": 24
+      }
+    },
+    {
+      "source": "facebook.com",
+      "medium": "referral",
+      "campaign": "(referral)",
+      "grupo": "meta_organico",
+      "sessions": 6,
+      "engaged_sessions": 4,
+      "users": 5,
+      "new_users": 4,
+      "key_events": 4,
+      "eventos": {
+        "Clique_teste_gratis": 4
       }
     },
     {
@@ -633,18 +633,6 @@
       "engaged_sessions": 0,
       "users": 1,
       "new_users": 1,
-      "key_events": 0,
-      "eventos": {}
-    },
-    {
-      "source": "google",
-      "medium": "cpc",
-      "campaign": "",
-      "grupo": "google_pago",
-      "sessions": 1,
-      "engaged_sessions": 0,
-      "users": 1,
-      "new_users": 0,
       "key_events": 0,
       "eventos": {}
     },

@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="belle-ver" content="20261207115753">
+<meta name="belle-ver" content="20261210182023">
 <title>Agenda Social Belle</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#A11176">
@@ -14,10 +14,10 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>try{var t=localStorage.getItem('belle_theme');if(t)document.documentElement.dataset.theme=t;}catch(_){}</script>
-<script src="config.js?v=20261207115753"></script>
+<script src="config.js?v=20261210182023"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=20261207115753"></script>
-<script src="respostas.js?v=20261207115753"></script>
+<script src="shim.js?v=20261210182023"></script>
+<script src="respostas.js?v=20261210182023"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Open+Sans:wght@400;600&display=swap">
 <style>
@@ -2617,8 +2617,13 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
 
   /* ---------- importar artes da pasta Instagram ----------
      Pastas "AAAA-MM-DD - Stories <Sequência> - DD-MM-AAAA": arquivo "... - 03.png" vai para o story 3 da sequência daquele dia.
-     Pastas "AAAA-MM-DD - Post|Carrossel|Reels ... - DD-MM-AAAA": todos os arquivos, em ordem, vão para o post do feed do dia.
-     Pastas "AAAA-MM-DD - Arte <Nome> - DD-MM-AAAA" sem post de feed no dia: vão para o story "Único" da sequência <Nome> (só o arquivo 9x16).
+     Pastas "AAAA-MM-DD - Post|Carrossel|Reels|Arte <Nome> - DD-MM-AAAA": todos os arquivos, em ordem, vão para o post do feed cujo tema
+     combina com <Nome> (colunas Tema e Especialidade/tema). Com 2 posts no dia, o nome escolhe o post. Nome sem nada em comum com o post
+     não casa; se o post mudou de dia na planilha, procura um post de nome parecido até 7 dias antes ou depois (impFeedPick).
+     Pastas "AAAA-MM-DD - Arte <Nome> - DD-MM-AAAA" que combinam com um story "Único" da sequência <Nome> vão para esse story (só o arquivo 9x16),
+     mesmo que exista post no feed no dia.
+     Duas pastas disputando o mesmo item: fica a de nome mais parecido; a outra aparece em "Pastas sem item na planilha". Se o item já tinha
+     arte de outra pasta, ganha o aviso "Arte nova na pasta".
      Pasta "Black Friday": Story_BlackFriday_0N vai para todo story cuja copy começa com "Arte 0N".
      As pastas podem estar dentro de subpastas (ex.: Instagram/INSTAGRAM NOVEMBRO/...). "1 - Já postados" é ignorada.
      Com a pasta Instagram conectada, só as pastas de mês ("INSTAGRAM DEZEMBRO" etc.) e a Black Friday são lidas; cada mês novo entra sozinho.
@@ -2646,6 +2651,31 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
     const near={}; for(let k=-7;k<=7;k++){ if(!k) continue; const d2=impAddDays(d,k), c2=storiesOn(d2).filter(x=>x.seqSlug&&impSame(x,sl)); if(c2.length) near[d2]=c2; }
     const ds=Object.keys(near); if(ds.length===1) return {cands:near[ds[0]],date:ds[0]};
     return {cands:[],date:d};
+  }
+  /* Pastas do feed. Nota do nome = parte das palavras do nome da pasta que aparecem no Tema/Especialidade do post (0 a 1).
+     Empate: vale o formato (pasta Reels -> post Reels; Post/Carrossel -> post que não é Reels; Arte -> arte única). */
+  const impFeedSc=(it,name)=>{ const A=[...new Set(impWords(name))]; if(!A.length) return 0; const B=new Set(impWords((it.tema||'')+' '+(it.esp||''))); const n=A.filter(w=>B.has(w)).length; return n/A.length+n*0.001; }; /* +0,001 por palavra: no empate, ganha quem acerta mais palavras */
+  const impFmt=(it,tipo)=>{ const f=norm(it.formato||''), t=norm(tipo||''), reel=/reel/.test(f);
+    if(/^reel/.test(t)) return reel?1:0; if(/^arte/.test(t)) return /arte/.test(f)?1:0; return reel?0:1; };
+  function impFeedPick(d,name,tipo){
+    const rank=(day,k)=>feedOn(day).filter(x=>!M(x.id).oculto).map(it=>({it,s:impFeedSc(it,name),f:impFmt(it,tipo),k,date:day}));
+    const top=r=>{ r.sort((a,b)=>b.s-a.s||b.f-a.f||a.k-b.k); return r.length&&(r.length<2||r[1].s<r[0].s||r[1].f<r[0].f||r[1].k>r[0].k)?r[0]:null; };
+    const on=rank(d,0);
+    /* pasta sem nome (ex.: "2026-12-02 - Post"): só pela data, como antes */
+    if(!impWords(name).length) return on.length===1?Object.assign(on[0],{s:0.01}):null;
+    const b=top(on.slice());
+    if(b&&b.s>=0.5) return b;
+    if(on.length>1&&on[0].s>=0.5) return null; /* dois posts com o mesmo nome no dia: não chuta */
+    const near=[]; for(let k=-7;k<=7;k++){ if(!k) continue; rank(impAddDays(d,k),Math.abs(k)).forEach(x=>{ if(x.s>=0.5) near.push(x); }); }
+    const n=top(near); if(n) return n;
+    return b&&b.s>0?b:null;
+  }
+  /* Story "Único" de uma pasta "Arte <Nome>": mesmo dia, ou até 7 dias antes/depois se só existir em um dia. */
+  function impArteStory(d,name){
+    const sl=stSlug(name), one=day=>storiesOn(day).filter(x=>x.kind==='story'&&x.of===1&&x.seqSlug&&impSame(x,sl));
+    let c=one(d); if(c.length===1) return {it:c[0],date:d}; if(c.length) return null;
+    const near={}; for(let k=-7;k<=7;k++){ if(!k) continue; const d2=impAddDays(d,k), c2=one(d2); if(c2.length===1) near[d2]=c2[0]; }
+    const ds=Object.keys(near); return ds.length===1?{it:near[ds[0]],date:ds[0]}:null;
   }
   let impMiss=[], impMoved=[], impHave=[];
   /* Itens que já têm arte e cuja arte na pasta mudou: id -> {fs, sig, when}. Vira o aviso "Arte nova na pasta" no item. */
@@ -2715,7 +2745,11 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
   function impIgnore(id){ const u=impUpd.get(id); if(!u) return; saveItem(id,{artSkip:u.sig},true); impUpd.delete(id); renderAll(); renderSide(); if(openId) renderSheet(); toast('Ok, mantive a arte que já estava aqui'); }
   function impPlan(entries){
     const dirs={}; entries.forEach(f=>{ if(!IMP_EXT.test(f.name)||/(^|\/)1 - J/i.test(f.path||f.dir||'')) return; const key=f.path||f.dir; (dirs[key]=dirs[key]||{dir:f.dir,fs:[]}).fs.push(f); });
-    const jobs=new Map(), have=new Map(), add=(it,fs)=>{ if(!it||jobs.has(it.id)||have.has(it.id)||M(it.id).oculto) return; (artIds(it).length?have:jobs).set(it.id,{it,fs:fs.slice().sort(impSort)}); };
+    /* Cada pasta faz um pedido (claim) pelo item; no fim, cada item fica com a pasta de nota mais alta (empate: a primeira lida). */
+    const claims=new Map(), add=(it,fs,sc,dir)=>{ if(!it||M(it.id).oculto) return; const c=claims.get(it.id);
+      if(c&&c.sc>=sc){ if(c.dir!==dir) c.lost.add(dir); return; }
+      const lost=c?c.lost:new Set(); if(c&&c.dir!==dir) lost.add(c.dir); lost.delete(dir);
+      claims.set(it.id,{it,fs:fs.slice().sort(impSort),sc,dir,lost}); };
     impMiss=[]; impMoved=[];
     Object.keys(dirs).forEach(key=>{ const dir=dirs[key].dir, fs=dirs[key].fs;
       let m=dir.match(/^(\d{4}-\d{2}-\d{2})\s*-\s*(Stories|Story)\s+(.+?)\s*-\s*\d{2}-\d{2}-\d{4}$/i);
@@ -2723,19 +2757,24 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
         if(!cands.length){ impMiss.push(dir); return; }
         if(r.date!==m[1]) impMoved.push(dir+' → '+shortDay(r.date));
         const byN={}; fs.forEach(f=>{ const n=impNum(f.name); if(n!=null) (byN[n]=byN[n]||[]).push(f); });
-        Object.keys(byN).forEach(n=>add(cands.find(x=>x.n===+n),byN[n])); return; }
-      m=dir.match(/^(\d{4}-\d{2}-\d{2})\s*-\s*(Post|Carrossel|Reels?|Arte)\b/i);
-      if(m){ const f0=feedOn(m[1]); if(f0.length===1){ add(f0[0],fs); return; }
-        /* "Arte <Nome>" sem post de feed no dia: é story único (ex.: "Melhorias Belle News 4 · arte única"); usa só o arquivo 9x16 */
-        const an=/^arte$/i.test(m[2])&&dir.match(/^\d{4}-\d{2}-\d{2}\s*-\s*Arte\s+(.+?)\s*-\s*\d{2}-\d{2}-\d{4}$/i);
-        if(an){ const sl=stSlug(an[1]), one=storiesOn(m[1]).filter(x=>x.kind==='story'&&x.of===1&&x.seqSlug&&impSame(x,sl));
-          if(one.length===1){ const v=fs.filter(f=>/9\s*x\s*16|stor/i.test(f.name)); add(one[0],v.length?v:fs.slice(0,1)); return; } }
-        impMiss.push(dir); return; }
+        Object.keys(byN).forEach(n=>add(cands.find(x=>x.n===+n),byN[n],1,dir)); return; }
+      m=dir.match(/^(\d{4}-\d{2}-\d{2})\s*-\s*(Post|Carrossel|Reels?|Arte)\b\s*(.*?)(?:\s*-\s*\d{2}-\d{2}-\d{4})?\s*$/i);
+      if(m){ const name=m[3]||'';
+        /* "Arte <Nome>" que combina com um story único da sequência: vai para o story (só o arquivo 9x16), mesmo com post no feed no dia */
+        if(/^arte$/i.test(m[2])&&name){ const st=impArteStory(m[1],name);
+          if(st){ if(st.date!==m[1]) impMoved.push(dir+' → '+shortDay(st.date)); const v=fs.filter(f=>/9\s*x\s*16|stor/i.test(f.name)); add(st.it,v.length?v:fs.slice(0,1),1,dir); return; } }
+        const p=impFeedPick(m[1],name,m[2]);
+        if(!p){ impMiss.push(dir); return; }
+        if(p.date!==m[1]) impMoved.push(dir+' → '+shortDay(p.date));
+        add(p.it,fs,p.s,dir); return; }
       if(/black\s*friday/i.test(dir)&&!/^\d{4}/.test(dir)){ fs.forEach(f=>{ const k=f.name.match(/BlackFriday_0?(\d+)/i); if(!k) return; const re=new RegExp('^Arte 0?'+k[1]+'\\b','i');
-        stories.filter(x=>re.test(x.copy||'')).forEach(x=>add(x,[f])); }); }
+        stories.filter(x=>re.test(x.copy||'')).forEach(x=>add(x,[f],1,dir)); }); }
     });
-    impHave=[...have.values()];
-    return [...jobs.values()].sort((a,b)=>a.it.date<b.it.date?-1:a.it.date>b.it.date?1:0);
+    const jobs=[], have=[], won=new Set(); claims.forEach(c=>won.add(c.dir));
+    claims.forEach(c=>{ (artIds(c.it).length?have:jobs).push({it:c.it,fs:c.fs});
+      c.lost.forEach(d=>{ if(!won.has(d)&&impMiss.indexOf(d+' (o item ficou com outra pasta)')<0) impMiss.push(d+' (o item ficou com outra pasta)'); }); });
+    impHave=have;
+    return jobs.sort((a,b)=>a.it.date<b.it.date?-1:a.it.date>b.it.date?1:0);
   }
   let impBusy=false, impBooted=false;
   function impKick(){ if(loaded&&dbReady&&!impBooted){ impBooted=true; impBoot(); } }

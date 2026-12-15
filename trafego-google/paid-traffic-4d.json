@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T08:20:08-03:00",
+  "generated_at": "2026-12-15T13:20:09-03:00",
   "customer_id": "5616239123",
   "currency": "BRL",
   "period": {
@@ -22,7 +22,7 @@
       "budget_daily": 279.94,
       "budget_resource": "customers/5616239123/campaignBudgets/14650649218",
       "budget_shared": false,
-      "impressions": 4184,
+      "impressions": 4188,
       "clicks": 173,
       "spend": 1120.5,
       "conversions": 12.0,
@@ -63,13 +63,13 @@
       "impressions": 11841,
       "clicks": 344,
       "spend": 755.77,
-      "conversions": 8.12,
+      "conversions": 9.12,
       "conversion_value": 0.0,
-      "conversions_todas": 8.12,
+      "conversions_todas": 9.12,
       "conversion_value_todas": 0.0,
-      "cpa": 93.08,
+      "cpa": 82.87,
       "decide": "KEEP",
-      "decide_reason": "CPA 93.08 entre os limiares"
+      "decide_reason": "CPA 82.87 entre os limiares"
     },
     {
       "id": "22422796256",
@@ -169,7 +169,7 @@
     {
       "id": "24610439978",
       "name": "[DEMAND GEN][LEADS][VIDEO CARROSSEL WPP]",
-      "status": "ENABLED",
+      "status": "PAUSED",
       "channel": "DEMAND_GEN",
       "budget_daily": 30.0,
       "budget_resource": "customers/5616239123/campaignBudgets/16161732369",
@@ -181,9 +181,7 @@
       "conversion_value": 0.0,
       "conversions_todas": 1.0,
       "conversion_value_todas": 0.0,
-      "cpa": 124.47,
-      "decide": "KEEP",
-      "decide_reason": "gasto 124.47 abaixo do mínimo para julgar (150)"
+      "cpa": 124.47
     },
     {
       "id": "24462563257",
@@ -904,13 +902,13 @@
   ],
   "totals": {
     "spend": 4020.98,
-    "impressions": 28245,
+    "impressions": 28249,
     "clicks": 1844,
-    "conversions": 41.62
+    "conversions": 42.62
   },
   "kpi": {
     "nome": "cpa",
-    "valor": 96.61,
+    "valor": 94.34,
     "scale_at": 60,
     "kill_at": 300,
     "gasto_minimo_para_julgar": 150

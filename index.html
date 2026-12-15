@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="belle-ver" content="20261210182023">
+<meta name="belle-ver" content="20261215120820">
 <title>Agenda Social Belle</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#A11176">
@@ -14,10 +14,10 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>try{var t=localStorage.getItem('belle_theme');if(t)document.documentElement.dataset.theme=t;}catch(_){}</script>
-<script src="config.js?v=20261210182023"></script>
+<script src="config.js?v=20261215120820"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=20261210182023"></script>
-<script src="respostas.js?v=20261210182023"></script>
+<script src="shim.js?v=20261215120820"></script>
+<script src="respostas.js?v=20261215120820"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Open+Sans:wght@400;600&display=swap">
 <style>
@@ -1904,7 +1904,7 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
   function evMedia(a){ return isVid(a.id)||a.kind==='video'; }
   /* ---------- Lembretes de automação (ex.: trocar o gatilho de um fluxo de DM para o post novo) ----------
      Guardados como itens "lb_*" (tipo 'lembrete') na mesma tabela do app: dá para criar, editar e marcar como feito sem PR.
-     Ficam em destaque na Visão geral nos 7 dias antes, numa faixa no topo de todas as telas no dia (e depois, até marcar como feito),
+     Ficam em destaque na Visão geral nos 7 dias antes, numa faixa no topo de todas as telas só no dia (depois que o dia passa, saem das listas),
      no calendário, nas semanas e no dia aberto. Cada um tem o botão "Agendar no Google Agenda" com tudo preenchido. */
   let lbNew=false, lbConfirm=null;
   function lbList(all){ const out=[]; meta.forEach((v,id)=>{ if(id.indexOf('lb_')===0&&v&&v.tipo==='lembrete'&&!v.removido&&(all||!v.feito)) out.push(Object.assign({},v,{id})); });
@@ -1912,7 +1912,9 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
   const lbOn=d=>lbList(true).filter(x=>x.data===d);
   const lbNowHM=()=>{ const n=new Date(); return pad(n.getHours())+':'+pad(n.getMinutes()); };
   /* Pendentes que precisam aparecer: atrasados, de hoje e dos próximos "dias" dias */
-  const lbSoon=dias=>{ const t=todayIso(), end=addDays(t,dias); return lbList().filter(x=>x.data&&x.data<=end); };
+  /* Lembrete cujo dia já passou (ontem para trás) sai das listas: some da Visão geral, da faixa, do contador e dos pendentes */
+  const lbPast=x=>!!x.data&&x.data<todayIso();
+  const lbSoon=dias=>{ const t=todayIso(), end=addDays(t,dias); return lbList().filter(x=>x.data&&x.data>=t&&x.data<=end); };
   function lbWhen(x){ if(!x.data) return 'Data a definir'; const n=dleft(x.data), h=x.hora?' às '+x.hora.replace(':','h'):'';
     if(n<0) return 'Atrasado desde '+shortDay(x.data)+h;
     if(n===0) return 'Hoje'+h+(x.hora&&x.hora<lbNowHM()?' · já passou do horário':'');
@@ -1941,10 +1943,10 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
         +'<h3>'+esc(lbTitle(x))+'</h3>'+(lbTags(x)?'<div class="lbtags">'+lbTags(x)+'</div>':'')
         +(x.passos?'<p class="lbp">'+esc(x.passos)+'</p>':'')+lbActs(x,true)+'</div>'; }).join('')+'</section>';
   }
-  /* Faixa no topo das outras telas: no dia e enquanto estiver atrasado */
+  /* Faixa no topo das outras telas: só no dia */
   function lbBar(){
     const el=$('#lbbar'); if(!el) return;
-    const L=view==='painel'||view==='lembretes'?[]:lbList().filter(x=>x.data&&x.data<=todayIso());
+    const L=view==='painel'||view==='lembretes'?[]:lbList().filter(x=>x.data&&x.data===todayIso());
     el.innerHTML=L.map(x=>'<div class="lbbar '+lbUrg(x)+'"><span class="lbbi">'+ic.bell+'</span><span class="lbbt"><b>'+esc(lbWhen(x))+': '+esc(lbTitle(x))+'</b>'+(x.palavra?'<small>Palavra-chave '+esc(x.palavra)+(x.fluxo?' · fluxo '+esc(x.fluxo):'')+'</small>':'')+'</span>'+lbActs(x,false)+'</div>').join('');
   }
   /* Bloco dentro do dia aberto */
@@ -1964,8 +1966,8 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
     setTimeout(renderAll,0);
   }
   function renderLembretes(){
-    const L=lbList(true), P=L.filter(x=>!x.feito), F=L.filter(x=>x.feito).sort((a,b)=>(b.feito||0)-(a.feito||0)); let h='';
-    h+='<p class="hint" style="margin-top:0">Coisas com dia e hora que não podem passar, como trocar o gatilho de um fluxo de DM para o post novo. Aparecem em destaque na Visão geral na semana, numa faixa no topo de todas as telas no dia e no calendário, até você marcar "Já fiz".</p>';
+    const L=lbList(true), P=L.filter(x=>!x.feito&&!lbPast(x)), F=L.filter(x=>x.feito||lbPast(x)).sort((a,b)=>((b.data||'')+(b.hora||'')).localeCompare((a.data||'')+(a.hora||''))||(b.feito||0)-(a.feito||0)); let h='';
+    h+='<p class="hint" style="margin-top:0">Coisas com dia e hora que não podem passar, como trocar o gatilho de um fluxo de DM para o post novo. Aparecem em destaque na Visão geral na semana, numa faixa no topo de todas as telas no dia e no calendário. Depois que o dia passa, saem da lista sozinhos.</p>';
     h+='<div class="evtop edonly">'+(lbNew?'<div class="vcard lbform"><div class="evf">'
       +'<label class="f" style="grid-column:1/-1">O que fazer<input class="in" id="lb-tit" placeholder="Ex.: Trocar o gatilho do fluxo LISTA para o post novo"></label>'
       +'<label class="f">Dia<input class="in" type="date" id="lb-data"></label><label class="f">Horário<input class="in" type="time" id="lb-hora" value="16:35"></label>'
@@ -1973,7 +1975,7 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
       +'<label class="f" style="grid-column:1/-1">Passo a passo (opcional)<textarea class="in" id="lb-pas" rows="2"></textarea></label></div>'
       +'<div class="row" style="margin-top:10px"><button class="btn primary" data-act="lbcreate">'+ic.check+'Criar lembrete</button><button class="btn" data-act="lbnew">Cancelar</button></div></div>'
       :'<button class="btn" data-act="lbnew">'+ic.plus+'Novo lembrete</button>')+'</div>';
-    if(!P.length) h+='<p class="empty">Nenhum lembrete pendente.</p>';
+    if(!P.length) h+='<p class="empty">Nenhum lembrete daqui para frente.</p>';
     P.forEach(x=>{ const u=lbUrg(x);
       h+='<section class="vcard lbcard '+u+'" id="'+esc(x.id)+'"><div class="evh"><div><span class="evk">'+esc(lbWhen(x))+'</span><h2>'+esc(lbTitle(x))+'</h2></div>'+(lbTags(x)?'<div class="lbtags">'+lbTags(x)+'</div>':'')+'</div>'
         +(x.passos?'<p class="lbp">'+esc(x.passos)+'</p>':'')+lbActs(x,true)
@@ -1985,7 +1987,7 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
         +'<label class="f">Palavra-chave<input class="in evin" data-ev="'+esc(x.id)+'" data-k="palavra" value="'+esc(x.palavra||'')+'"></label>'
         +'<label class="f" style="grid-column:1/-1">Passo a passo<textarea class="in evin" data-ev="'+esc(x.id)+'" data-k="passos" rows="2">'+esc(x.passos||'')+'</textarea></label></div>'
         +'<div class="row" style="margin-top:10px">'+(lbConfirm===x.id?'<button class="btn danger" data-act="lbdel" data-id="'+esc(x.id)+'">Confirmar: apagar lembrete</button><button class="btn" data-act="lbask" data-id="">Cancelar</button>':'<button class="btn" data-act="lbask" data-id="'+esc(x.id)+'">Apagar lembrete</button>')+'</div></details></section>'; });
-    if(F.length) h+='<details class="vcard lbdone"><summary>Feitos ('+F.length+')</summary>'+F.map(x=>'<div class="lbfr"><span><b>'+esc(lbTitle(x))+'</b><small>'+(x.data?shortDay(x.data)+(x.hora?' às '+esc(x.hora):''):'')+(x.palavra?' · '+esc(x.palavra):'')+'</small></span><button class="btn sm edonly" data-act="lbundo" data-id="'+esc(x.id)+'">Desfazer</button></div>').join('')+'</details>';
+    if(F.length) h+='<details class="vcard lbdone"><summary>Feitos e passados ('+F.length+')</summary>'+F.map(x=>'<div class="lbfr"><span><b>'+esc(lbTitle(x))+'</b><small>'+(x.data?shortDay(x.data)+(x.hora?' às '+esc(x.hora):''):'')+(x.palavra?' · '+esc(x.palavra):'')+(x.feito?'':' · dia passou')+'</small></span>'+(x.feito?'<button class="btn sm edonly" data-act="lbundo" data-id="'+esc(x.id)+'">Desfazer</button>':'<button class="btn sm edonly" data-act="lbdel" data-id="'+esc(x.id)+'">Apagar</button>')+'</div>').join('')+'</details>';
     return h;
   }
   function renderEventos(){
@@ -2882,7 +2884,7 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
       $('#today-txt').textContent=sub;
       const bh=$('#tab-hoje .ct'); const nH=storiesOn(todayIso()).filter(x=>x.kind==='story').concat(feedOn(todayIso())).filter(x=>statusOf(x)!=='Publicado'&&statusOf(x)!=='Agendado').length; if(bh){ bh.textContent=nH; bh.hidden=!nH; } }
     const nLate=loaded?feed.filter(x=>x.date>=todayIso()&&x.date<=addDays(todayIso(),6)&&statusOf(x)!=='Agendado'&&statusOf(x)!=='Publicado').length:0, nIdeas=(()=>{ try{ return idList().filter(x=>!x.usada).length; }catch(_){ return 0; } })();
-    [['painel','Visão geral',ic.dash],['trafego','Meta Ads',ic.metaads],['google','Google Ads',ic.gads],['ga4','GA4',ic.ga4],['cal','Calendário',ic.month,nLate,'Posts dos próximos 7 dias ainda sem agendar'],['feed','Prévia do feed',ic.grid],['prog','Programar posts',ic.send],['ideias','Ideias',ic.bulb,nIdeas,'Ideias guardadas ainda não usadas'],['metricas','Plataformas',ic.ig],['posts','Posts',ic.img],['respostas','Respostas',ic.ig,(window.belleRespostas?belleRespostas.count():0),'Comentários e DMs esperando resposta'],['trends','Trending topics',ic.trend],['eventos','Eventos',ic.star,evList().length,'Eventos ativos'],['lembretes','Lembretes',ic.bell,lbSoon(7).length,'Lembretes pendentes até daqui a 7 dias'],['config','Configurações',ic.gear]].forEach(t=>{ const b=$('#tab-'+t[0]); if(!b) return; b.innerHTML=t[2]+'<span class="lb">'+t[1]+'</span>'+(t[3]?'<span class="ct" title="'+t[4]+'">'+t[3]+'</span>':''); b.title=t[1]; b.setAttribute('aria-selected',String(view===t[0])); });
+    [['painel','Visão geral',ic.dash],['trafego','Meta Ads',ic.metaads],['google','Google Ads',ic.gads],['ga4','GA4',ic.ga4],['cal','Calendário',ic.month,nLate,'Posts dos próximos 7 dias ainda sem agendar'],['feed','Prévia do feed',ic.grid],['prog','Programar posts',ic.send],['ideias','Ideias',ic.bulb,nIdeas,'Ideias guardadas ainda não usadas'],['metricas','Plataformas',ic.ig],['posts','Posts',ic.img],['respostas','Respostas',ic.ig,(window.belleRespostas?belleRespostas.count():0),'Comentários e DMs esperando resposta'],['trends','Trending topics',ic.trend],['eventos','Eventos',ic.star,evList().length,'Eventos ativos'],['lembretes','Lembretes',ic.bell,lbSoon(7).length,'Lembretes de hoje até daqui a 7 dias'],['config','Configurações',ic.gear]].forEach(t=>{ const b=$('#tab-'+t[0]); if(!b) return; b.innerHTML=t[2]+'<span class="lb">'+t[1]+'</span>'+(t[3]?'<span class="ct" title="'+t[4]+'">'+t[3]+'</span>':''); b.title=t[1]; b.setAttribute('aria-selected',String(view===t[0])); });
     const v=$('#view'); const evTyping=()=>{ const a=document.activeElement; return !!(a&&v.contains(a)&&/INPUT|TEXTAREA/.test(a.tagName)); };
     const wkOld=v.dataset.v==='painel'&&view==='painel'?v.querySelector('.wkx'):null, wkLeft=wkOld?wkOld.scrollLeft:null;
     if(!loaded&&!feed.length&&view!=='trafego'&&view!=='google'&&view!=='ga4'&&view!=='metricas'&&view!=='respostas'&&view!=='config'){ v.innerHTML='<p class="empty">Carregando os posts e stories da planilha Estratégia Social…</p>'; }

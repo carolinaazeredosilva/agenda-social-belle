@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T08:05:06-03:00",
+  "generated_at": "2026-12-17T08:06:40-03:00",
   "window_days": 7,
   "ad_account_id": "act_202455107872931",
   "currency": "BRL",
@@ -9,16 +9,16 @@
   "primary_kpi": "cpl",
   "kpis_summary": {
     "cpl": {
-      "value": 7.8532,
+      "value": 7.8553,
       "target": 30.0,
       "delta_pct": -73.8,
       "status": "green"
     }
   },
-  "spend_total": 2041.84,
+  "spend_total": 2042.39,
   "raws_total": {
-    "spend": 2041.8400000000001,
-    "impressions": 394387,
+    "spend": 2042.3899999999999,
+    "impressions": 394391,
     "clicks": 3135,
     "reach": 343656,
     "leads": 260.0,
@@ -33,8 +33,8 @@
       "name": "[29/04][LEADS - LP TESTE GRÁTIS][ABO]",
       "objective": "OUTCOME_LEADS",
       "raws": {
-        "spend": 273.88,
-        "impressions": 181521,
+        "spend": 273.89000000000004,
+        "impressions": 181522,
         "clicks": 608,
         "reach": 177984,
         "leads": 4.0,
@@ -48,8 +48,8 @@
           "adset_id": "120246960562250409",
           "name": "[01][IG][ABERTO] UTMS MODIFICADAS 23/11",
           "raws": {
-            "spend": 273.88,
-            "impressions": 181521,
+            "spend": 273.89000000000004,
+            "impressions": 181522,
             "clicks": 608,
             "reach": 177984,
             "leads": 4.0,
@@ -63,8 +63,8 @@
               "ad_id": "120246960562070409",
               "ad_name": "[01][VIDEO][A GESTAO VIROU UM CAOS?]",
               "raws": {
-                "spend": 92.24,
-                "impressions": 1696,
+                "spend": 92.25,
+                "impressions": 1697,
                 "clicks": 35,
                 "reach": 1286,
                 "leads": 2.0,
@@ -73,9 +73,9 @@
                 "messages": 0.0,
                 "installs": 0.0
               },
-              "spend": 92.24,
+              "spend": 92.25,
               "metrics": {
-                "cpl": 46.12
+                "cpl": 46.125
               },
               "decide": "KILL",
               "decide_reason": "cpl 46.12 > 45.00 (54% acima da meta)"
@@ -228,15 +228,15 @@
               "decide_reason": "amostra insuficiente"
             }
           ],
-          "spend": 273.88,
+          "spend": 273.89000000000004,
           "metrics": {
-            "cpl": 68.47
+            "cpl": 68.47250000000001
           }
         }
       ],
-      "spend": 273.88,
+      "spend": 273.89000000000004,
       "metrics": {
-        "cpl": 68.47
+        "cpl": 68.47250000000001
       },
       "decide": "KILL",
       "effective_status": "ACTIVE",
@@ -555,8 +555,8 @@
       "name": "[09/11][LEADS - LP BELLE CHAT][CBO]",
       "objective": "OUTCOME_LEADS",
       "raws": {
-        "spend": 169.45999999999998,
-        "impressions": 30737,
+        "spend": 169.99999999999997,
+        "impressions": 30740,
         "clicks": 112,
         "reach": 29552,
         "leads": 10.0,
@@ -570,8 +570,8 @@
           "adset_id": "120253420638980409",
           "name": "[01][IG][ABERTO]",
           "raws": {
-            "spend": 169.45999999999998,
-            "impressions": 30737,
+            "spend": 169.99999999999997,
+            "impressions": 30740,
             "clicks": 112,
             "reach": 29552,
             "leads": 10.0,
@@ -669,8 +669,8 @@
               "ad_id": "120253669894450409",
               "ad_name": "[08][ESTATICO][22H A CLINICA FECHOU]",
               "raws": {
-                "spend": 108.64,
-                "impressions": 2262,
+                "spend": 109.18,
+                "impressions": 2265,
                 "clicks": 27,
                 "reach": 1593,
                 "leads": 8.0,
@@ -679,12 +679,12 @@
                 "messages": 0.0,
                 "installs": 0.0
               },
-              "spend": 108.64,
+              "spend": 109.18,
               "metrics": {
-                "cpl": 13.58
+                "cpl": 13.6475
               },
               "decide": "SCALE",
-              "decide_reason": "cpl 13.58 ≤ 24.00 (55% abaixo da meta)"
+              "decide_reason": "cpl 13.65 ≤ 24.00 (55% abaixo da meta)"
             },
             {
               "ad_id": "120253861179920409",
@@ -729,15 +729,15 @@
               "decide_reason": "spend R$12.92 < min R$36.00"
             }
           ],
-          "spend": 169.45999999999998,
+          "spend": 169.99999999999997,
           "metrics": {
-            "cpl": 16.945999999999998
+            "cpl": 16.999999999999996
           }
         }
       ],
-      "spend": 169.45999999999998,
+      "spend": 169.99999999999997,
       "metrics": {
-        "cpl": 16.945999999999998
+        "cpl": 16.999999999999996
       },
       "decide": "SCALE",
       "effective_status": "ACTIVE",

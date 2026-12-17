@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T08:05:04-03:00",
+  "generated_at": "2026-12-17T08:06:39-03:00",
   "window_days": 4,
   "ad_account_id": "act_202455107872931",
   "currency": "BRL",
@@ -9,16 +9,16 @@
   "primary_kpi": "cpl",
   "kpis_summary": {
     "cpl": {
-      "value": 7.4055,
+      "value": 7.4092,
       "target": 30.0,
       "delta_pct": -75.3,
       "status": "green"
     }
   },
-  "spend_total": 1066.39,
+  "spend_total": 1066.93,
   "raws_total": {
-    "spend": 1066.3900000000003,
-    "impressions": 149703,
+    "spend": 1066.9300000000003,
+    "impressions": 149706,
     "clicks": 1443,
     "reach": 136470,
     "leads": 144.0,
@@ -513,8 +513,8 @@
       "name": "[09/11][LEADS - LP BELLE CHAT][CBO]",
       "objective": "OUTCOME_LEADS",
       "raws": {
-        "spend": 95.82,
-        "impressions": 9212,
+        "spend": 96.35999999999999,
+        "impressions": 9215,
         "clicks": 38,
         "reach": 8683,
         "leads": 8.0,
@@ -528,8 +528,8 @@
           "adset_id": "120253420638980409",
           "name": "[01][IG][ABERTO]",
           "raws": {
-            "spend": 95.82,
-            "impressions": 9212,
+            "spend": 96.35999999999999,
+            "impressions": 9215,
             "clicks": 38,
             "reach": 8683,
             "leads": 8.0,
@@ -564,8 +564,8 @@
               "ad_id": "120253669894450409",
               "ad_name": "[08][ESTATICO][22H A CLINICA FECHOU]",
               "raws": {
-                "spend": 74.34,
-                "impressions": 1404,
+                "spend": 74.88,
+                "impressions": 1407,
                 "clicks": 20,
                 "reach": 1048,
                 "leads": 6.0,
@@ -574,12 +574,12 @@
                 "messages": 0.0,
                 "installs": 0.0
               },
-              "spend": 74.34,
+              "spend": 74.88,
               "metrics": {
-                "cpl": 12.39
+                "cpl": 12.479999999999999
               },
               "decide": "SCALE",
-              "decide_reason": "cpl 12.39 ≤ 24.00 (59% abaixo da meta)"
+              "decide_reason": "cpl 12.48 ≤ 24.00 (58% abaixo da meta)"
             },
             {
               "ad_id": "120253861179920409",
@@ -624,15 +624,15 @@
               "decide_reason": "spend R$11.68 < min R$36.00"
             }
           ],
-          "spend": 95.82,
+          "spend": 96.35999999999999,
           "metrics": {
-            "cpl": 11.9775
+            "cpl": 12.044999999999998
           }
         }
       ],
-      "spend": 95.82,
+      "spend": 96.35999999999999,
       "metrics": {
-        "cpl": 11.9775
+        "cpl": 12.044999999999998
       },
       "decide": "SCALE",
       "effective_status": "ACTIVE",

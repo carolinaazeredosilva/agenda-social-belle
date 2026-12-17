@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T08:20:12-03:00",
+  "generated_at": "2026-12-17T13:20:08-03:00",
   "customer_id": "5616239123",
   "currency": "BRL",
   "period": {
@@ -44,13 +44,13 @@
       "impressions": 7172,
       "clicks": 2105,
       "spend": 1269.0,
-      "conversions": 25.0,
+      "conversions": 26.0,
       "conversion_value": 0.0,
-      "conversions_todas": 25.0,
+      "conversions_todas": 26.0,
       "conversion_value_todas": 0.0,
-      "cpa": 50.76,
+      "cpa": 48.81,
       "decide": "SCALE",
-      "decide_reason": "CPA 50.76 <= scale_at 60"
+      "decide_reason": "CPA 48.81 <= scale_at 60"
     },
     {
       "id": "22808230053",
@@ -904,11 +904,11 @@
     "spend": 6011.77,
     "impressions": 40292,
     "clicks": 3313,
-    "conversions": 67.0
+    "conversions": 68.0
   },
   "kpi": {
     "nome": "cpa",
-    "valor": 89.73,
+    "valor": 88.41,
     "scale_at": 60,
     "kill_at": 300,
     "gasto_minimo_para_julgar": 150

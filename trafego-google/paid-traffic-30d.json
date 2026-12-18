@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T08:20:14-03:00",
+  "generated_at": "2026-12-18T13:20:16-03:00",
   "customer_id": "5616239123",
   "currency": "BRL",
   "period": {
@@ -19,10 +19,10 @@
       "name": "[PMAX][LEADS] Belle - Cadastro no trial",
       "status": "ENABLED",
       "channel": "PERFORMANCE_MAX",
-      "budget_daily": 31.0,
+      "budget_daily": 130.0,
       "budget_resource": "customers/5616239123/campaignBudgets/14650649218",
       "budget_shared": false,
-      "impressions": 19459,
+      "impressions": 19468,
       "clicks": 2126,
       "spend": 4869.89,
       "conversions": 161.12,
@@ -36,7 +36,7 @@
     {
       "id": "22808230053",
       "name": "[PMAX][TRAFEGO] Conheça o Belle Software (topo de funil)",
-      "status": "ENABLED",
+      "status": "PAUSED",
       "channel": "PERFORMANCE_MAX",
       "budget_daily": 31.0,
       "budget_resource": "customers/5616239123/campaignBudgets/14768243741",
@@ -48,16 +48,14 @@
       "conversion_value": 0.0,
       "conversions_todas": 102.95,
       "conversion_value_todas": 0.0,
-      "cpa": 38.31,
-      "decide": "SCALE",
-      "decide_reason": "CPA 38.31 <= scale_at 60"
+      "cpa": 38.31
     },
     {
       "id": "21708075117",
       "name": "[SEARCH][TRAFEGO] Branding Belle",
       "status": "ENABLED",
       "channel": "SEARCH",
-      "budget_daily": 31.0,
+      "budget_daily": 80.0,
       "budget_resource": "customers/5616239123/campaignBudgets/13936392922",
       "budget_shared": false,
       "impressions": 23811,
@@ -74,7 +72,7 @@
     {
       "id": "22422796256",
       "name": "[SEARCH][LEADS] Belle - Cadastro no trial #2",
-      "status": "ENABLED",
+      "status": "PAUSED",
       "channel": "SEARCH",
       "budget_daily": 31.0,
       "budget_resource": "customers/5616239123/campaignBudgets/14476103473",
@@ -86,14 +84,12 @@
       "conversion_value": 0.0,
       "conversions_todas": 18.0,
       "conversion_value_todas": 0.0,
-      "cpa": 115.67,
-      "decide": "KEEP",
-      "decide_reason": "CPA 115.67 entre os limiares"
+      "cpa": 115.67
     },
     {
       "id": "21603539756",
       "name": "[SEARCH][LEADS] Belle - Cadastro no trial",
-      "status": "ENABLED",
+      "status": "PAUSED",
       "channel": "SEARCH",
       "budget_daily": 31.0,
       "budget_resource": "customers/5616239123/campaignBudgets/13850455632",
@@ -105,16 +101,14 @@
       "conversion_value": 0.0,
       "conversions_todas": 10.0,
       "conversion_value_todas": 0.0,
-      "cpa": 182.88,
-      "decide": "KEEP",
-      "decide_reason": "CPA 182.88 entre os limiares"
+      "cpa": 182.88
     },
     {
       "id": "24542195906",
       "name": "[SEARCH][LEADS][ODONTOGRAMA]",
       "status": "ENABLED",
       "channel": "SEARCH",
-      "budget_daily": 31.0,
+      "budget_daily": 20.0,
       "budget_resource": "customers/5616239123/campaignBudgets/16106568870",
       "budget_shared": false,
       "impressions": 3341,
@@ -131,7 +125,7 @@
     {
       "id": "24548083588",
       "name": "[SEARCH][LEADS][HOF]",
-      "status": "ENABLED",
+      "status": "PAUSED",
       "channel": "SEARCH",
       "budget_daily": 31.0,
       "budget_resource": "customers/5616239123/campaignBudgets/16101667145",
@@ -143,14 +137,12 @@
       "conversion_value": 0.0,
       "conversions_todas": 8.0,
       "conversion_value_todas": 0.0,
-      "cpa": 135.37,
-      "decide": "KEEP",
-      "decide_reason": "CPA 135.37 entre os limiares"
+      "cpa": 135.37
     },
     {
       "id": "24462563257",
       "name": "[SEARCH][LEADS][BELLE CHAT]",
-      "status": "ENABLED",
+      "status": "PAUSED",
       "channel": "SEARCH",
       "budget_daily": 31.0,
       "budget_resource": "customers/5616239123/campaignBudgets/16024981674",
@@ -162,14 +154,12 @@
       "conversion_value": 0.0,
       "conversions_todas": 11.0,
       "conversion_value_todas": 0.0,
-      "cpa": 180.71,
-      "decide": "KEEP",
-      "decide_reason": "CPA 180.71 entre os limiares"
+      "cpa": 180.71
     },
     {
       "id": "24592177403",
       "name": "Cadência ICP | Pesquisa | Gestão com equipe",
-      "status": "ENABLED",
+      "status": "PAUSED",
       "channel": "SEARCH",
       "budget_daily": 31.0,
       "budget_resource": "customers/5616239123/campaignBudgets/16148613526",
@@ -181,9 +171,7 @@
       "conversion_value": 0.0,
       "conversions_todas": 0.0,
       "conversion_value_todas": 0.0,
-      "cpa": null,
-      "decide": "KILL",
-      "decide_reason": "481.58 gastos sem conversão (kill_at 300)"
+      "cpa": null
     },
     {
       "id": "24610439978",
@@ -902,7 +890,7 @@
   ],
   "totals": {
     "spend": 20260.35,
-    "impressions": 112473,
+    "impressions": 112482,
     "clicks": 13305,
     "conversions": 403.9
   },

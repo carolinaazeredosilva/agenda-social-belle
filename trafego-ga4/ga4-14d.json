@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-18T13:20:40-03:00",
+  "generated_at": "2026-12-21T08:20:46-03:00",
   "property_id": "322913055",
   "period": {
-    "start": "2026-12-04",
-    "end": "2026-12-17",
+    "start": "2026-12-07",
+    "end": "2026-12-20",
     "days": 14
   },
   "key_events": [
@@ -23,13 +23,13 @@
       "medium": "(none)",
       "campaign": "(direct)",
       "grupo": "direto",
-      "sessions": 5791,
-      "engaged_sessions": 1657,
-      "users": 2503,
-      "new_users": 1818,
-      "key_events": 78,
+      "sessions": 5679,
+      "engaged_sessions": 1625,
+      "users": 2490,
+      "new_users": 1833,
+      "key_events": 44,
       "eventos": {
-        "sign_up": 6
+        "sign_up": 10
       }
     },
     {
@@ -37,13 +37,13 @@
       "medium": "cpc",
       "campaign": "[SEARCH][TRAFEGO] Branding Belle",
       "grupo": "google_pago",
-      "sessions": 4341,
-      "engaged_sessions": 1366,
-      "users": 1789,
-      "new_users": 1022,
-      "key_events": 93,
+      "sessions": 4043,
+      "engaged_sessions": 1261,
+      "users": 1704,
+      "new_users": 965,
+      "key_events": 52,
       "eventos": {
-        "sign_up": 21
+        "sign_up": 24
       }
     },
     {
@@ -51,13 +51,13 @@
       "medium": "organic",
       "campaign": "(organic)",
       "grupo": "busca_organica",
-      "sessions": 3059,
-      "engaged_sessions": 926,
-      "users": 1025,
-      "new_users": 441,
-      "key_events": 46,
+      "sessions": 3203,
+      "engaged_sessions": 957,
+      "users": 1108,
+      "new_users": 481,
+      "key_events": 26,
       "eventos": {
-        "sign_up": 10
+        "sign_up": 12
       }
     },
     {
@@ -65,13 +65,13 @@
       "medium": "paid_social",
       "campaign": "leads_lp_automacao",
       "grupo": "meta_pago",
-      "sessions": 2150,
-      "engaged_sessions": 805,
-      "users": 2080,
-      "new_users": 2034,
-      "key_events": 328,
+      "sessions": 2007,
+      "engaged_sessions": 756,
+      "users": 1918,
+      "new_users": 1868,
+      "key_events": 353,
       "eventos": {
-        "sign_up": 134
+        "sign_up": 165
       }
     },
     {
@@ -79,11 +79,11 @@
       "medium": "cpc",
       "campaign": "[PMAX][TRAFEGO] Conheça o Belle Software (topo de funil)",
       "grupo": "google_pago",
-      "sessions": 1380,
-      "engaged_sessions": 511,
-      "users": 787,
-      "new_users": 484,
-      "key_events": 87,
+      "sessions": 1261,
+      "engaged_sessions": 447,
+      "users": 695,
+      "new_users": 403,
+      "key_events": 23,
       "eventos": {
         "sign_up": 12
       }
@@ -94,10 +94,10 @@
       "campaign": "(organic)",
       "grupo": "busca_organica",
       "sessions": 1073,
-      "engaged_sessions": 381,
-      "users": 397,
-      "new_users": 167,
-      "key_events": 18,
+      "engaged_sessions": 375,
+      "users": 395,
+      "new_users": 168,
+      "key_events": 8,
       "eventos": {
         "sign_up": 2
       }
@@ -107,51 +107,53 @@
       "medium": "cpc",
       "campaign": "branding",
       "grupo": "google_pago",
-      "sessions": 680,
-      "engaged_sessions": 208,
+      "sessions": 688,
+      "engaged_sessions": 212,
       "users": 110,
-      "new_users": 13,
-      "key_events": 0,
-      "eventos": {}
+      "new_users": 12,
+      "key_events": 1,
+      "eventos": {
+        "sign_up": 1
+      }
     },
     {
       "source": "ntp.msn.com",
       "medium": "referral",
       "campaign": "(referral)",
       "grupo": "outros",
-      "sessions": 473,
-      "engaged_sessions": 175,
-      "users": 61,
+      "sessions": 491,
+      "engaged_sessions": 186,
+      "users": 63,
       "new_users": 0,
       "key_events": 0,
       "eventos": {}
-    },
-    {
-      "source": "ig",
-      "medium": "paid_social",
-      "campaign": "leads_lp_teste_gratis_abo",
-      "grupo": "meta_pago",
-      "sessions": 462,
-      "engaged_sessions": 39,
-      "users": 459,
-      "new_users": 450,
-      "key_events": 21,
-      "eventos": {
-        "sign_up": 5
-      }
     },
     {
       "source": "google",
       "medium": "cpc",
       "campaign": "[PMAX][LEADS] Belle - Cadastro no trial",
       "grupo": "google_pago",
-      "sessions": 456,
-      "engaged_sessions": 255,
-      "users": 354,
-      "new_users": 300,
-      "key_events": 48,
+      "sessions": 482,
+      "engaged_sessions": 271,
+      "users": 377,
+      "new_users": 320,
+      "key_events": 50,
       "eventos": {
-        "sign_up": 18
+        "sign_up": 20
+      }
+    },
+    {
+      "source": "ig",
+      "medium": "paid_social",
+      "campaign": "leads_lp_teste_gratis_abo",
+      "grupo": "meta_pago",
+      "sessions": 386,
+      "engaged_sessions": 44,
+      "users": 382,
+      "new_users": 373,
+      "key_events": 22,
+      "eventos": {
+        "sign_up": 6
       }
     },
     {
@@ -159,11 +161,35 @@
       "medium": "cpc",
       "campaign": "(not set)",
       "grupo": "google_pago",
-      "sessions": 321,
-      "engaged_sessions": 105,
-      "users": 67,
+      "sessions": 319,
+      "engaged_sessions": 99,
+      "users": 64,
       "new_users": 12,
       "key_events": 2,
+      "eventos": {}
+    },
+    {
+      "source": "google",
+      "medium": "cpc",
+      "campaign": "pmax_belle",
+      "grupo": "google_pago",
+      "sessions": 123,
+      "engaged_sessions": 35,
+      "users": 33,
+      "new_users": 5,
+      "key_events": 0,
+      "eventos": {}
+    },
+    {
+      "source": "google",
+      "medium": "cpc",
+      "campaign": "ia_estetica",
+      "grupo": "google_pago",
+      "sessions": 93,
+      "engaged_sessions": 35,
+      "users": 7,
+      "new_users": 0,
+      "key_events": 0,
       "eventos": {}
     },
     {
@@ -171,36 +197,24 @@
       "medium": "paid_social",
       "campaign": "leads_lp_belle_chat_cbo",
       "grupo": "meta_pago",
-      "sessions": 152,
-      "engaged_sessions": 16,
-      "users": 152,
-      "new_users": 148,
-      "key_events": 5,
+      "sessions": 92,
+      "engaged_sessions": 18,
+      "users": 91,
+      "new_users": 88,
+      "key_events": 6,
       "eventos": {
-        "sign_up": 5
+        "sign_up": 6
       }
-    },
-    {
-      "source": "google",
-      "medium": "cpc",
-      "campaign": "pmax_belle",
-      "grupo": "google_pago",
-      "sessions": 128,
-      "engaged_sessions": 35,
-      "users": 34,
-      "new_users": 6,
-      "key_events": 0,
-      "eventos": {}
     },
     {
       "source": "google",
       "medium": "cpc",
       "campaign": "[SEARCH][LEADS][HOF]",
       "grupo": "google_pago",
-      "sessions": 105,
-      "engaged_sessions": 55,
-      "users": 77,
-      "new_users": 68,
+      "sessions": 91,
+      "engaged_sessions": 46,
+      "users": 65,
+      "new_users": 55,
       "key_events": 13,
       "eventos": {
         "sign_up": 3
@@ -209,41 +223,15 @@
     {
       "source": "google",
       "medium": "cpc",
-      "campaign": "ia_estetica",
-      "grupo": "google_pago",
-      "sessions": 95,
-      "engaged_sessions": 36,
-      "users": 7,
-      "new_users": 0,
-      "key_events": 0,
-      "eventos": {}
-    },
-    {
-      "source": "google",
-      "medium": "cpc",
       "campaign": "[SEARCH][LEADS][ODONTOGRAMA]",
       "grupo": "google_pago",
-      "sessions": 87,
+      "sessions": 83,
       "engaged_sessions": 40,
-      "users": 81,
-      "new_users": 82,
-      "key_events": 11,
+      "users": 78,
+      "new_users": 77,
+      "key_events": 12,
       "eventos": {
-        "sign_up": 5
-      }
-    },
-    {
-      "source": "ig",
-      "medium": "paid_social",
-      "campaign": "leads_lp_odontograma_cbo",
-      "grupo": "meta_pago",
-      "sessions": 87,
-      "engaged_sessions": 20,
-      "users": 81,
-      "new_users": 75,
-      "key_events": 4,
-      "eventos": {
-        "sign_up": 4
+        "sign_up": 6
       }
     },
     {
@@ -252,26 +240,12 @@
       "campaign": "(referral)",
       "grupo": "outros",
       "sessions": 75,
-      "engaged_sessions": 20,
-      "users": 31,
-      "new_users": 18,
+      "engaged_sessions": 22,
+      "users": 29,
+      "new_users": 15,
       "key_events": 1,
       "eventos": {
         "sign_up": 1
-      }
-    },
-    {
-      "source": "google",
-      "medium": "cpc",
-      "campaign": "[SEARCH][LEADS] Belle - Cadastro no trial #2",
-      "grupo": "google_pago",
-      "sessions": 74,
-      "engaged_sessions": 41,
-      "users": 61,
-      "new_users": 57,
-      "key_events": 11,
-      "eventos": {
-        "sign_up": 5
       }
     },
     {
@@ -279,10 +253,10 @@
       "medium": "(data not available)",
       "campaign": "(cross-network)",
       "grupo": "outros",
-      "sessions": 72,
-      "engaged_sessions": 39,
+      "sessions": 74,
+      "engaged_sessions": 40,
       "users": 50,
-      "new_users": 30,
+      "new_users": 29,
       "key_events": 3,
       "eventos": {
         "sign_up": 1
@@ -291,15 +265,83 @@
     {
       "source": "ig",
       "medium": "paid_social",
-      "campaign": "cadencia_icp",
+      "campaign": "leads_lp_odontograma_cbo",
       "grupo": "meta_pago",
-      "sessions": 68,
-      "engaged_sessions": 38,
-      "users": 62,
-      "new_users": 49,
-      "key_events": 36,
+      "sessions": 72,
+      "engaged_sessions": 16,
+      "users": 67,
+      "new_users": 62,
+      "key_events": 4,
       "eventos": {
         "sign_up": 4
+      }
+    },
+    {
+      "source": "ig",
+      "medium": "paid_social",
+      "campaign": "cadencia_icp",
+      "grupo": "meta_pago",
+      "sessions": 71,
+      "engaged_sessions": 33,
+      "users": 65,
+      "new_users": 55,
+      "key_events": 19,
+      "eventos": {
+        "sign_up": 5
+      }
+    },
+    {
+      "source": "(not set)",
+      "medium": "(not set)",
+      "campaign": "(not set)",
+      "grupo": "outros",
+      "sessions": 63,
+      "engaged_sessions": 0,
+      "users": 53,
+      "new_users": 0,
+      "key_events": 6,
+      "eventos": {}
+    },
+    {
+      "source": "chatgpt.com",
+      "medium": "ai-assistant",
+      "campaign": "(ai-assistant)",
+      "grupo": "outros",
+      "sessions": 62,
+      "engaged_sessions": 38,
+      "users": 43,
+      "new_users": 39,
+      "key_events": 4,
+      "eventos": {
+        "sign_up": 4
+      }
+    },
+    {
+      "source": "fb",
+      "medium": "paid_social",
+      "campaign": "leads_lp_automacao",
+      "grupo": "meta_pago",
+      "sessions": 61,
+      "engaged_sessions": 28,
+      "users": 60,
+      "new_users": 57,
+      "key_events": 8,
+      "eventos": {
+        "sign_up": 8
+      }
+    },
+    {
+      "source": "instagram",
+      "medium": "bio",
+      "campaign": "bio_instagram",
+      "grupo": "meta_organico",
+      "sessions": 56,
+      "engaged_sessions": 37,
+      "users": 55,
+      "new_users": 48,
+      "key_events": 6,
+      "eventos": {
+        "sign_up": 6
       }
     },
     {
@@ -307,63 +349,39 @@
       "medium": "cpc",
       "campaign": "[SEARCH][LEADS][BELLE CHAT]",
       "grupo": "google_pago",
-      "sessions": 67,
-      "engaged_sessions": 32,
-      "users": 62,
-      "new_users": 55,
-      "key_events": 10,
+      "sessions": 55,
+      "engaged_sessions": 26,
+      "users": 52,
+      "new_users": 45,
+      "key_events": 6,
       "eventos": {
-        "sign_up": 2
+        "sign_up": 4
       }
     },
     {
-      "source": "chatgpt.com",
-      "medium": "ai-assistant",
-      "campaign": "(ai-assistant)",
-      "grupo": "outros",
-      "sessions": 64,
-      "engaged_sessions": 39,
-      "users": 44,
-      "new_users": 39,
+      "source": "wa",
+      "medium": "paid_social",
+      "campaign": "leads_lp_automacao",
+      "grupo": "outros_pagos",
+      "sessions": 55,
+      "engaged_sessions": 18,
+      "users": 51,
+      "new_users": 52,
       "key_events": 3,
       "eventos": {
         "sign_up": 3
       }
     },
     {
-      "source": "an",
-      "medium": "paid_social",
-      "campaign": "cadencia_icp",
-      "grupo": "meta_pago",
-      "sessions": 62,
-      "engaged_sessions": 46,
-      "users": 59,
-      "new_users": 64,
-      "key_events": 110,
-      "eventos": {}
-    },
-    {
-      "source": "(not set)",
-      "medium": "(not set)",
-      "campaign": "(not set)",
-      "grupo": "outros",
-      "sessions": 61,
-      "engaged_sessions": 0,
-      "users": 54,
-      "new_users": 0,
-      "key_events": 16,
-      "eventos": {}
-    },
-    {
-      "source": "fb",
-      "medium": "paid_social",
-      "campaign": "leads_lp_automacao",
-      "grupo": "meta_pago",
-      "sessions": 57,
-      "engaged_sessions": 26,
-      "users": 56,
-      "new_users": 54,
-      "key_events": 5,
+      "source": "google",
+      "medium": "cpc",
+      "campaign": "[SEARCH][LEADS] Belle - Cadastro no trial #2",
+      "grupo": "google_pago",
+      "sessions": 47,
+      "engaged_sessions": 29,
+      "users": 42,
+      "new_users": 37,
+      "key_events": 11,
       "eventos": {
         "sign_up": 5
       }
@@ -373,55 +391,13 @@
       "medium": "cpc",
       "campaign": "[SEARCH][LEADS] Belle - Cadastro no trial",
       "grupo": "google_pago",
-      "sessions": 53,
-      "engaged_sessions": 31,
-      "users": 51,
-      "new_users": 49,
+      "sessions": 43,
+      "engaged_sessions": 25,
+      "users": 41,
+      "new_users": 39,
       "key_events": 12,
       "eventos": {
         "sign_up": 2
-      }
-    },
-    {
-      "source": "instagram",
-      "medium": "bio",
-      "campaign": "bio_instagram",
-      "grupo": "meta_organico",
-      "sessions": 50,
-      "engaged_sessions": 33,
-      "users": 50,
-      "new_users": 44,
-      "key_events": 6,
-      "eventos": {
-        "sign_up": 6
-      }
-    },
-    {
-      "source": "wa",
-      "medium": "paid_social",
-      "campaign": "leads_lp_automacao",
-      "grupo": "outros_pagos",
-      "sessions": 44,
-      "engaged_sessions": 15,
-      "users": 41,
-      "new_users": 42,
-      "key_events": 2,
-      "eventos": {
-        "sign_up": 2
-      }
-    },
-    {
-      "source": "ig",
-      "medium": "paid_social",
-      "campaign": "leads_lp_hof_cbo",
-      "grupo": "meta_pago",
-      "sessions": 40,
-      "engaged_sessions": 21,
-      "users": 33,
-      "new_users": 30,
-      "key_events": 9,
-      "eventos": {
-        "sign_up": 3
       }
     },
     {
@@ -439,6 +415,60 @@
       }
     },
     {
+      "source": "an",
+      "medium": "paid_social",
+      "campaign": "cadencia_icp",
+      "grupo": "meta_pago",
+      "sessions": 33,
+      "engaged_sessions": 12,
+      "users": 30,
+      "new_users": 30,
+      "key_events": 3,
+      "eventos": {
+        "sign_up": 1
+      }
+    },
+    {
+      "source": "ig",
+      "medium": "paid_social",
+      "campaign": "leads_lp_hof_cbo",
+      "grupo": "meta_pago",
+      "sessions": 33,
+      "engaged_sessions": 16,
+      "users": 28,
+      "new_users": 24,
+      "key_events": 9,
+      "eventos": {
+        "sign_up": 3
+      }
+    },
+    {
+      "source": "wa",
+      "medium": "paid_social",
+      "campaign": "cadencia_icp",
+      "grupo": "outros_pagos",
+      "sessions": 31,
+      "engaged_sessions": 19,
+      "users": 31,
+      "new_users": 35,
+      "key_events": 3,
+      "eventos": {
+        "sign_up": 3
+      }
+    },
+    {
+      "source": "app.playsaas.com",
+      "medium": "referral",
+      "campaign": "(referral)",
+      "grupo": "outros",
+      "sessions": 24,
+      "engaged_sessions": 8,
+      "users": 12,
+      "new_users": 6,
+      "key_events": 0,
+      "eventos": {}
+    },
+    {
       "source": "google",
       "medium": "cpc",
       "campaign": "Cadência ICP | Pesquisa | Gestão com equipe",
@@ -451,79 +481,27 @@
       "eventos": {}
     },
     {
-      "source": "wa",
-      "medium": "paid_social",
-      "campaign": "cadencia_icp",
-      "grupo": "outros_pagos",
-      "sessions": 23,
-      "engaged_sessions": 18,
-      "users": 23,
-      "new_users": 25,
-      "key_events": 15,
-      "eventos": {
-        "sign_up": 3
-      }
+      "source": "l.wl.co",
+      "medium": "referral",
+      "campaign": "(referral)",
+      "grupo": "outros",
+      "sessions": 18,
+      "engaged_sessions": 10,
+      "users": 14,
+      "new_users": 10,
+      "key_events": 2,
+      "eventos": {}
     },
     {
       "source": "bit.ly",
       "medium": "referral",
       "campaign": "(referral)",
       "grupo": "outros",
-      "sessions": 18,
+      "sessions": 17,
       "engaged_sessions": 7,
-      "users": 5,
+      "users": 4,
       "new_users": 1,
       "key_events": 0,
-      "eventos": {}
-    },
-    {
-      "source": "app.playsaas.com",
-      "medium": "referral",
-      "campaign": "(referral)",
-      "grupo": "outros",
-      "sessions": 17,
-      "engaged_sessions": 7,
-      "users": 10,
-      "new_users": 5,
-      "key_events": 0,
-      "eventos": {}
-    },
-    {
-      "source": "l.wl.co",
-      "medium": "referral",
-      "campaign": "(referral)",
-      "grupo": "outros",
-      "sessions": 17,
-      "engaged_sessions": 12,
-      "users": 13,
-      "new_users": 10,
-      "key_events": 8,
-      "eventos": {}
-    },
-    {
-      "source": "fb",
-      "medium": "paid_social",
-      "campaign": "cadencia_icp",
-      "grupo": "meta_pago",
-      "sessions": 15,
-      "engaged_sessions": 7,
-      "users": 15,
-      "new_users": 15,
-      "key_events": 13,
-      "eventos": {
-        "sign_up": 1
-      }
-    },
-    {
-      "source": "ig",
-      "medium": "social",
-      "campaign": "(referral)",
-      "grupo": "meta_organico",
-      "sessions": 15,
-      "engaged_sessions": 14,
-      "users": 14,
-      "new_users": 12,
-      "key_events": 10,
       "eventos": {}
     },
     {
@@ -535,30 +513,6 @@
       "engaged_sessions": 12,
       "users": 1,
       "new_users": 0,
-      "key_events": 0,
-      "eventos": {}
-    },
-    {
-      "source": "app.bellesoftware.com.br",
-      "medium": "referral",
-      "campaign": "(referral)",
-      "grupo": "outros",
-      "sessions": 14,
-      "engaged_sessions": 5,
-      "users": 1,
-      "new_users": 0,
-      "key_events": 0,
-      "eventos": {}
-    },
-    {
-      "source": "facebook.com",
-      "medium": "referral",
-      "campaign": "(referral)",
-      "grupo": "meta_organico",
-      "sessions": 14,
-      "engaged_sessions": 8,
-      "users": 13,
-      "new_users": 12,
       "key_events": 0,
       "eventos": {}
     },
@@ -575,26 +529,52 @@
       "eventos": {}
     },
     {
-      "source": "google",
-      "medium": "cpc",
+      "source": "app.bellesoftware.com.br",
+      "medium": "referral",
       "campaign": "(referral)",
-      "grupo": "google_pago",
-      "sessions": 9,
-      "engaged_sessions": 7,
-      "users": 2,
+      "grupo": "outros",
+      "sessions": 12,
+      "engaged_sessions": 3,
+      "users": 1,
       "new_users": 0,
       "key_events": 0,
       "eventos": {}
     },
     {
-      "source": "l.facebook.com",
+      "source": "facebook.com",
       "medium": "referral",
       "campaign": "(referral)",
       "grupo": "meta_organico",
-      "sessions": 9,
-      "engaged_sessions": 2,
-      "users": 9,
-      "new_users": 9,
+      "sessions": 12,
+      "engaged_sessions": 7,
+      "users": 12,
+      "new_users": 12,
+      "key_events": 0,
+      "eventos": {}
+    },
+    {
+      "source": "fb",
+      "medium": "paid_social",
+      "campaign": "cadencia_icp",
+      "grupo": "meta_pago",
+      "sessions": 12,
+      "engaged_sessions": 3,
+      "users": 12,
+      "new_users": 12,
+      "key_events": 3,
+      "eventos": {
+        "sign_up": 1
+      }
+    },
+    {
+      "source": "google",
+      "medium": "cpc",
+      "campaign": "(referral)",
+      "grupo": "google_pago",
+      "sessions": 12,
+      "engaged_sessions": 9,
+      "users": 2,
+      "new_users": 0,
       "key_events": 0,
       "eventos": {}
     },
@@ -603,10 +583,10 @@
       "medium": "dm_boas_vindas",
       "campaign": "boas_vindas",
       "grupo": "meta_organico",
-      "sessions": 8,
+      "sessions": 9,
       "engaged_sessions": 2,
-      "users": 4,
-      "new_users": 1,
+      "users": 5,
+      "new_users": 2,
       "key_events": 2,
       "eventos": {}
     },
@@ -615,22 +595,10 @@
       "medium": "cpc",
       "campaign": "search_leads_cadastro_trial_belle",
       "grupo": "google_pago",
-      "sessions": 7,
-      "engaged_sessions": 2,
+      "sessions": 8,
+      "engaged_sessions": 3,
       "users": 3,
       "new_users": 1,
-      "key_events": 0,
-      "eventos": {}
-    },
-    {
-      "source": "gemini.google.com",
-      "medium": "ai-assistant",
-      "campaign": "(ai-assistant)",
-      "grupo": "outros",
-      "sessions": 6,
-      "engaged_sessions": 0,
-      "users": 4,
-      "new_users": 4,
       "key_events": 0,
       "eventos": {}
     },
@@ -655,6 +623,18 @@
       "engaged_sessions": 5,
       "users": 1,
       "new_users": 0,
+      "key_events": 0,
+      "eventos": {}
+    },
+    {
+      "source": "gemini.google.com",
+      "medium": "ai-assistant",
+      "campaign": "(ai-assistant)",
+      "grupo": "outros",
+      "sessions": 5,
+      "engaged_sessions": 0,
+      "users": 3,
+      "new_users": 3,
       "key_events": 0,
       "eventos": {}
     },
@@ -695,18 +675,6 @@
       "eventos": {}
     },
     {
-      "source": "google",
-      "medium": "cpc",
-      "campaign": "pmax_leads_cadastro_trial_belle",
-      "grupo": "google_pago",
-      "sessions": 4,
-      "engaged_sessions": 1,
-      "users": 4,
-      "new_users": 2,
-      "key_events": 0,
-      "eventos": {}
-    },
-    {
       "source": "playsaas",
       "medium": "email",
       "campaign": "cadencia_icp",
@@ -719,6 +687,18 @@
       "eventos": {}
     },
     {
+      "source": "yahoo",
+      "medium": "organic",
+      "campaign": "(organic)",
+      "grupo": "busca_organica",
+      "sessions": 4,
+      "engaged_sessions": 1,
+      "users": 2,
+      "new_users": 1,
+      "key_events": 0,
+      "eventos": {}
+    },
+    {
       "source": "buddhaspa.sults.com.br",
       "medium": "referral",
       "campaign": "(referral)",
@@ -727,6 +707,18 @@
       "engaged_sessions": 0,
       "users": 1,
       "new_users": 0,
+      "key_events": 0,
+      "eventos": {}
+    },
+    {
+      "source": "google",
+      "medium": "cpc",
+      "campaign": "pmax_leads_cadastro_trial_belle",
+      "grupo": "google_pago",
+      "sessions": 3,
+      "engaged_sessions": 1,
+      "users": 3,
+      "new_users": 2,
       "key_events": 0,
       "eventos": {}
     },
@@ -751,18 +743,6 @@
       "engaged_sessions": 0,
       "users": 1,
       "new_users": 0,
-      "key_events": 0,
-      "eventos": {}
-    },
-    {
-      "source": "americanswipe.app",
-      "medium": "referral",
-      "campaign": "(referral)",
-      "grupo": "outros",
-      "sessions": 2,
-      "engaged_sessions": 2,
-      "users": 2,
-      "new_users": 2,
       "key_events": 0,
       "eventos": {}
     },
@@ -803,26 +783,14 @@
       "eventos": {}
     },
     {
-      "source": "instagram",
-      "medium": "paid_social",
-      "campaign": "leads_lp_automacao",
-      "grupo": "meta_pago",
-      "sessions": 2,
-      "engaged_sessions": 0,
-      "users": 2,
-      "new_users": 0,
-      "key_events": 0,
-      "eventos": {}
-    },
-    {
-      "source": "instagram",
-      "medium": "paid_social",
-      "campaign": "leads_lp_teste_gratis_abo",
-      "grupo": "meta_pago",
+      "source": "l.meta.ai",
+      "medium": "referral",
+      "campaign": "(referral)",
+      "grupo": "outros",
       "sessions": 2,
       "engaged_sessions": 2,
-      "users": 1,
-      "new_users": 1,
+      "users": 2,
+      "new_users": 2,
       "key_events": 0,
       "eventos": {}
     },
@@ -836,6 +804,42 @@
       "users": 2,
       "new_users": 2,
       "key_events": 4,
+      "eventos": {}
+    },
+    {
+      "source": "--sanitized--",
+      "medium": "--sanitized--",
+      "campaign": "--sanitized--",
+      "grupo": "outros",
+      "sessions": 1,
+      "engaged_sessions": 1,
+      "users": 1,
+      "new_users": 1,
+      "key_events": 0,
+      "eventos": {}
+    },
+    {
+      "source": "127.0.0.1:4173",
+      "medium": "referral",
+      "campaign": "(referral)",
+      "grupo": "outros",
+      "sessions": 1,
+      "engaged_sessions": 0,
+      "users": 1,
+      "new_users": 0,
+      "key_events": 0,
+      "eventos": {}
+    },
+    {
+      "source": "META_ADS",
+      "medium": "[01][IG][ABERTO]",
+      "campaign": "[29/04][LEADS - LP TESTE GRÁTIS][ABO]",
+      "grupo": "outros",
+      "sessions": 1,
+      "engaged_sessions": 0,
+      "users": 1,
+      "new_users": 0,
+      "key_events": 0,
       "eventos": {}
     },
     {
@@ -869,6 +873,18 @@
       "grupo": "outros",
       "sessions": 1,
       "engaged_sessions": 0,
+      "users": 1,
+      "new_users": 1,
+      "key_events": 0,
+      "eventos": {}
+    },
+    {
+      "source": "calypso.corp.google.com",
+      "medium": "referral",
+      "campaign": "(referral)",
+      "grupo": "outros",
+      "sessions": 1,
+      "engaged_sessions": 1,
       "users": 1,
       "new_users": 1,
       "key_events": 0,
@@ -937,13 +953,13 @@
     {
       "source": "google",
       "medium": "cpc",
-      "campaign": "[01/07][GERAÇÃO DE DEMANDA][BELLE SOFTWARE]ALTERADO 03/09",
+      "campaign": "",
       "grupo": "google_pago",
       "sessions": 1,
-      "engaged_sessions": 1,
+      "engaged_sessions": 0,
       "users": 1,
       "new_users": 0,
-      "key_events": 2,
+      "key_events": 0,
       "eventos": {}
     },
     {
@@ -959,6 +975,18 @@
       "eventos": {}
     },
     {
+      "source": "google",
+      "medium": "cpc",
+      "campaign": "qa_conferencia_17_12",
+      "grupo": "google_pago",
+      "sessions": 1,
+      "engaged_sessions": 0,
+      "users": 1,
+      "new_users": 0,
+      "key_events": 0,
+      "eventos": {}
+    },
+    {
       "source": "google&utm_medium=cpc&utm_campaign=branding&utm_id=21708075117&utm_term=belle software&utm_content=713938562050&gad_source=1&gad_campaignid=21708075117&gbraid=0AAAAAD2T6qjJAUhpzc8CRCk50HIK5OgDb&gclid=Cj0KCQiAw8TYBhCLARIsAORGCx7xQb9tesIJl1_b4kBKATVI_Qr4D1w3h3DVov1Coa-FS7iav7QYL9QaAqYnEALw_wcB",
       "medium": "(not set)",
       "campaign": "(not set)",
@@ -968,6 +996,18 @@
       "users": 1,
       "new_users": 0,
       "key_events": 0,
+      "eventos": {}
+    },
+    {
+      "source": "ig",
+      "medium": "social",
+      "campaign": "(referral)",
+      "grupo": "meta_organico",
+      "sessions": 1,
+      "engaged_sessions": 1,
+      "users": 1,
+      "new_users": 1,
+      "key_events": 2,
       "eventos": {}
     },
     {
@@ -997,18 +1037,6 @@
     {
       "source": "instagram",
       "medium": "dm_manychat",
-      "campaign": "comente_demonstracao",
-      "grupo": "meta_organico",
-      "sessions": 1,
-      "engaged_sessions": 1,
-      "users": 1,
-      "new_users": 0,
-      "key_events": 2,
-      "eventos": {}
-    },
-    {
-      "source": "instagram",
-      "medium": "dm_manychat",
       "campaign": "comente_metas",
       "grupo": "meta_organico",
       "sessions": 1,
@@ -1019,10 +1047,22 @@
       "eventos": {}
     },
     {
-      "source": "l.meta.ai",
+      "source": "instagram",
+      "medium": "paid_social",
+      "campaign": "leads_lp_automacao",
+      "grupo": "meta_pago",
+      "sessions": 1,
+      "engaged_sessions": 0,
+      "users": 1,
+      "new_users": 0,
+      "key_events": 0,
+      "eventos": {}
+    },
+    {
+      "source": "l.facebook.com",
       "medium": "referral",
       "campaign": "(referral)",
-      "grupo": "outros",
+      "grupo": "meta_organico",
       "sessions": 1,
       "engaged_sessions": 1,
       "users": 1,
@@ -1051,6 +1091,18 @@
       "engaged_sessions": 0,
       "users": 1,
       "new_users": 1,
+      "key_events": 0,
+      "eventos": {}
+    },
+    {
+      "source": "site",
+      "medium": "organic_content",
+      "campaign": "home",
+      "grupo": "outros",
+      "sessions": 1,
+      "engaged_sessions": 1,
+      "users": 1,
+      "new_users": 0,
       "key_events": 0,
       "eventos": {}
     },
@@ -1113,18 +1165,6 @@
       "engaged_sessions": 0,
       "users": 1,
       "new_users": 1,
-      "key_events": 0,
-      "eventos": {}
-    },
-    {
-      "source": "yahoo",
-      "medium": "organic",
-      "campaign": "(organic)",
-      "grupo": "busca_organica",
-      "sessions": 1,
-      "engaged_sessions": 0,
-      "users": 1,
-      "new_users": 0,
       "key_events": 0,
       "eventos": {}
     },

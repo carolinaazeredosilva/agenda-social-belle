@@ -18,6 +18,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="shim.js?v=20261221171825"></script>
 <script src="respostas.js?v=20261221171825"></script>
+<script src="publicar.js?v=20261221193000"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Open+Sans:wght@400;600&display=swap">
 <style>
@@ -1821,6 +1822,8 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
     if(!back&&(it.sheetStatus==='Agendado'||it.sheetStatus==='Publicado')) back='Aprovado';
     await saveItem(it.id,{status:back,antes:null,manual:null,checks:ck},true); renderAll(); renderSheet(); toast('Status: '+statusOf(it));
   }
+  /* Peças do app usadas pelo publicar.js (botão Agendar na Meta) */
+  window.belleApp={M,artIds,statusOf,saveItem,doSched,doUnsched,sibsOf,stickersOf,suggestHora,itemById,toast,rerender:()=>{ renderAll(); if(openId) renderSheet(); }};
   let drag=null, dragJustEnded=false;
   document.addEventListener('pointerdown',e=>{
     const g=e.target.closest&&e.target.closest('.grip'); if(!g) return;
@@ -2979,6 +2982,7 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
         else al+='<div class="ur"><i class="dot hot"></i><span class="tx">Alarme ainda não criado<small>Toque para criar no seu Google Agenda.</small></span><button class="go fill" data-act="galarm">Criar alarme</button></div>';
       }
     }
+    if(window.bellePublicar&&!RO()) h+=bellePublicar.bloco(it);
     h+='<div class="blk" id="blk-hora"><h4>Horário e alarme</h4><div class="hgrid">'
       +'<label class="f" for="f-hora">Horário<input class="in" id="f-hora" type="time" value="'+esc(m.hora||'')+'"><span class="hsug edonly">'+['12:00','18:00','19:00','20:00'].map(x=>'<button type="button" class="'+(x==='18:00'?'pk':'')+(m.hora===x?' on':'')+'" data-act="hsug" data-h="'+x+'">'+x.replace(':00','h')+'</button>').join('')+'</span></label>'
       +'<label class="f" for="f-meta">Agendamento<select class="in" id="f-meta">'+mo('nao','Ainda não agendado')+mo('ag','Agendado no Meta')+mo('agig','Agendado no Instagram')+mo('manual','Postado manual')+mo('pub','Já publicado')+'</select></label></div>'

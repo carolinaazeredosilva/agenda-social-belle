@@ -3,7 +3,7 @@
 /* Planilhas mensais, da mais nova para a mais antiga.
    JANEIRO 2027: quando a planilha existir, cole o id dela entre as aspas abaixo (é o trecho entre /d/ e /edit no link)
    e deixe a planilha como "Qualquer pessoa com o link: Leitor". Enquanto estiver vazio, o app segue usando Dezembro. */
-const JANEIRO_2027='';
+const JANEIRO_2027='1fDMTBjZkeIehBU6OYtxUYHcBn9XzGW3CAUpHfeBMoX0';
 const DEZEMBRO_2026='1RFwjDGnIlmnaEQgu3hLn1FmTnQ50RIFIH0mNErorILM';
 const NOVEMBRO_2026='1iEN3AKjzzQcGcVVFjm1qB5kxCizmHHLOxRk-wo2tCz4';
 const MESES=[JANEIRO_2027,DEZEMBRO_2026,NOVEMBRO_2026].filter(Boolean);

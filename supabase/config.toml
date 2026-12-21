@@ -8,3 +8,8 @@ verify_jwt = false
 # O app chama com o login da Kaká; a função confere o e-mail da dona.
 [functions.ig-enviar]
 verify_jwt = true
+
+# Publica os agendamentos do botão "Agendar na Meta". Chamada pelo relógio do banco (pg_cron) sem login;
+# ela só publica o que já está na tabela ig_agendamentos com a hora vencida.
+[functions.ig-publicar]
+verify_jwt = false

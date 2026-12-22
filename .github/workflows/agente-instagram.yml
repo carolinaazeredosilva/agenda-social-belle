@@ -57,7 +57,7 @@ jobs:
 
       - uses: supabase/setup-cli@v1
         with:
-          version: latest
+          version: 3.7.0 # fixa: "latest" consulta o GitHub e falha quando passa do limite
 
       - name: Criar ou atualizar a tabela da caixa de entrada
         # Sem a senha do banco, a tabela é criada colando o SQL de supabase/migrations no SQL Editor do Supabase.

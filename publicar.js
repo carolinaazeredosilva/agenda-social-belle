@@ -55,19 +55,15 @@
     ps.push('Teste o Belle Software grátis por 14 dias: https://app.bellesoftware.com.br/teste.html/?utm_source=youtube&utm_medium=shorts&utm_campaign=reels_'+(slug||it.date));
     return ps.map(function(p){ return p.trim(); }).join('\n\n');
   }
-  /* O Short sai às 19h; se o Reels for às 19h ou depois, meia hora depois dele. */
-  function ytHora(hora){
-    if(!hora||hora<'19:00') return '19:00';
-    var p=hora.split(':'), t=Math.min(23*60+55,p[0]*60+ +p[1]+30); return pad(t/60|0)+':'+pad(t%60);
-  }
-  function ytCampos(it,hora,sozinho){
+  var YT_HORA='19:00'; /* horário do Short pedido pela Kaká */
+  function ytCampos(it,sozinho){
     if(!S.yt){ ytStatus(); return '<p class="hint">Conferindo o YouTube…</p>'; }
     if(S.yt.carregando) return '<p class="hint">Conferindo o YouTube…</p>';
     if(S.yt.erro) return '<p class="hint">Não consegui conferir o YouTube: '+esc(S.yt.erro)+'</p>';
     if(!S.yt.chaves||!S.yt.tabela) return '<p class="hint">YouTube Shorts: ainda falta ligar o acesso do Google.</p>';
     if(!S.yt.conectado) return '<div class="row" style="margin:8px 0"><button class="btn" data-pub="ytcon">Conectar o canal do YouTube</button></div><p class="hint">Conecte uma vez e todo Reels agendado aqui vai também para o YouTube Shorts.</p>';
     return (sozinho?'':'<label style="display:flex;gap:6px;align-items:center;margin-top:10px"><input type="checkbox" id="pub-yt" checked> YouTube Shorts (canal '+esc(S.yt.canal||'Belle Software')+')</label>')
-      +'<div class="hgrid" style="margin-top:8px"><label class="f" for="pub-yt-hora">Horário no YouTube<input class="in" id="pub-yt-hora" type="time" value="'+esc(ytHora(hora))+'"></label></div>'
+      +'<div class="hgrid" style="margin-top:8px"><label class="f" for="pub-yt-hora">Horário no YouTube<input class="in" id="pub-yt-hora" type="time" value="'+YT_HORA+'"></label></div>'
       +'<label class="f" for="pub-yt-tit">Título no YouTube<input class="in" id="pub-yt-tit" maxlength="100" value="'+esc(ytTitulo(it))+'"></label>'
       +'<label class="f" for="pub-yt-desc">Descrição no YouTube<textarea class="in" id="pub-yt-desc" rows="5">'+esc(ytDescricao(it))+'</textarea></label>';
   }
@@ -79,7 +75,7 @@
     return {item_id:it.id, rede:'youtube', tipo:'reels', midias:midia, titulo:v('pub-yt-tit').replace(/[<>]/g,''), legenda:v('pub-yt-desc').replace(/[<>]/g,''), quando:q.toISOString(), grupo:null, ordem:0};
   }
   async function ytSozinho(it){
-    var a=A(), l=ytLinha(it,it.date,[{path:a.artIds(it)[0],video:true}]); if(!l) return;
+    var a=A(), dia=(document.getElementById('pub-data')||{}).value||it.date, l=ytLinha(it,dia,[{path:plano(it).video,video:true}]); if(!l) return;
     if(new Date(l.quando)<Date.now()-60e3&&!confirm('Esse horário já passou. Publicar no YouTube agora?')) return;
     S.busy[it.id]='Agendando…'; redraw();
     try{ await window.belleSb.ensureSession(); var r=await sb().from('ig_agendamentos').insert([l]); if(r.error) throw r.error;
@@ -121,7 +117,8 @@
     if(arts.some(function(x){ return /\.webm$/i.test(x); })) return {nao:'Vídeo .webm não é aceito pela Meta. Exporte em .mp4.'};
     if(it.kind==='story') return {tipo:'story'};
     var nv=arts.filter(isVid).length;
-    if(arts.length===1&&nv===1) return {tipo:'reels'};
+    /* A pasta do Reels traz o vídeo e a capa: publica o vídeo e usa a imagem como capa. */
+    if(nv===1&&(arts.length===1||/reel/i.test(it.formato||''))) return {tipo:'reels', video:arts.filter(isVid)[0], capa:arts.filter(function(x){ return !isVid(x); })[0]||null};
     if(arts.length>1) return {tipo:'carrossel', aviso:arts.length>20?'Só as 20 primeiras artes entram no carrossel.':''};
     if(/reel/i.test(it.formato||'')) return {nao:'O formato é Reels, mas a arte é imagem. Coloque o vídeo (.mp4) na pasta.'};
     return {tipo:'foto'};
@@ -161,7 +158,7 @@
         +'<button class="btn" data-pub="reload">Atualizar</button></div>';
       var pl=plano(it);
       if(pl.tipo==='reels'&&!L.some(function(r){ return r.rede==='youtube'; })){
-        var yc=ytCampos(it,(A().M(it.id)||{}).hora,true);
+        var yc=ytCampos(it,true);
         h+='<h4 style="margin-top:14px">YouTube Shorts</h4>'+yc;
         if(/pub-yt-tit/.test(yc)) h+='<div class="row" style="margin-top:10px"><button class="btn primary" data-pub="ytgo" data-id="'+esc(it.id)+'"'+(S.busy[it.id]?' disabled':'')+'>'+(S.busy[it.id]?esc(S.busy[it.id]):'Agendar no YouTube')+'</button></div>';
       }
@@ -170,9 +167,13 @@
     }
     var p=plano(it);
     if(p.nao) return h+'<p class="txt sm">'+esc(p.nao)+'</p></div>';
-    var m=a.M(it.id), rd=redesPadrao(it), hora=m.hora||a.suggestHora(it)||'19:00';
+    var m=a.M(it.id), rd=redesPadrao(it), jaMeta=p.tipo==='reels'&&/^(Agendado|Publicado)$/.test(a.statusOf(it));
+    if(jaMeta) rd={instagram:false,facebook:false}; /* já agendado por fora: não duplicar na Meta */
+    var hora=m.hora||a.suggestHora(it)||'19:00';
     var seq=it.kind==='story'?daSeq(it).filter(function(x){ return !plano(x).nao&&!doItem(x.id).length; }):[];
     h+='<p class="txt sm" style="margin-bottom:8px">'+esc(TIPO[p.tipo])+(p.tipo==='carrossel'?' com '+Math.min(20,a.artIds(it).length)+' artes':'')+'</p>'
+      +(p.capa?'<p class="hint">A imagem da pasta vai como capa no Instagram.</p>':'')
+      +(jaMeta?'<p class="hint">Este Reels já está como '+esc(a.statusOf(it))+'. Instagram e Facebook ficam desmarcados para não publicar duas vezes.</p>':'')
       +(p.aviso?'<p class="hint">'+esc(p.aviso)+'</p>':'')
       +'<div class="row" style="gap:16px;margin-bottom:8px">'
       +'<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="pub-ig"'+(rd.instagram?' checked':'')+'> Instagram</label>'
@@ -181,7 +182,7 @@
       +'<label class="f" for="pub-hora">Horário<input class="in" id="pub-hora" type="time" value="'+esc(hora)+'"></label></div>';
     if(it.kind==='feed') h+='<label class="f" for="pub-leg">Legenda que vai no post<textarea class="in" id="pub-leg" rows="6">'+esc(it.legenda||'')+'</textarea></label>'
       +(it.legenda?'':'<p class="hint">A planilha não tem legenda para este post. Escreva aqui ou o post sai sem legenda.</p>');
-    if(p.tipo==='reels') h+=ytCampos(it,hora,false);
+    if(p.tipo==='reels') h+=ytCampos(it,false);
     if(seq.length>1) h+='<label style="display:flex;gap:6px;align-items:center;margin-top:8px"><input type="checkbox" id="pub-seq" checked> Agendar a sequência toda ('+seq.length+' stories, na ordem)</label>';
     h+='<div class="row" style="margin-top:10px"><button class="btn primary" data-pub="go" data-id="'+esc(it.id)+'"'+(S.busy[it.id]?' disabled':'')+'>'+(S.busy[it.id]?esc(S.busy[it.id]):(p.tipo==='reels'&&S.yt&&S.yt.conectado?'Agendar Reels e Short':'Agendar na Meta'))+'</button></div>'
       +'<p class="hint">A arte e a legenda saem exatamente como estão aqui. Figurinhas de link, enquete e perguntas não entram.</p>';
@@ -206,6 +207,7 @@
     var redes=[]; if($('pub-ig')&&$('pub-ig').checked) redes.push('instagram'); if($('pub-fb')&&$('pub-fb').checked) redes.push('facebook');
     var comYt=!!($('pub-yt')&&$('pub-yt').checked);
     if(!redes.length&&!comYt){ a.toast('Marque pelo menos uma rede'); return; }
+    if(!redes.length){ ytSozinho(it); return; }
     var dia=($('pub-data')||{}).value||it.date, hora=($('pub-hora')||{}).value;
     if(!hora){ a.toast('Escolha o horário'); return; }
     var quando=new Date(dia+'T'+hora+':00');
@@ -216,13 +218,12 @@
     var legenda=it.kind==='feed'?(($('pub-leg')||{}).value||''):null;
     /* lê os campos do YouTube antes do redraw, que recria a tela */
     var yt=comYt?ytLinha(it,dia,null):null; if(comYt&&!yt) return;
-    if(yt&&new Date(yt.quando)<quando) yt.quando=quando.toISOString();
     S.busy[it.id]='Preparando as artes…'; redraw();
     try{
       await window.belleSb.ensureSession();
       var rows=[], grupo=itens.length>1||it.kind==='story'?'seq:'+dia+':'+(it.seq||it.id):null;
       for(var i=0;i<itens.length;i++){
-        var x=itens[i], p=plano(x), arts=a.artIds(x), md=[];
+        var x=itens[i], p=plano(x), arts=p.tipo==='reels'?[p.video,p.capa].filter(Boolean):a.artIds(x), md=[];
         for(var k=0;k<arts.length&&k<20;k++) md.push(await midiaPronta(arts[k]));
         var grupos=p.tipo==='story'?md.map(function(m){ return [m]; }):[md];
         grupos.forEach(function(g,j){ redes.forEach(function(rede){

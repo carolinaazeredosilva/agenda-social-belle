@@ -22,7 +22,8 @@ env:
   SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
   IG_RESPOSTAS_TOKEN: ${{ secrets.IG_RESPOSTAS_TOKEN }}
   IG_PUBLICAR_TOKEN: ${{ secrets.IG_PUBLICAR_TOKEN }}
-  YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+  # O ID do cliente do Google é público (aparece no endereço do login); a chave dele fica no segredo YT_CLIENT_SECRET.
+  YT_CLIENT_ID: 660703928110-mks7q27b45csst54jk114eb45firesk6.apps.googleusercontent.com
   YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
   META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
   IG_VERIFY_TOKEN: ${{ secrets.IG_VERIFY_TOKEN }}
@@ -52,7 +53,7 @@ jobs:
           fi
           [ -n "$META_APP_SECRET" ] || echo "::warning::Sem META_APP_SECRET: o servidor é publicado, mas recusa os avisos da Meta até a chave secreta do app ser salva."
           [ -n "$IG_PUBLICAR_TOKEN" ] || echo "::warning::Sem IG_PUBLICAR_TOKEN: o botão Agendar na Meta usa a chave do agente, que não tem permissão de publicar."
-          { [ -n "$YT_CLIENT_ID" ] && [ -n "$YT_CLIENT_SECRET" ]; } || echo "::warning::Sem YT_CLIENT_ID e YT_CLIENT_SECRET: os Reels não vão para o YouTube Shorts."
+          [ -n "$YT_CLIENT_SECRET" ] || echo "::warning::Sem YT_CLIENT_SECRET: os Reels não vão para o YouTube Shorts."
           [ -n "$ANTHROPIC_API_KEY" ] || echo "::warning::Sem ANTHROPIC_API_KEY: o agente separa as mensagens por palavras-chave e não sugere respostas."
 
       - uses: supabase/setup-cli@v1

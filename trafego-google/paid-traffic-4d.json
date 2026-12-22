@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T08:20:06-03:00",
+  "generated_at": "2026-12-22T13:20:07-03:00",
   "customer_id": "5616239123",
   "currency": "BRL",
   "period": {
@@ -22,16 +22,16 @@
       "budget_daily": 130.0,
       "budget_resource": "customers/5616239123/campaignBudgets/14650649218",
       "budget_shared": false,
-      "impressions": 4230,
-      "clicks": 124,
-      "spend": 505.93,
+      "impressions": 4242,
+      "clicks": 123,
+      "spend": 505.51,
       "conversions": 6.0,
       "conversion_value": 0.0,
       "conversions_todas": 6.0,
       "conversion_value_todas": 0.0,
-      "cpa": 84.32,
+      "cpa": 84.25,
       "decide": "KEEP",
-      "decide_reason": "CPA 84.32 entre os limiares"
+      "decide_reason": "CPA 84.25 entre os limiares"
     },
     {
       "id": "21708075117",
@@ -889,14 +889,14 @@
     }
   ],
   "totals": {
-    "spend": 1005.94,
-    "impressions": 5734,
-    "clicks": 411,
+    "spend": 1005.52,
+    "impressions": 5746,
+    "clicks": 410,
     "conversions": 12.0
   },
   "kpi": {
     "nome": "cpa",
-    "valor": 83.83,
+    "valor": 83.79,
     "scale_at": 60,
     "kill_at": 300,
     "gasto_minimo_para_julgar": 150

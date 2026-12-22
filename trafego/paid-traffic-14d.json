@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T13:05:10-03:00",
+  "generated_at": "2026-12-22T08:01:41-03:00",
   "window_days": 14,
   "ad_account_id": "act_202455107872931",
   "currency": "BRL",
@@ -9,22 +9,22 @@
   "primary_kpi": "cpl",
   "kpis_summary": {
     "cpl": {
-      "value": 7.6399,
+      "value": 7.5945,
       "target": 30.0,
-      "delta_pct": -74.5,
+      "delta_pct": -74.7,
       "status": "green"
     }
   },
-  "spend_total": 3315.7,
+  "spend_total": 3189.7,
   "raws_total": {
-    "spend": 3315.7,
-    "impressions": 574722,
-    "clicks": 3917,
-    "reach": 452841,
-    "leads": 434.0,
+    "spend": 3189.7,
+    "impressions": 532861,
+    "clicks": 3640,
+    "reach": 423301,
+    "leads": 420.0,
     "purchases": 0.0,
     "purchase_value": 0.0,
-    "messages": 15.0,
+    "messages": 12.0,
     "installs": 0.0
   },
   "campaigns": [
@@ -33,11 +33,11 @@
       "name": "[29/04][LEADS - LP TESTE GRÁTIS][ABO]",
       "objective": "OUTCOME_LEADS",
       "raws": {
-        "spend": 484.22999999999996,
-        "impressions": 265609,
-        "clicks": 904,
-        "reach": 254813,
-        "leads": 12.0,
+        "spend": 453.08,
+        "impressions": 240328,
+        "clicks": 829,
+        "reach": 230945,
+        "leads": 8.0,
         "purchases": 0.0,
         "purchase_value": 0.0,
         "messages": 0.0,
@@ -48,11 +48,11 @@
           "adset_id": "120246960562250409",
           "name": "[01][IG][ABERTO] UTMS MODIFICADAS 23/11",
           "raws": {
-            "spend": 484.22999999999996,
-            "impressions": 265609,
-            "clicks": 904,
-            "reach": 254813,
-            "leads": 12.0,
+            "spend": 453.08,
+            "impressions": 240328,
+            "clicks": 829,
+            "reach": 230945,
+            "leads": 8.0,
             "purchases": 0.0,
             "purchase_value": 0.0,
             "messages": 0.0,
@@ -63,59 +63,59 @@
               "ad_id": "120246960562070409",
               "ad_name": "[01][VIDEO][A GESTAO VIROU UM CAOS?]",
               "raws": {
-                "spend": 93.45,
-                "impressions": 1711,
+                "spend": 92.93,
+                "impressions": 1705,
                 "clicks": 35,
-                "reach": 1299,
+                "reach": 1295,
                 "leads": 2.0,
                 "purchases": 0.0,
                 "purchase_value": 0.0,
                 "messages": 0.0,
                 "installs": 0.0
               },
-              "spend": 93.45,
+              "spend": 92.93,
               "metrics": {
-                "cpl": 46.725
+                "cpl": 46.465
               },
               "decide": "KILL",
-              "decide_reason": "cpl 46.73 > 45.00 (56% acima da meta)"
+              "decide_reason": "cpl 46.47 > 45.00 (55% acima da meta)"
             },
             {
               "ad_id": "120253687507320409",
               "ad_name": "[13][ESTATICO][TROCA DE SISTEMA - TABLET]",
               "raws": {
-                "spend": 209.48,
-                "impressions": 154239,
-                "clicks": 491,
-                "reach": 144764,
-                "leads": 6.0,
+                "spend": 167.13,
+                "impressions": 135696,
+                "clicks": 430,
+                "reach": 127667,
+                "leads": 2.0,
                 "purchases": 0.0,
                 "purchase_value": 0.0,
                 "messages": 0.0,
                 "installs": 0.0
               },
-              "spend": 209.48,
+              "spend": 167.13,
               "metrics": {
-                "cpl": 34.913333333333334
+                "cpl": 83.565
               },
-              "decide": "KEEP",
-              "decide_reason": "cpl 34.91 dentro da banda"
+              "decide": "KILL",
+              "decide_reason": "cpl 83.56 > 45.00 (179% acima da meta)"
             },
             {
               "ad_id": "120253687508130409",
               "ad_name": "[14][ESTATICO][TROCA DE SISTEMA - FOTO]",
               "raws": {
-                "spend": 3.84,
-                "impressions": 293,
-                "clicks": 1,
-                "reach": 279,
+                "spend": 4.98,
+                "impressions": 357,
+                "clicks": 2,
+                "reach": 342,
                 "leads": 0.0,
                 "purchases": 0.0,
                 "purchase_value": 0.0,
                 "messages": 0.0,
                 "installs": 0.0
               },
-              "spend": 3.84,
+              "spend": 4.98,
               "metrics": {
                 "cpl": null
               },
@@ -147,17 +147,17 @@
               "ad_id": "120253723135650409",
               "ad_name": "[30/11][ESTATICO][TROCA SISTEMA TABLET]",
               "raws": {
-                "spend": 57.5,
-                "impressions": 32513,
-                "clicks": 95,
-                "reach": 32513,
+                "spend": 69.8,
+                "impressions": 32819,
+                "clicks": 98,
+                "reach": 32718,
                 "leads": 0.0,
                 "purchases": 0.0,
                 "purchase_value": 0.0,
                 "messages": 0.0,
                 "installs": 0.0
               },
-              "spend": 57.5,
+              "spend": 69.8,
               "metrics": {
                 "cpl": null
               },
@@ -168,38 +168,38 @@
               "ad_id": "120253723136010409",
               "ad_name": "[30/11][ESTATICO][TROCA SISTEMA FOTO]",
               "raws": {
-                "spend": 36.45,
-                "impressions": 42250,
+                "spend": 36.57,
+                "impressions": 42253,
                 "clicks": 127,
-                "reach": 42085,
+                "reach": 42121,
                 "leads": 2.0,
                 "purchases": 0.0,
                 "purchase_value": 0.0,
                 "messages": 0.0,
                 "installs": 0.0
               },
-              "spend": 36.45,
+              "spend": 36.57,
               "metrics": {
-                "cpl": 18.225
+                "cpl": 18.285
               },
               "decide": "SCALE",
-              "decide_reason": "cpl 18.23 ≤ 24.00 (39% abaixo da meta)"
+              "decide_reason": "cpl 18.29 ≤ 24.00 (39% abaixo da meta)"
             },
             {
               "ad_id": "120253723136440409",
               "ad_name": "[30/11][ESTATICO][CONTROLE PARA CRESCER]",
               "raws": {
-                "spend": 6.11,
-                "impressions": 7202,
-                "clicks": 19,
-                "reach": 7162,
+                "spend": 0.01,
+                "impressions": 3,
+                "clicks": 0,
+                "reach": 3,
                 "leads": 0.0,
                 "purchases": 0.0,
                 "purchase_value": 0.0,
                 "messages": 0.0,
                 "installs": 0.0
               },
-              "spend": 6.11,
+              "spend": 0.01,
               "metrics": {
                 "cpl": null
               },
@@ -231,17 +231,17 @@
               "ad_id": "120253879321310409",
               "ad_name": "[09/12][ESTATICO][AGENDA CADA PROFISSIONAL]",
               "raws": {
-                "spend": 22.23,
-                "impressions": 13677,
-                "clicks": 67,
-                "reach": 13513,
+                "spend": 26.49,
+                "impressions": 13771,
+                "clicks": 68,
+                "reach": 13601,
                 "leads": 0.0,
                 "purchases": 0.0,
                 "purchase_value": 0.0,
                 "messages": 0.0,
                 "installs": 0.0
               },
-              "spend": 22.23,
+              "spend": 26.49,
               "metrics": {
                 "cpl": null
               },
@@ -249,15 +249,15 @@
               "decide_reason": "amostra insuficiente"
             }
           ],
-          "spend": 484.22999999999996,
+          "spend": 453.08,
           "metrics": {
-            "cpl": 40.3525
+            "cpl": 56.635
           }
         }
       ],
-      "spend": 484.22999999999996,
+      "spend": 453.08,
       "metrics": {
-        "cpl": 40.3525
+        "cpl": 56.635
       },
       "decide": "KILL",
       "effective_status": "ACTIVE",
@@ -270,14 +270,14 @@
       "name": "[03/02][LEADS - LP AUTOMAÇÃO]",
       "objective": "OUTCOME_LEADS",
       "raws": {
-        "spend": 1454.11,
-        "impressions": 235761,
-        "clicks": 2558,
-        "reach": 136808,
-        "leads": 378.0,
+        "spend": 1408.29,
+        "impressions": 221037,
+        "clicks": 2366,
+        "reach": 132296,
+        "leads": 372.0,
         "purchases": 0.0,
         "purchase_value": 0.0,
-        "messages": 15.0,
+        "messages": 12.0,
         "installs": 0.0
       },
       "adsets": [
@@ -285,14 +285,14 @@
           "adset_id": "120252935551270409",
           "name": "[04][ADV]",
           "raws": {
-            "spend": 1128.6299999999999,
-            "impressions": 213272,
-            "clicks": 2391,
-            "reach": 124605,
+            "spend": 1085.03,
+            "impressions": 198952,
+            "clicks": 2201,
+            "reach": 120152,
             "leads": 350.0,
             "purchases": 0.0,
             "purchase_value": 0.0,
-            "messages": 14.0,
+            "messages": 12.0,
             "installs": 0.0
           },
           "ads": [
@@ -321,22 +321,22 @@
               "ad_id": "120253672718580409",
               "ad_name": "[09][VIDEO][WHATSAPP NO AUTOMATICO]",
               "raws": {
-                "spend": 1115.09,
-                "impressions": 212371,
-                "clicks": 2382,
-                "reach": 123837,
+                "spend": 1071.49,
+                "impressions": 198051,
+                "clicks": 2192,
+                "reach": 119384,
                 "leads": 348.0,
                 "purchases": 0.0,
                 "purchase_value": 0.0,
-                "messages": 14.0,
+                "messages": 12.0,
                 "installs": 0.0
               },
-              "spend": 1115.09,
+              "spend": 1071.49,
               "metrics": {
-                "cpl": 3.204281609195402
+                "cpl": 3.078994252873563
               },
               "decide": "SCALE",
-              "decide_reason": "cpl 3.20 ≤ 24.00 (89% abaixo da meta)"
+              "decide_reason": "cpl 3.08 ≤ 24.00 (90% abaixo da meta)"
             },
             {
               "ad_id": "120253723463050409",
@@ -402,23 +402,23 @@
               "decide_reason": "spend R$13.50 < min R$36.00"
             }
           ],
-          "spend": 1128.6299999999999,
+          "spend": 1085.03,
           "metrics": {
-            "cpl": 3.2246571428571427
+            "cpl": 3.100085714285714
           }
         },
         {
           "adset_id": "120253845081780409",
           "name": "[05][VIDEO CARROSSEL WPP]",
           "raws": {
-            "spend": 325.48,
-            "impressions": 22489,
-            "clicks": 167,
-            "reach": 12203,
-            "leads": 28.0,
+            "spend": 323.26,
+            "impressions": 22085,
+            "clicks": 165,
+            "reach": 12144,
+            "leads": 22.0,
             "purchases": 0.0,
             "purchase_value": 0.0,
-            "messages": 1.0,
+            "messages": 0.0,
             "installs": 0.0
           },
           "ads": [
@@ -426,33 +426,33 @@
               "ad_id": "120253845089840409",
               "ad_name": "[10][VIDEO][CARROSSEL WPP CONFIRMACAO]",
               "raws": {
-                "spend": 325.48,
-                "impressions": 22489,
-                "clicks": 167,
-                "reach": 12203,
-                "leads": 28.0,
+                "spend": 323.26,
+                "impressions": 22085,
+                "clicks": 165,
+                "reach": 12144,
+                "leads": 22.0,
                 "purchases": 0.0,
                 "purchase_value": 0.0,
-                "messages": 1.0,
+                "messages": 0.0,
                 "installs": 0.0
               },
-              "spend": 325.48,
+              "spend": 323.26,
               "metrics": {
-                "cpl": 11.624285714285715
+                "cpl": 14.693636363636363
               },
               "decide": "SCALE",
-              "decide_reason": "cpl 11.62 ≤ 24.00 (61% abaixo da meta)"
+              "decide_reason": "cpl 14.69 ≤ 24.00 (51% abaixo da meta)"
             }
           ],
-          "spend": 325.48,
+          "spend": 323.26,
           "metrics": {
-            "cpl": 11.624285714285715
+            "cpl": 14.693636363636363
           }
         }
       ],
-      "spend": 1454.11,
+      "spend": 1408.29,
       "metrics": {
-        "cpl": 3.8468518518518517
+        "cpl": 3.785725806451613
       },
       "decide": "SCALE",
       "effective_status": "ACTIVE",
@@ -465,10 +465,10 @@
       "name": "[09/11][LEADS - LP BELLE CHAT][CBO]",
       "objective": "OUTCOME_LEADS",
       "raws": {
-        "spend": 335.3,
-        "impressions": 45108,
+        "spend": 323.55,
+        "impressions": 44716,
         "clicks": 170,
-        "reach": 42845,
+        "reach": 42435,
         "leads": 14.0,
         "purchases": 0.0,
         "purchase_value": 0.0,
@@ -480,10 +480,10 @@
           "adset_id": "120253420638980409",
           "name": "[01][IG][ABERTO]",
           "raws": {
-            "spend": 335.3,
-            "impressions": 45108,
+            "spend": 323.55,
+            "impressions": 44716,
             "clicks": 170,
-            "reach": 42845,
+            "reach": 42435,
             "leads": 14.0,
             "purchases": 0.0,
             "purchase_value": 0.0,
@@ -495,17 +495,17 @@
               "ad_id": "120253420871130409",
               "ad_name": "[02][ESTATICO][RESPONDA EM SEGUNDOS]",
               "raws": {
-                "spend": 3.85,
-                "impressions": 312,
+                "spend": 3.11,
+                "impressions": 298,
                 "clicks": 2,
-                "reach": 312,
+                "reach": 298,
                 "leads": 0.0,
                 "purchases": 0.0,
                 "purchase_value": 0.0,
                 "messages": 0.0,
                 "installs": 0.0
               },
-              "spend": 3.85,
+              "spend": 3.11,
               "metrics": {
                 "cpl": null
               },
@@ -516,17 +516,17 @@
               "ad_id": "120253421598330409",
               "ad_name": "[04][ESTATICO][MENOS CONVERSA PERDIDA]",
               "raws": {
-                "spend": 2.65,
-                "impressions": 655,
+                "spend": 2.35,
+                "impressions": 643,
                 "clicks": 0,
-                "reach": 636,
+                "reach": 625,
                 "leads": 0.0,
                 "purchases": 0.0,
                 "purchase_value": 0.0,
                 "messages": 0.0,
                 "installs": 0.0
               },
-              "spend": 2.65,
+              "spend": 2.35,
               "metrics": {
                 "cpl": null
               },
@@ -537,17 +537,17 @@
               "ad_id": "120253421699740409",
               "ad_name": "[05][VIDEO][A CLINICA FECHA O ATENDIMENTO CONTINUA]]",
               "raws": {
-                "spend": 4.13,
-                "impressions": 838,
+                "spend": 3.97,
+                "impressions": 833,
                 "clicks": 4,
-                "reach": 801,
+                "reach": 797,
                 "leads": 0.0,
                 "purchases": 0.0,
                 "purchase_value": 0.0,
                 "messages": 0.0,
                 "installs": 0.0
               },
-              "spend": 4.13,
+              "spend": 3.97,
               "metrics": {
                 "cpl": null
               },
@@ -558,29 +558,29 @@
               "ad_id": "120253421784180409",
               "ad_name": "[06][VIDEO][MENOS CONVERSA PERDIDA]",
               "raws": {
-                "spend": 57.73,
-                "impressions": 27785,
-                "clicks": 78,
-                "reach": 26992,
+                "spend": 59.09,
+                "impressions": 27721,
+                "clicks": 77,
+                "reach": 26879,
                 "leads": 2.0,
                 "purchases": 0.0,
                 "purchase_value": 0.0,
                 "messages": 0.0,
                 "installs": 0.0
               },
-              "spend": 57.73,
+              "spend": 59.09,
               "metrics": {
-                "cpl": 28.865
+                "cpl": 29.545
               },
               "decide": "KEEP",
-              "decide_reason": "cpl 28.86 dentro da banda"
+              "decide_reason": "cpl 29.55 dentro da banda"
             },
             {
               "ad_id": "120253422034190409",
               "ad_name": "[07][VIDEO][MENOS CONVERSA PERDIDA 2]",
               "raws": {
-                "spend": 14.57,
-                "impressions": 10634,
+                "spend": 14.54,
+                "impressions": 10633,
                 "clicks": 38,
                 "reach": 10578,
                 "leads": 0.0,
@@ -589,7 +589,7 @@
                 "messages": 0.0,
                 "installs": 0.0
               },
-              "spend": 14.57,
+              "spend": 14.54,
               "metrics": {
                 "cpl": null
               },
@@ -600,38 +600,38 @@
               "ad_id": "120253669894450409",
               "ad_name": "[08][ESTATICO][22H A CLINICA FECHOU]",
               "raws": {
-                "spend": 192.57,
-                "impressions": 3842,
+                "spend": 192.95,
+                "impressions": 3779,
                 "clicks": 39,
-                "reach": 2670,
+                "reach": 2617,
                 "leads": 10.0,
                 "purchases": 0.0,
                 "purchase_value": 0.0,
                 "messages": 0.0,
                 "installs": 0.0
               },
-              "spend": 192.57,
+              "spend": 192.95,
               "metrics": {
-                "cpl": 19.256999999999998
+                "cpl": 19.294999999999998
               },
               "decide": "SCALE",
-              "decide_reason": "cpl 19.26 ≤ 24.00 (36% abaixo da meta)"
+              "decide_reason": "cpl 19.29 ≤ 24.00 (36% abaixo da meta)"
             },
             {
               "ad_id": "120253861179920409",
               "ad_name": "[09][ESTATICO][FORA DO HORARIO NATAL]",
               "raws": {
-                "spend": 12.3,
-                "impressions": 222,
-                "clicks": 2,
-                "reach": 189,
+                "spend": 18.88,
+                "impressions": 308,
+                "clicks": 5,
+                "reach": 261,
                 "leads": 0.0,
                 "purchases": 0.0,
                 "purchase_value": 0.0,
                 "messages": 0.0,
                 "installs": 0.0
               },
-              "spend": 12.3,
+              "spend": 18.88,
               "metrics": {
                 "cpl": null
               },
@@ -642,33 +642,33 @@
               "ad_id": "120253861181320409",
               "ad_name": "[10][ESTATICO][BALCAO OU WHATSAPP]",
               "raws": {
-                "spend": 47.5,
-                "impressions": 820,
-                "clicks": 7,
-                "reach": 667,
+                "spend": 28.66,
+                "impressions": 501,
+                "clicks": 5,
+                "reach": 380,
                 "leads": 2.0,
                 "purchases": 0.0,
                 "purchase_value": 0.0,
                 "messages": 0.0,
                 "installs": 0.0
               },
-              "spend": 47.5,
+              "spend": 28.66,
               "metrics": {
-                "cpl": 23.75
+                "cpl": 14.33
               },
-              "decide": "SCALE",
-              "decide_reason": "cpl 23.75 ≤ 24.00 (21% abaixo da meta)"
+              "decide": "KEEP-amostra",
+              "decide_reason": "spend R$28.66 < min R$36.00"
             }
           ],
-          "spend": 335.3,
+          "spend": 323.55,
           "metrics": {
-            "cpl": 23.95
+            "cpl": 23.110714285714288
           }
         }
       ],
-      "spend": 335.3,
+      "spend": 323.55,
       "metrics": {
-        "cpl": 23.95
+        "cpl": 23.110714285714288
       },
       "decide": "SCALE",
       "effective_status": "ACTIVE",
@@ -681,10 +681,10 @@
       "name": "[23/11][LEADS - LP HOF][CBO]",
       "objective": "OUTCOME_LEADS",
       "raws": {
-        "spend": 79.37,
-        "impressions": 1148,
+        "spend": 75.11000000000001,
+        "impressions": 1081,
         "clicks": 10,
-        "reach": 918,
+        "reach": 874,
         "leads": 0.0,
         "purchases": 0.0,
         "purchase_value": 0.0,
@@ -738,10 +738,10 @@
           "adset_id": "120253627235100409",
           "name": "[02][IG][QUENTES - EXCLUI CLIENTES]",
           "raws": {
-            "spend": 77.38,
-            "impressions": 1108,
+            "spend": 73.12,
+            "impressions": 1041,
             "clicks": 10,
-            "reach": 879,
+            "reach": 835,
             "leads": 0.0,
             "purchases": 0.0,
             "purchase_value": 0.0,
@@ -753,17 +753,17 @@
               "ad_id": "120253627240770409",
               "ad_name": "[03][CARROSSEL][QUAL LOTE FOI USADO]",
               "raws": {
-                "spend": 77.38,
-                "impressions": 1108,
+                "spend": 73.12,
+                "impressions": 1041,
                 "clicks": 10,
-                "reach": 879,
+                "reach": 835,
                 "leads": 0.0,
                 "purchases": 0.0,
                 "purchase_value": 0.0,
                 "messages": 0.0,
                 "installs": 0.0
               },
-              "spend": 77.38,
+              "spend": 73.12,
               "metrics": {
                 "cpl": null
               },
@@ -771,7 +771,7 @@
               "decide_reason": "amostra insuficiente"
             }
           ],
-          "spend": 77.38,
+          "spend": 73.12,
           "metrics": {
             "cpl": null
           }
@@ -819,7 +819,7 @@
           }
         }
       ],
-      "spend": 79.37,
+      "spend": 75.11000000000001,
       "metrics": {
         "cpl": null
       },
@@ -834,11 +834,11 @@
       "name": "[23/11][LEADS - LP ODONTOGRAMA][CBO]",
       "objective": "OUTCOME_LEADS",
       "raws": {
-        "spend": 286.79999999999995,
-        "impressions": 6122,
-        "clicks": 78,
-        "reach": 3840,
-        "leads": 6.0,
+        "spend": 253.56,
+        "impressions": 5402,
+        "clicks": 68,
+        "reach": 3480,
+        "leads": 2.0,
         "purchases": 0.0,
         "purchase_value": 0.0,
         "messages": 0.0,
@@ -850,9 +850,9 @@
           "name": "[01][IG][FRIOS - ABERTO - EXCLUI QUENTES E CLIENTES]",
           "raws": {
             "spend": 5.06,
-            "impressions": 122,
+            "impressions": 121,
             "clicks": 2,
-            "reach": 112,
+            "reach": 111,
             "leads": 0.0,
             "purchases": 0.0,
             "purchase_value": 0.0,
@@ -865,9 +865,9 @@
               "ad_name": "[02][ESTATICO][REGISTRO EM 10 SEGUNDOS]",
               "raws": {
                 "spend": 0.43,
-                "impressions": 29,
+                "impressions": 28,
                 "clicks": 0,
-                "reach": 28,
+                "reach": 27,
                 "leads": 0.0,
                 "purchases": 0.0,
                 "purchase_value": 0.0,
@@ -912,11 +912,11 @@
           "adset_id": "120253627452920409",
           "name": "[02][IG][QUENTES - EXCLUI CLIENTES]",
           "raws": {
-            "spend": 280.90000000000003,
-            "impressions": 5996,
-            "clicks": 76,
-            "reach": 3724,
-            "leads": 6.0,
+            "spend": 247.83,
+            "impressions": 5279,
+            "clicks": 66,
+            "reach": 3367,
+            "leads": 2.0,
             "purchases": 0.0,
             "purchase_value": 0.0,
             "messages": 0.0,
@@ -927,22 +927,22 @@
               "ad_id": "120253627455140409",
               "ad_name": "[02][ESTATICO][REGISTRO EM 10 SEGUNDOS]",
               "raws": {
-                "spend": 136.51,
-                "impressions": 3301,
-                "clicks": 43,
-                "reach": 2100,
-                "leads": 4.0,
+                "spend": 103.62,
+                "impressions": 2585,
+                "clicks": 33,
+                "reach": 1744,
+                "leads": 0.0,
                 "purchases": 0.0,
                 "purchase_value": 0.0,
                 "messages": 0.0,
                 "installs": 0.0
               },
-              "spend": 136.51,
+              "spend": 103.62,
               "metrics": {
-                "cpl": 34.1275
+                "cpl": null
               },
-              "decide": "KEEP",
-              "decide_reason": "cpl 34.13 dentro da banda"
+              "decide": "KILL",
+              "decide_reason": "sem conversões após R$103.62 de gasto"
             },
             {
               "ad_id": "120253627462010409",
@@ -964,42 +964,21 @@
               },
               "decide": "KILL",
               "decide_reason": "cpl 72.11 > 45.00 (140% acima da meta)"
-            },
-            {
-              "ad_id": "120253765421700409",
-              "ad_name": "[07][ESTATICO][TRATAMENTOS A REALIZAR]",
-              "raws": {
-                "spend": 0.18,
-                "impressions": 1,
-                "clicks": 0,
-                "reach": 1,
-                "leads": 0.0,
-                "purchases": 0.0,
-                "purchase_value": 0.0,
-                "messages": 0.0,
-                "installs": 0.0
-              },
-              "spend": 0.18,
-              "metrics": {
-                "cpl": null
-              },
-              "decide": "KEEP-amostra",
-              "decide_reason": "amostra insuficiente"
             }
           ],
-          "spend": 280.90000000000003,
+          "spend": 247.83,
           "metrics": {
-            "cpl": 46.81666666666667
+            "cpl": 123.915
           }
         },
         {
           "adset_id": "120253627453470409",
           "name": "[03][IG][LOOKALIKE 1% - EXCLUI QUENTES E CLIENTES]",
           "raws": {
-            "spend": 0.84,
-            "impressions": 4,
+            "spend": 0.67,
+            "impressions": 2,
             "clicks": 0,
-            "reach": 4,
+            "reach": 2,
             "leads": 0.0,
             "purchases": 0.0,
             "purchase_value": 0.0,
@@ -1011,17 +990,17 @@
               "ad_id": "120253627462400409",
               "ad_name": "[05][VIDEO][ORCAMENTO DO PROPRIO ODONTOGRAMA]",
               "raws": {
-                "spend": 0.84,
-                "impressions": 4,
+                "spend": 0.67,
+                "impressions": 2,
                 "clicks": 0,
-                "reach": 4,
+                "reach": 2,
                 "leads": 0.0,
                 "purchases": 0.0,
                 "purchase_value": 0.0,
                 "messages": 0.0,
                 "installs": 0.0
               },
-              "spend": 0.84,
+              "spend": 0.67,
               "metrics": {
                 "cpl": null
               },
@@ -1029,15 +1008,15 @@
               "decide_reason": "amostra insuficiente"
             }
           ],
-          "spend": 0.84,
+          "spend": 0.67,
           "metrics": {
             "cpl": null
           }
         }
       ],
-      "spend": 286.79999999999995,
+      "spend": 253.56,
       "metrics": {
-        "cpl": 47.79999999999999
+        "cpl": 126.78
       },
       "decide": "KILL",
       "effective_status": "PAUSED",
@@ -1050,10 +1029,10 @@
       "name": "Cadência ICP | Leads | Teste grátis",
       "objective": "OUTCOME_LEADS",
       "raws": {
-        "spend": 675.8900000000001,
-        "impressions": 20974,
+        "spend": 676.1099999999999,
+        "impressions": 20297,
         "clicks": 197,
-        "reach": 13617,
+        "reach": 13271,
         "leads": 24.0,
         "purchases": 0.0,
         "purchase_value": 0.0,
@@ -1065,10 +1044,10 @@
           "adset_id": "120253790933200409",
           "name": "Cadência ICP | Conjunto | Gestoras de estética BR",
           "raws": {
-            "spend": 675.8900000000001,
-            "impressions": 20974,
+            "spend": 676.1099999999999,
+            "impressions": 20297,
             "clicks": 197,
-            "reach": 13617,
+            "reach": 13271,
             "leads": 24.0,
             "purchases": 0.0,
             "purchase_value": 0.0,
@@ -1080,38 +1059,38 @@
               "ad_id": "120253790933190409",
               "ad_name": "Cadência ICP | Agenda sem choque",
               "raws": {
-                "spend": 624.46,
-                "impressions": 19893,
-                "clicks": 177,
-                "reach": 12823,
+                "spend": 623.17,
+                "impressions": 19171,
+                "clicks": 181,
+                "reach": 12465,
                 "leads": 22.0,
                 "purchases": 0.0,
                 "purchase_value": 0.0,
                 "messages": 0.0,
                 "installs": 0.0
               },
-              "spend": 624.46,
+              "spend": 623.17,
               "metrics": {
-                "cpl": 28.384545454545457
+                "cpl": 28.32590909090909
               },
               "decide": "KEEP",
-              "decide_reason": "cpl 28.38 dentro da banda"
+              "decide_reason": "cpl 28.33 dentro da banda"
             },
             {
               "ad_id": "120253791030800409",
               "ad_name": "Cadência ICP | Caixa fechado",
               "raws": {
-                "spend": 39.7,
-                "impressions": 713,
-                "clicks": 12,
-                "reach": 573,
+                "spend": 40.01,
+                "impressions": 708,
+                "clicks": 8,
+                "reach": 567,
                 "leads": 0.0,
                 "purchases": 0.0,
                 "purchase_value": 0.0,
                 "messages": 0.0,
                 "installs": 0.0
               },
-              "spend": 39.7,
+              "spend": 40.01,
               "metrics": {
                 "cpl": null
               },
@@ -1122,33 +1101,33 @@
               "ad_id": "120253791152400409",
               "ad_name": "Cadência ICP | Tire a gestão da cabeça",
               "raws": {
-                "spend": 11.73,
-                "impressions": 368,
+                "spend": 12.93,
+                "impressions": 418,
                 "clicks": 8,
-                "reach": 221,
+                "reach": 239,
                 "leads": 2.0,
                 "purchases": 0.0,
                 "purchase_value": 0.0,
                 "messages": 0.0,
                 "installs": 0.0
               },
-              "spend": 11.73,
+              "spend": 12.93,
               "metrics": {
-                "cpl": 5.865
+                "cpl": 6.465
               },
               "decide": "KEEP-amostra",
-              "decide_reason": "spend R$11.73 < min R$36.00"
+              "decide_reason": "spend R$12.93 < min R$36.00"
             }
           ],
-          "spend": 675.8900000000001,
+          "spend": 676.1099999999999,
           "metrics": {
-            "cpl": 28.16208333333334
+            "cpl": 28.171249999999997
           }
         }
       ],
-      "spend": 675.8900000000001,
+      "spend": 676.1099999999999,
       "metrics": {
-        "cpl": 28.16208333333334
+        "cpl": 28.171249999999997
       },
       "decide": "KEEP",
       "effective_status": "ACTIVE",

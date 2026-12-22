@@ -117,7 +117,7 @@ async function passoInstagram(db: SupabaseClient, l: Linha, et: Record<string, a
     } else {
       const m = l.midias[0];
       const p: Record<string, unknown> = {};
-      if (l.tipo === "reels") { p.media_type = "REELS"; p.video_url = await url(m); p.share_to_feed = true; p.caption = leg; }
+      if (l.tipo === "reels") { p.media_type = "REELS"; p.video_url = await url(m); p.share_to_feed = true; p.caption = leg; if (l.midias[1]) p.cover_url = await url(l.midias[1]); }
       else if (l.tipo === "story") { p.media_type = "STORIES"; if (m.video) p.video_url = await url(m); else p.image_url = await url(m); }
       else { p.image_url = await url(m); p.caption = leg; }
       et.conteiner = (await meta("POST", `${ig}/media`, p)).id;

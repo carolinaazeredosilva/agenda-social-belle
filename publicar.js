@@ -1,12 +1,13 @@
-/* Botão "Agendar na Meta": publica sozinho no Instagram e no Facebook na hora marcada.
+/* Botão "Agendar": publica sozinho no Instagram e no Facebook na hora marcada, e o Reels também no YouTube Shorts.
    O app grava a peça na tabela ig_agendamentos do Supabase (arte, legenda, hora) e a função ig-publicar,
    que roda a cada minuto, publica quando a hora chega. Só a dona agenda (regra no banco).
    Usado pelo index.html: bellePublicar.bloco(it) no detalhe do item. Fala com o app por window.belleApp. */
 (function(){
   'use strict';
-  var S={rows:null, carregando:false, erro:null, busy:{}, abertos:{}};
+  var S={rows:null, carregando:false, erro:null, busy:{}, abertos:{}, yt:null};
   var FN_URL=((window.BELLE_CONFIG&&BELLE_CONFIG.SUPABASE_URL)||'')+'/functions/v1/ig-publicar';
-  var REDE={instagram:'Instagram',facebook:'Facebook'};
+  var YT_URL=((window.BELLE_CONFIG&&BELLE_CONFIG.SUPABASE_URL)||'')+'/functions/v1/yt-conectar';
+  var REDE={instagram:'Instagram',facebook:'Facebook',youtube:'YouTube Shorts'};
   var TIPO={foto:'Post de imagem',carrossel:'Carrossel',reels:'Reels',story:'Story'};
   function A(){ return window.belleApp; }
   function sb(){ return window.belleSb&&window.belleSb.client(); }
@@ -30,6 +31,70 @@
       if(!S.rows) S.rows=[];
     }finally{ S.carregando=false; redraw(); }
   }
+  /* ---- YouTube Shorts ---- */
+  async function ytChamar(acao){
+    var s=await window.belleSb.ensureSession(); if(!s||!s.access_token) s=(await sb().auth.getSession()).data.session;
+    var r=await fetch(YT_URL,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+s.access_token},body:JSON.stringify({acao:acao})});
+    var j=await r.json().catch(function(){ return {}; }); if(!r.ok) throw new Error(j.erro||'erro '+r.status); return j;
+  }
+  async function ytStatus(){
+    if(S.yt) return; S.yt={carregando:true};
+    try{ S.yt=await ytChamar('status'); }catch(e){ S.yt={erro:e.message||String(e)}; }
+    redraw();
+  }
+  /* Título: a 1ª opção do gancho da planilha ("1. ... 2. ..." vira só a primeira). */
+  function ytTitulo(it){
+    var t=String(it.gancho||it.tema||'').replace(/\s+/g,' ').trim(), m=t.match(/^1\.\s*(.+?)(?:\s+2\.\s.*)?$/); if(m) t=m[1];
+    return t.replace(/[<>]/g,'').slice(0,100).trim();
+  }
+  /* Descrição: a legenda sem o que só vale no Instagram (link da bio, "comente PALAVRA", hashtags) + link do teste com UTM. */
+  function ytDescricao(it){
+    var ps=String(it.legenda||'').replace(/[<>]/g,'').split(/\n\s*\n/).filter(function(p){
+      return p.trim()&&!/link (d|n)a bio/i.test(p)&&!/comente [A-ZÀ-Ú]{4,}/.test(p)&&!/^\s*(#[^\s#]+\s*)+$/.test(p); });
+    var slug=String(it.tema||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'_').slice(0,40).replace(/^_+|_+$/g,'');
+    ps.push('Teste o Belle Software grátis por 14 dias: https://app.bellesoftware.com.br/teste.html/?utm_source=youtube&utm_medium=shorts&utm_campaign=reels_'+(slug||it.date));
+    return ps.map(function(p){ return p.trim(); }).join('\n\n');
+  }
+  /* O Short sai às 19h; se o Reels for às 19h ou depois, meia hora depois dele. */
+  function ytHora(hora){
+    if(!hora||hora<'19:00') return '19:00';
+    var p=hora.split(':'), t=Math.min(23*60+55,p[0]*60+ +p[1]+30); return pad(t/60|0)+':'+pad(t%60);
+  }
+  function ytCampos(it,hora,sozinho){
+    if(!S.yt){ ytStatus(); return '<p class="hint">Conferindo o YouTube…</p>'; }
+    if(S.yt.carregando) return '<p class="hint">Conferindo o YouTube…</p>';
+    if(S.yt.erro) return '<p class="hint">Não consegui conferir o YouTube: '+esc(S.yt.erro)+'</p>';
+    if(!S.yt.chaves||!S.yt.tabela) return '<p class="hint">YouTube Shorts: ainda falta ligar o acesso do Google.</p>';
+    if(!S.yt.conectado) return '<div class="row" style="margin:8px 0"><button class="btn" data-pub="ytcon">Conectar o canal do YouTube</button></div><p class="hint">Conecte uma vez e todo Reels agendado aqui vai também para o YouTube Shorts.</p>';
+    return (sozinho?'':'<label style="display:flex;gap:6px;align-items:center;margin-top:10px"><input type="checkbox" id="pub-yt" checked> YouTube Shorts (canal '+esc(S.yt.canal||'Belle Software')+')</label>')
+      +'<div class="hgrid" style="margin-top:8px"><label class="f" for="pub-yt-hora">Horário no YouTube<input class="in" id="pub-yt-hora" type="time" value="'+esc(ytHora(hora))+'"></label></div>'
+      +'<label class="f" for="pub-yt-tit">Título no YouTube<input class="in" id="pub-yt-tit" maxlength="100" value="'+esc(ytTitulo(it))+'"></label>'
+      +'<label class="f" for="pub-yt-desc">Descrição no YouTube<textarea class="in" id="pub-yt-desc" rows="5">'+esc(ytDescricao(it))+'</textarea></label>';
+  }
+  /* Linha do Short a partir dos campos da tela. Devolve null (com aviso) se faltar algo. */
+  function ytLinha(it,dia,midia){
+    var v=function(id){ var e=document.getElementById(id); return e?e.value.trim():''; }, q=new Date(dia+'T'+v('pub-yt-hora')+':00');
+    if(isNaN(q)){ A().toast('Escolha o horário do YouTube'); return null; }
+    if(!v('pub-yt-tit')){ A().toast('Escreva o título do YouTube'); return null; }
+    return {item_id:it.id, rede:'youtube', tipo:'reels', midias:midia, titulo:v('pub-yt-tit').replace(/[<>]/g,''), legenda:v('pub-yt-desc').replace(/[<>]/g,''), quando:q.toISOString(), grupo:null, ordem:0};
+  }
+  async function ytSozinho(it){
+    var a=A(), l=ytLinha(it,it.date,[{path:a.artIds(it)[0],video:true}]); if(!l) return;
+    if(new Date(l.quando)<Date.now()-60e3&&!confirm('Esse horário já passou. Publicar no YouTube agora?')) return;
+    S.busy[it.id]='Agendando…'; redraw();
+    try{ await window.belleSb.ensureSession(); var r=await sb().from('ig_agendamentos').insert([l]); if(r.error) throw r.error;
+      a.toast('YouTube agendado para '+quandoTxt(l.quando)); if(new Date(l.quando)<=Date.now()+60e3) chamarServidor(); }
+    catch(e){ a.toast('Não consegui agendar: '+(e.message||e)); }
+    finally{ delete S.busy[it.id]; await carregar(); }
+  }
+  /* Volta da tela de permissão do Google. */
+  (function(){
+    var q=new URLSearchParams(location.search), r=q.get('youtube'); if(!r) return;
+    q.delete('youtube'); var resto=q.toString(); history.replaceState(null,'',location.pathname+(resto?'?'+resto:'')+location.hash);
+    var n=0, t=setInterval(function(){ if(++n>40) clearInterval(t); if(!A()) return; clearInterval(t);
+      A().toast(r==='ok'?'Canal do YouTube conectado':'YouTube não conectou: '+r); },500);
+  })();
+
   function doItem(id){ return (S.rows||[]).filter(function(r){ return r.item_id===id&&r.status!=='cancelado'; }); }
 
   /* Quando tudo do item saiu, o item vira Publicado no app (e na planilha, pela fila do app). */
@@ -85,15 +150,21 @@
 
   function bloco(it){
     if(!dona()||!sb()) return '';
-    if(S.rows===null){ carregar(); return '<div class="blk"><h4>Publicar sozinho na Meta</h4><p class="hint">Carregando…</p></div>'; }
-    if(S.erro==='falta criar a tabela') return '<div class="blk"><h4>Publicar sozinho na Meta</h4><p class="hint">Ainda falta ligar o servidor de publicação no Supabase (tabela ig_agendamentos).</p></div>';
-    var a=A(), L=doItem(it.id), h='<div class="blk" id="blk-pub"><h4>Publicar sozinho na Meta</h4>';
+    if(S.rows===null){ carregar(); return '<div class="blk"><h4>Publicar sozinho</h4><p class="hint">Carregando…</p></div>'; }
+    if(S.erro==='falta criar a tabela') return '<div class="blk"><h4>Publicar sozinho</h4><p class="hint">Ainda falta ligar o servidor de publicação no Supabase (tabela ig_agendamentos).</p></div>';
+    var a=A(), L=doItem(it.id), h='<div class="blk" id="blk-pub"><h4>Publicar sozinho</h4>';
     if(S.erro) h+='<p class="hint">Não consegui ler os agendamentos: '+esc(S.erro)+'</p>';
     if(L.length){
       L.forEach(function(r){ h+=linhaHTML(r); });
       var pend=L.some(function(r){ return r.status==='pendente'; });
       h+='<div class="row">'+(pend?'<button class="btn" data-pub="now" data-id="'+esc(it.id)+'">Publicar agora</button><button class="btn danger" data-pub="cancel" data-id="'+esc(it.id)+'">Cancelar agendamento</button>':'')
         +'<button class="btn" data-pub="reload">Atualizar</button></div>';
+      var pl=plano(it);
+      if(pl.tipo==='reels'&&!L.some(function(r){ return r.rede==='youtube'; })){
+        var yc=ytCampos(it,(A().M(it.id)||{}).hora,true);
+        h+='<h4 style="margin-top:14px">YouTube Shorts</h4>'+yc;
+        if(/pub-yt-tit/.test(yc)) h+='<div class="row" style="margin-top:10px"><button class="btn primary" data-pub="ytgo" data-id="'+esc(it.id)+'"'+(S.busy[it.id]?' disabled':'')+'>'+(S.busy[it.id]?esc(S.busy[it.id]):'Agendar no YouTube')+'</button></div>';
+      }
       if(pend) h+='<p class="hint">A Agenda publica sozinha na hora marcada (até 1 minuto depois). Não aparece no Planner do Business Suite.</p>';
       return h+'</div>';
     }
@@ -110,8 +181,9 @@
       +'<label class="f" for="pub-hora">Horário<input class="in" id="pub-hora" type="time" value="'+esc(hora)+'"></label></div>';
     if(it.kind==='feed') h+='<label class="f" for="pub-leg">Legenda que vai no post<textarea class="in" id="pub-leg" rows="6">'+esc(it.legenda||'')+'</textarea></label>'
       +(it.legenda?'':'<p class="hint">A planilha não tem legenda para este post. Escreva aqui ou o post sai sem legenda.</p>');
+    if(p.tipo==='reels') h+=ytCampos(it,hora,false);
     if(seq.length>1) h+='<label style="display:flex;gap:6px;align-items:center;margin-top:8px"><input type="checkbox" id="pub-seq" checked> Agendar a sequência toda ('+seq.length+' stories, na ordem)</label>';
-    h+='<div class="row" style="margin-top:10px"><button class="btn primary" data-pub="go" data-id="'+esc(it.id)+'"'+(S.busy[it.id]?' disabled':'')+'>'+(S.busy[it.id]?esc(S.busy[it.id]):'Agendar na Meta')+'</button></div>'
+    h+='<div class="row" style="margin-top:10px"><button class="btn primary" data-pub="go" data-id="'+esc(it.id)+'"'+(S.busy[it.id]?' disabled':'')+'>'+(S.busy[it.id]?esc(S.busy[it.id]):(p.tipo==='reels'&&S.yt&&S.yt.conectado?'Agendar Reels e Short':'Agendar na Meta'))+'</button></div>'
       +'<p class="hint">A arte e a legenda saem exatamente como estão aqui. Figurinhas de link, enquete e perguntas não entram.</p>';
     return h+'</div>';
   }
@@ -132,7 +204,8 @@
   async function agendar(it){
     var a=A(), $=function(id){ return document.getElementById(id); };
     var redes=[]; if($('pub-ig')&&$('pub-ig').checked) redes.push('instagram'); if($('pub-fb')&&$('pub-fb').checked) redes.push('facebook');
-    if(!redes.length){ a.toast('Marque Instagram, Facebook ou os dois'); return; }
+    var comYt=!!($('pub-yt')&&$('pub-yt').checked);
+    if(!redes.length&&!comYt){ a.toast('Marque pelo menos uma rede'); return; }
     var dia=($('pub-data')||{}).value||it.date, hora=($('pub-hora')||{}).value;
     if(!hora){ a.toast('Escolha o horário'); return; }
     var quando=new Date(dia+'T'+hora+':00');
@@ -141,6 +214,9 @@
     var itens=[it];
     if(it.kind==='story'&&$('pub-seq')&&$('pub-seq').checked) itens=daSeq(it).filter(function(x){ return !plano(x).nao&&!doItem(x.id).length; });
     var legenda=it.kind==='feed'?(($('pub-leg')||{}).value||''):null;
+    /* lê os campos do YouTube antes do redraw, que recria a tela */
+    var yt=comYt?ytLinha(it,dia,null):null; if(comYt&&!yt) return;
+    if(yt&&new Date(yt.quando)<quando) yt.quando=quando.toISOString();
     S.busy[it.id]='Preparando as artes…'; redraw();
     try{
       await window.belleSb.ensureSession();
@@ -152,6 +228,7 @@
         grupos.forEach(function(g,j){ redes.forEach(function(rede){
           rows.push({item_id:x.id, rede:rede, tipo:p.tipo, midias:g, legenda:legenda, quando:quando.toISOString(), grupo:grupo, ordem:i*10+j});
         }); });
+        if(yt&&x===it&&p.tipo==='reels'){ yt.midias=[md[0]]; rows.push(yt); }
       }
       S.busy[it.id]='Agendando…'; redraw();
       var r=await sb().from('ig_agendamentos').insert(rows); if(r.error) throw r.error;
@@ -166,6 +243,8 @@
     var el=e.target.closest&&e.target.closest('[data-pub]'); if(!el) return;
     var a=A(); if(!a) return; var act=el.dataset.pub, it=el.dataset.id&&a.itemById(el.dataset.id);
     if(act==='reload'){ carregar(); return; }
+    if(act==='ytgo'&&it){ ytSozinho(it); return; }
+    if(act==='ytcon'){ try{ location.href=(await ytChamar('iniciar')).url; }catch(e2){ a.toast('Não consegui abrir o Google: '+(e2.message||e2)); } return; }
     if(act==='go'&&it){ agendar(it); return; }
     if(act==='retry'){ var r=await sb().from('ig_agendamentos').update({status:'pendente',tentativas:0,erro:null,etapa:{},bloqueado_ate:null,quando:new Date().toISOString()}).eq('id',el.dataset.id);
       if(r.error) a.toast('Não consegui: '+r.error.message); else { a.toast('Tentando de novo…'); chamarServidor(); } carregar(); return; }

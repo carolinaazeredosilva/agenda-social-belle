@@ -1,7 +1,7 @@
 name: Agente do Instagram (servidor)
 
 # Publica no Supabase o servidor do agente de respostas (pasta supabase/):
-# a tabela da caixa de entrada, as chaves e as funções (ig-webhook, ig-enviar e ig-publicar).
+# a tabela da caixa de entrada, as chaves e as funções (ig-webhook, ig-enviar, ig-publicar e yt-conectar).
 # Roda sozinho quando algo em supabase/ muda na main, ou pelo botão "Run workflow".
 on:
   push:
@@ -22,6 +22,8 @@ env:
   SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
   IG_RESPOSTAS_TOKEN: ${{ secrets.IG_RESPOSTAS_TOKEN }}
   IG_PUBLICAR_TOKEN: ${{ secrets.IG_PUBLICAR_TOKEN }}
+  YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+  YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
   META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
   IG_VERIFY_TOKEN: ${{ secrets.IG_VERIFY_TOKEN }}
   ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -50,6 +52,7 @@ jobs:
           fi
           [ -n "$META_APP_SECRET" ] || echo "::warning::Sem META_APP_SECRET: o servidor é publicado, mas recusa os avisos da Meta até a chave secreta do app ser salva."
           [ -n "$IG_PUBLICAR_TOKEN" ] || echo "::warning::Sem IG_PUBLICAR_TOKEN: o botão Agendar na Meta usa a chave do agente, que não tem permissão de publicar."
+          { [ -n "$YT_CLIENT_ID" ] && [ -n "$YT_CLIENT_SECRET" ]; } || echo "::warning::Sem YT_CLIENT_ID e YT_CLIENT_SECRET: os Reels não vão para o YouTube Shorts."
           [ -n "$ANTHROPIC_API_KEY" ] || echo "::warning::Sem ANTHROPIC_API_KEY: o agente separa as mensagens por palavras-chave e não sugere respostas."
 
       - uses: supabase/setup-cli@v1
@@ -66,7 +69,7 @@ jobs:
       - name: Guardar as chaves no Supabase
         run: |
           f=$(mktemp)
-          for s in IG_RESPOSTAS_TOKEN IG_PUBLICAR_TOKEN META_APP_SECRET IG_VERIFY_TOKEN ANTHROPIC_API_KEY IG_USER_ID AGENTE_LINK_TESTE AGENTE_WHATSAPP AGENTE_SUPORTE AGENTE_IGNORAR; do
+          for s in IG_RESPOSTAS_TOKEN IG_PUBLICAR_TOKEN YT_CLIENT_ID YT_CLIENT_SECRET META_APP_SECRET IG_VERIFY_TOKEN ANTHROPIC_API_KEY IG_USER_ID AGENTE_LINK_TESTE AGENTE_WHATSAPP AGENTE_SUPORTE AGENTE_IGNORAR; do
             if [ -n "${!s}" ]; then printf '%s=%s\n' "$s" "${!s}" >> "$f"; fi
           done
           supabase secrets set --project-ref "$PROJECT_REF" --env-file "$f" --yes >/dev/null
@@ -77,6 +80,7 @@ jobs:
           supabase functions deploy ig-webhook --project-ref "$PROJECT_REF" --no-verify-jwt --yes
           supabase functions deploy ig-enviar --project-ref "$PROJECT_REF" --yes
           supabase functions deploy ig-publicar --project-ref "$PROJECT_REF" --no-verify-jwt --yes
+          supabase functions deploy yt-conectar --project-ref "$PROJECT_REF" --no-verify-jwt --yes
 
       - name: Ligar os avisos da página do Facebook
         run: python3 scripts/agente_assinar.py

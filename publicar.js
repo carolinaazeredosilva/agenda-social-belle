@@ -61,6 +61,8 @@
     if(/reel/i.test(it.formato||'')) return {nao:'O formato é Reels, mas a arte é imagem. Coloque o vídeo (.mp4) na pasta.'};
     return {tipo:'foto'};
   }
+  /* Stories da mesma sequência (o sibsOf do app traz todos os stories do dia). */
+  function daSeq(it){ return A().sibsOf(it).filter(function(x){ return (x.seq||'')===(it.seq||''); }); }
   function redesPadrao(it){
     var txt=(it.kind==='feed'?(it.redes||[]).join(' '):(it.onde||''));
     var ig=/insta/i.test(txt), fb=/face/i.test(txt);
@@ -98,7 +100,7 @@
     var p=plano(it);
     if(p.nao) return h+'<p class="txt sm">'+esc(p.nao)+'</p></div>';
     var m=a.M(it.id), rd=redesPadrao(it), hora=m.hora||a.suggestHora(it)||'19:00';
-    var seq=it.kind==='story'?a.sibsOf(it).filter(function(x){ return !plano(x).nao&&!doItem(x.id).length; }):[];
+    var seq=it.kind==='story'?daSeq(it).filter(function(x){ return !plano(x).nao&&!doItem(x.id).length; }):[];
     h+='<p class="txt sm" style="margin-bottom:8px">'+esc(TIPO[p.tipo])+(p.tipo==='carrossel'?' com '+Math.min(20,a.artIds(it).length)+' artes':'')+'</p>'
       +(p.aviso?'<p class="hint">'+esc(p.aviso)+'</p>':'')
       +'<div class="row" style="gap:16px;margin-bottom:8px">'
@@ -137,7 +139,7 @@
     if(isNaN(quando)){ a.toast('Data ou horário inválido'); return; }
     if(quando<Date.now()-60e3&&!confirm('Esse horário já passou. Publicar agora?')) return;
     var itens=[it];
-    if(it.kind==='story'&&$('pub-seq')&&$('pub-seq').checked) itens=a.sibsOf(it).filter(function(x){ return !plano(x).nao&&!doItem(x.id).length; });
+    if(it.kind==='story'&&$('pub-seq')&&$('pub-seq').checked) itens=daSeq(it).filter(function(x){ return !plano(x).nao&&!doItem(x.id).length; });
     var legenda=it.kind==='feed'?(($('pub-leg')||{}).value||''):null;
     S.busy[it.id]='Preparando as artes…'; redraw();
     try{

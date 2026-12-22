@@ -1,4 +1,4 @@
-// Publica no Instagram e no Facebook o que a Kaká agendou pelo botão "Agendar na Meta" da Agenda Social.
+// Publica no Instagram, no Facebook e no YouTube Shorts o que a Kaká agendou pelo botão "Agendar na Meta" da Agenda Social.
 //
 // Roda a cada minuto (pg_cron, ver supabase/migrations/*_ig_agendamentos.sql) e também quando o app chama
 // logo depois de agendar. Não recebe nada para publicar: só olha a tabela ig_agendamentos e publica as linhas
@@ -6,7 +6,9 @@
 //
 // Instagram: cria o contêiner da mídia, espera a Meta processar (vídeo pode levar minutos, então a espera
 // continua nas próximas rodadas) e publica. Facebook: publica direto na página.
+// YouTube: envia o vídeo do Reels como Short público (ver _shared/youtube.ts).
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2";
+import { publicarShort, YtErro } from "../_shared/youtube.ts";
 
 const env = (k: string, padrao = "") => (Deno.env.get(k) ?? padrao).trim();
 const API = "https://graph.facebook.com/" + env("IG_API_VERSION", "v23.0");
@@ -74,8 +76,8 @@ async function pagina(): Promise<Pagina> {
 
 type Midia = { path: string; video?: boolean };
 type Linha = {
-  id: string; item_id: string; rede: "instagram" | "facebook"; tipo: "foto" | "carrossel" | "reels" | "story";
-  midias: Midia[]; legenda: string | null; quando: string; grupo: string | null; ordem: number;
+  id: string; item_id: string; rede: "instagram" | "facebook" | "youtube"; tipo: "foto" | "carrossel" | "reels" | "story";
+  midias: Midia[]; legenda: string | null; titulo?: string | null; quando: string; grupo: string | null; ordem: number;
   status: string; etapa: Record<string, any>; tentativas: number; criado_em: string; atualizado_em: string;
 };
 
@@ -167,6 +169,18 @@ async function passoFacebook(db: SupabaseClient, l: Linha) {
   return { id, link: id ? "https://www.facebook.com/" + id : "" };
 }
 
+/* ---------------- YouTube ---------------- */
+
+async function passoYoutube(db: SupabaseClient, l: Linha, et: Record<string, any>) {
+  if (l.tipo !== "reels") throw new YtErro("só Reels vai para o YouTube Shorts");
+  return await publicarShort(db, {
+    titulo: (l.titulo || "").trim() || "Belle Software", descricao: l.legenda || "", arquivo: await linkAssinado(db, l.midias[0].path),
+  }, et, async () => {
+    const { error } = await db.from("ig_agendamentos").update({ etapa: et }).eq("id", l.id);
+    if (error) throw new YtErro("não consegui guardar o andamento do envio: " + error.message, true);
+  });
+}
+
 /* ---------------- rodada ---------------- */
 
 async function processar(db: SupabaseClient, l: Linha) {
@@ -178,7 +192,8 @@ async function processar(db: SupabaseClient, l: Linha) {
   }
   const et = { ...(l.etapa || {}) };
   try {
-    const r = l.rede === "instagram" ? await passoInstagram(db, l, et) : await passoFacebook(db, l);
+    const r = l.rede === "instagram" ? await passoInstagram(db, l, et)
+      : l.rede === "youtube" ? await passoYoutube(db, l, et) : await passoFacebook(db, l);
     if (r === "esperando") {
       const desde = Date.parse(et.desde || new Date().toISOString());
       if (!et.desde) et.desde = new Date().toISOString();
@@ -191,8 +206,9 @@ async function processar(db: SupabaseClient, l: Linha) {
     }).eq("id", l.id);
     return "publicado";
   } catch (e) {
-    const msg = e instanceof MetaErro ? e.message : String(e);
-    const temp = e instanceof MetaErro ? e.temporario : true;
+    const conhecido = e instanceof MetaErro || e instanceof YtErro;
+    const msg = conhecido ? e.message : String(e);
+    const temp = conhecido ? e.temporario : true;
     const n = (l.tentativas || 0) + 1;
     const desiste = !temp || n >= MAX_TENTATIVAS;
     // Erro temporário volta pra fila; o contêiner já criado é aproveitado (etapa).

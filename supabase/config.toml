@@ -13,3 +13,7 @@ verify_jwt = true
 # ela só publica o que já está na tabela ig_agendamentos com a hora vencida.
 [functions.ig-publicar]
 verify_jwt = false
+
+# Conecta o canal do YouTube. O Google volta para cá sem login; os pedidos do app conferem o e-mail da dona.
+[functions.yt-conectar]
+verify_jwt = false

@@ -1,7 +1,7 @@
 /* Botão "Agendar": publica sozinho no Instagram e no Facebook na hora marcada, e o Reels também no YouTube Shorts.
    O app grava a peça na tabela ig_agendamentos do Supabase (arte, legenda, hora) e a função ig-publicar,
    que roda a cada minuto, publica quando a hora chega. Só a dona agenda (regra no banco).
-   Usado pelo index.html: bellePublicar.bloco(it) no detalhe do item. Fala com o app por window.belleApp. */
+   Usado pelo index.html: bellePublicar.bloco(it) e resumo(it) no detalhe do item. Fala com o app por window.belleApp. */
 (function(){
   'use strict';
   var S={rows:null, carregando:false, erro:null, busy:{}, abertos:{}, yt:null};
@@ -114,7 +114,7 @@
     if(it.kind==='destaque') return {nao:'Destaque não é publicado pela API da Meta.'};
     if(it.kind==='story'){
       var st=a.stickersOf(it.sticker).filter(function(s){ return s!=='Compartilhar'&&s!=='Resposta direta (DM)'; });
-      if(st.length) return {nao:'Este story tem '+st.join(', ').toLowerCase()+'. A API da Meta não coloca figurinhas, então ele continua sendo postado à mão.'};
+      if(st.length) return {curto:'Tem '+st.join(', ').toLowerCase()+': postar à mão', nao:'Este story tem '+st.join(', ').toLowerCase()+'. A API da Meta não coloca figurinhas, então ele continua sendo postado à mão.'};
       if(it.share&&!arts.length) return {nao:'Story de compartilhar post não tem arte própria: compartilhe pelo app do Instagram.'};
     }
     if(!arts.length) return {nao:m.semArte?'Item marcado como repost (sem arte).':'Falta a arte. Coloque na pasta e use Atualizar artes.'};
@@ -150,9 +150,9 @@
 
   function bloco(it){
     if(!dona()||!sb()) return '';
-    if(S.rows===null){ carregar(); return '<div class="blk"><h4>Publicar sozinho</h4><p class="hint">Carregando…</p></div>'; }
-    if(S.erro==='falta criar a tabela') return '<div class="blk"><h4>Publicar sozinho</h4><p class="hint">Ainda falta ligar o servidor de publicação no Supabase (tabela ig_agendamentos).</p></div>';
-    var a=A(), L=doItem(it.id), h='<div class="blk" id="blk-pub"><h4>Publicar sozinho</h4>';
+    if(S.rows===null){ carregar(); return '<p class="hint">Carregando…</p>'; }
+    if(S.erro==='falta criar a tabela') return '<p class="hint">Ainda falta ligar o servidor de publicação no Supabase (tabela ig_agendamentos).</p>';
+    var a=A(), L=doItem(it.id), h='';
     if(S.erro) h+='<p class="hint">Não consegui ler os agendamentos: '+esc(S.erro)+'</p>';
     if(L.length){
       L.forEach(function(r){ h+=linhaHTML(r); });
@@ -166,10 +166,10 @@
         if(/pub-yt-tit/.test(yc)) h+='<div class="row" style="margin-top:10px"><button class="btn primary" data-pub="ytgo" data-id="'+esc(it.id)+'"'+(S.busy[it.id]?' disabled':'')+'>'+(S.busy[it.id]?esc(S.busy[it.id]):'Agendar no YouTube')+'</button></div>';
       }
       if(pend) h+='<p class="hint">A Agenda publica sozinha na hora marcada (até 1 minuto depois). Não aparece no Planner do Business Suite.</p>';
-      return h+'</div>';
+      return h;
     }
     var p=plano(it);
-    if(p.nao) return h+'<p class="txt sm">'+esc(p.nao)+'</p></div>';
+    if(p.nao) return h+'<p class="txt sm">'+esc(p.nao)+'</p>';
     var m=a.M(it.id), rd=redesPadrao(it), hora=m.hora||a.suggestHora(it)||'19:00';
     var seq=it.kind==='story'?daSeq(it).filter(function(x){ return !plano(x).nao&&!doItem(x.id).length; }):[];
     h+='<p class="txt sm" style="margin-bottom:8px">'+esc(TIPO[p.tipo])+(p.tipo==='carrossel'?' com '+Math.min(20,a.artIds(it).length)+' artes':'')+'</p>'
@@ -185,7 +185,22 @@
     if(seq.length>1) h+='<label style="display:flex;gap:6px;align-items:center;margin-top:8px"><input type="checkbox" id="pub-seq" checked> Agendar a sequência toda ('+seq.length+' stories, na ordem)</label>';
     h+='<div class="row" style="margin-top:10px"><button class="btn primary" data-pub="go" data-id="'+esc(it.id)+'"'+(S.busy[it.id]?' disabled':'')+'>'+(S.busy[it.id]?esc(S.busy[it.id]):(p.tipo==='reels'&&S.yt&&S.yt.conectado?'Agendar Reels e Short':'Agendar na Meta'))+'</button></div>'
       +'<p class="hint">A arte e a legenda saem exatamente como estão aqui. Figurinhas de link, enquete e perguntas não entram.</p>';
-    return h+'</div>';
+    return h;
+  }
+
+  /* Resumo da linha fechada: texto, ou [texto, cor]. */
+  function resumo(it){
+    if(S.rows===null) return 'Carregando…';
+    if(S.erro) return ['Não consegui ler os agendamentos','warm'];
+    var L=doItem(it.id), nomes=function(X){ return X.map(function(r){ return REDE[r.rede]; }).filter(function(n,i,a){ return a.indexOf(n)===i; }).join(', '); };
+    var de=function(s){ return L.filter(function(r){ return r.status===s; }); }, er=de('erro'), pe=de('pendente');
+    if(er.length) return ['Não saiu: '+nomes(er),'hot'];
+    if(de('processando').length) return 'Publicando agora';
+    if(pe.length) return 'Agendado para '+quandoTxt(pe[0].quando)+' · '+nomes(pe);
+    if(L.length) return 'Publicado · '+nomes(L);
+    var p=plano(it); if(p.nao) return p.curto||p.nao;
+    var rd=redesPadrao(it), h=A().M(it.id).hora;
+    return [rd.instagram&&'Instagram',rd.facebook&&'Facebook'].filter(Boolean).join(' e ')+(h?', às '+h:', falta o horário');
   }
 
   /* Instagram só aceita JPEG em imagem: converte PNG e afins no navegador e guarda em artes/meta/. */
@@ -264,5 +279,5 @@
   });
   setInterval(function(){ if(S.rows&&!document.hidden&&(S.rows||[]).some(function(r){ return r.status==='pendente'||r.status==='processando'; })) carregar(); },60000);
 
-  window.bellePublicar={bloco:bloco, recarregar:carregar};
+  window.bellePublicar={bloco:bloco, resumo:resumo, recarregar:carregar};
 })();

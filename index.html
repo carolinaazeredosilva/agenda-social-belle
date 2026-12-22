@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="belle-ver" content="20261222181419">
+<meta name="belle-ver" content="20261222185437">
 <title>Agenda Social Belle</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#A11176">
@@ -14,11 +14,11 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>try{var t=localStorage.getItem('belle_theme');if(t)document.documentElement.dataset.theme=t;}catch(_){}</script>
-<script src="config.js?v=20261222181419"></script>
+<script src="config.js?v=20261222185437"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=20261222181419"></script>
-<script src="respostas.js?v=20261222181419"></script>
-<script src="publicar.js?v=20261222181419"></script>
+<script src="shim.js?v=20261222185437"></script>
+<script src="respostas.js?v=20261222185437"></script>
+<script src="publicar.js?v=20261222185437"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Open+Sans:wght@400;600&display=swap">
 <style>
@@ -163,7 +163,7 @@ svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke
 .ph-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .ph-head h2{font-size:18px;flex:1;min-width:0;overflow-wrap:anywhere}
 .blk{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:12px;min-width:0}
-.blk>h4{margin:0 0 8px;font:700 12px/1.3 var(--font-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.blk>h4,.fx-b>h4{margin:0 0 8px;font:700 12px/1.3 var(--font-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:8px}
 .txt{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;color:var(--ink);margin:0}
 .txt.sm{font-size:13px;color:var(--body)}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
@@ -360,17 +360,6 @@ label.f:first-of-type{margin-top:0}
 .ordb button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;width:30px;height:28px;display:grid;place-items:center;padding:0}
 .ordb button:hover{border-color:var(--accent);color:var(--accent)}
 .ordb svg{width:16px;height:16px}
-.qv{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;width:100%;text-align:left;border-radius:18px;padding:14px 16px;margin-bottom:12px;border:1px solid var(--line);background:var(--panel)}
-.qv.ok{background:color-mix(in srgb,var(--s-green) 13%,var(--panel));border-color:color-mix(in srgb,var(--s-green) 45%,var(--line))}
-.qv.warm{background:color-mix(in srgb,var(--s-prod) 13%,var(--panel));border-color:color-mix(in srgb,var(--s-prod) 45%,var(--line))}
-.qv.hot{background:color-mix(in srgb,var(--danger) 10%,var(--panel));border-color:color-mix(in srgb,var(--danger) 40%,var(--line))}
-.qv .qm{display:flex;align-items:center;gap:10px;font-size:16px;color:var(--ink)}
-.qv .qm b{font-family:var(--font-display);font-weight:800}
-.qv .dot{width:11px;height:11px;border-radius:50%;flex:none}
-.qv .dot.ok{background:var(--s-green)}.qv .dot.warm{background:var(--s-prod)}.qv .dot.hot{background:var(--danger)}
-.qv .qs{display:flex;flex-wrap:wrap;gap:6px}
-.qv .qs span{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--ink);background:color-mix(in srgb,var(--panel) 75%,transparent);border-radius:999px;padding:4px 10px}
-.qv .qs svg{width:14px;height:14px}
 .grip{flex:none;align-self:center;width:34px;height:44px;border-radius:10px;display:grid;place-items:center;color:var(--muted);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
 .grip:hover{background:var(--tile);color:var(--accent)}
 .grip svg{width:20px;height:20px;fill:currentColor;stroke:none}
@@ -390,7 +379,6 @@ label.f:first-of-type{margin-top:0}
 .tin:focus-within{border-color:var(--accent)}
 .tile .pin{position:absolute;top:5px;right:5px;width:26px;height:26px;border-radius:999px;background:rgba(20,8,28,.72);display:grid;place-items:center;color:#fff}
 .tile .pin svg{width:15px;height:15px}
-.qv .qs svg{width:14px;height:14px}
 .ptr{position:fixed;left:50%;top:0;z-index:80;transform:translate(-50%,-56px);opacity:0;display:flex;align-items:center;gap:8px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px 8px 8px;font:600 13px var(--font-body);box-shadow:0 8px 24px var(--shade);pointer-events:none;transition:opacity .15s}
 .ptr:not(.on){transition:transform .2s,opacity .2s}
 .ptr-c{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--bg);font-size:14px;transition:transform .15s}
@@ -890,6 +878,41 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
 .lbcard.today .evk,.lbcard.late .evk{color:var(--accent);font-weight:700}
 .lbform{margin-bottom:14px}.lbdone summary{cursor:pointer;font-weight:700}
 .lbfr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.lbfr span{display:flex;flex-direction:column}.lbfr small{color:var(--muted)}
+/* Detalhe do item: cada informação é uma linha que abre e fecha (fx-) */
+#sheet .ph-head{margin-bottom:0}
+@media (min-width:700px){#sheet{align-items:flex-start;padding-top:4vh}}
+.fx-l{background:var(--panel);border:1px solid var(--line);border-radius:18px;margin-top:12px;overflow:hidden}
+.fx+.fx{border-top:1px solid var(--line)}
+.fx-h{position:relative;display:flex;align-items:center;padding-right:8px}
+.fx.lv.ok>.fx-h{background:color-mix(in srgb,var(--s-green) 13%,var(--panel))}
+.fx.lv.warm>.fx-h{background:color-mix(in srgb,var(--s-prod) 13%,var(--panel))}
+.fx.lv.hot>.fx-h{background:color-mix(in srgb,var(--danger) 9%,var(--panel))}
+.fx-t{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 6px 8px 16px;border:0;background:none;text-align:left}
+.fx-t:focus-visible{outline-offset:-3px}
+.fx-t>.i{color:var(--muted);width:20px;height:20px}
+.fx-t .dot{width:11px;height:11px;border-radius:50%;margin:0 4px;flex:none;background:var(--muted)}
+.fx-t .dot.ok{background:var(--s-green)}.fx-t .dot.warm{background:var(--s-prod)}.fx-t .dot.hot{background:var(--danger)}
+.fx-x{flex:1;min-width:0;display:block}
+.fx-x b{display:block;font:700 14.5px/1.35 var(--font-display);color:var(--ink)}
+.fx-x small{display:block;font-size:13px;line-height:1.4;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fx-x small.warm{color:var(--s-prod);font-weight:600}.fx-x small.hot{color:var(--danger);font-weight:600}
+.fx-t:hover .fx-x b{color:var(--accent)}
+.fx-t>.i.fx-v{width:18px;height:18px;transition:transform .16s}
+.fx-t[aria-expanded="true"]>.fx-v{transform:rotate(180deg)}
+.fx-c{position:absolute;right:46px;top:50%;transform:translateY(-50%);border:1px solid var(--line);background:var(--panel);color:var(--accent);border-radius:999px;min-height:40px;padding:0 13px;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600}
+.fx-c .i{width:15px;height:15px}.fx-c:hover{border-color:var(--accent)}
+.fx.hc .fx-x{padding-right:104px}
+.fx.tx .fx-t[aria-expanded="true"] small{display:none}
+.fx-b{padding:4px 16px 16px;min-width:0}
+.fx-b[hidden],.fx-l[hidden]{display:none}
+.fx-b .txt+.row{margin-top:12px}
+.fx-m{display:flex;gap:4px;flex:none}
+.fx-m i{width:28px;height:35px;border-radius:6px;background:var(--tile);overflow:hidden;display:grid;place-items:center;color:var(--muted)}
+.fx-m img{width:100%;height:100%;object-fit:cover;display:block}.fx-m svg{width:14px;height:14px}
+.fx-more{width:100%;margin-top:12px;padding-right:14px;border:1px dashed var(--line);border-radius:18px}
+.fx-all{display:flex;justify-content:center;padding-top:8px}.fx-all .linkbtn{min-height:44px}
+@media (max-width:480px){.fx-c{width:42px;height:42px;justify-content:center;padding:0}.fx-c span{display:none}.fx.hc .fx-x{padding-right:50px}}
+@media (prefers-reduced-motion:reduce){.fx-t>.i.fx-v{transition:none}}
 </style>
 
 <nav class="side" id="side" aria-label="Seções">
@@ -1812,7 +1835,7 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
   try{ if(localStorage.getItem('belle_mini')==='1') document.body.classList.add('mini'); }catch(_){}
   try{ if(localStorage.getItem('belle_fold')==='1'){ $('#tree').hidden=true; $('#tab-fold').setAttribute('aria-expanded','false'); } }catch(_){}
   async function doSched(it,onde){
-    const mm=M(it.id); if(!mm.hora){ toast('Informe o horário em que agendou'); const f=$('#f-hora'); if(f) f.focus(); renderSheet(); return false; }
+    const mm=M(it.id); if(!mm.hora){ toast('Informe o horário em que agendou'); if(openId){ fxOpen('hora'); renderSheet(); const f=$('#f-hora'); if(f) f.focus(); } return false; }
     const ck=Object.assign({},mm.checks||{}); checklistFor(it).forEach(l=>{ if(/agendado no meta/i.test(l)) ck[l]=true; });
     await saveItem(it.id,{status:'Agendado',onde:onde||null,manual:null,antes:statusOf(it)==='Agendado'?(mm.antes||null):statusOf(it),checks:ck},true); renderAll(); renderSheet(); toast('Agendado no '+(onde==='ig'?'Instagram':'Meta')+' às '+mm.hora); return true;
   }
@@ -2127,7 +2150,7 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
   function rowMates(it){ return [it]; }
   function moveHTML(it){
     const mates=rowMates(it), split=it.kind==='story'&&mates.length>1&&it.lab, whole=it.kind!=='feed'&&mates.length>1&&!it.lab;
-    let h='<div class="blk edonly"><h4>Mudar de dia</h4><div class="row"><input class="in" type="date" id="mv-to" value="'+esc(mvTo||it.date)+'" style="width:auto" aria-label="Novo dia"><button class="btn" data-act="mvask">Mover</button></div>';
+    let h='<div class="row"><input class="in" type="date" id="mv-to" value="'+esc(mvTo||it.date)+'" style="width:auto" aria-label="Novo dia"><button class="btn" data-act="mvask">Mover</button></div>';
     if(mvAsk&&mvTo&&mvTo!==it.date){
       const msg=it.kind==='feed'?'A data deste post na planilha muda de '+shortDay(it.date)+' para '+shortDay(mvTo)+'. O texto não muda.'
         :split?'Este story está na mesma linha da planilha que outros '+(mates.length-1)+'. Ele sai dessa linha e ganha uma linha nova em '+shortDay(mvTo)+', com o mesmo texto. Os outros ficam onde estão.'
@@ -2135,7 +2158,7 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
         :'A data deste '+(it.kind==='destaque'?'destaque':'story')+' na planilha muda de '+shortDay(it.date)+' para '+shortDay(mvTo)+'. O texto não muda.';
       h+='<div class="mvc"><p>'+esc(msg)+' Horário, artes e checks vão junto.</p><div class="row"><button class="btn primary" data-act="mvgo"'+(sheetBusy?' disabled':'')+'>'+(sheetBusy?'Gravando…':'Confirmar')+'</button><button class="btn" data-act="mvno">Cancelar</button></div></div>';
     }
-    return h+'</div>';
+    return h;
   }
   async function moveMeta(pairs){ // pairs: [[old,new],...]
     pairs=pairs.filter(p=>p[0]!==p[1]); if(!pairs.length) return;
@@ -2179,7 +2202,7 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
   function insPostsOn(d){ return INS?INS.conteudo.filter(c=>c.data===d&&c.tipo!=='s'):[]; }
   function insForItem(it){ if(!INS||it.kind!=='feed') return null; const L=insPostsOn(it.date); if(L.length!==1) return null; if(feed.filter(x=>x.date===it.date).length!==1) return null; return L[0]; }
   function insBlock(it){ const c=insForItem(it); if(!c) return '';
-    return '<div class="blk"><h4>Resultado no Instagram</h4><div class="ires"><span><b>'+nf(c.views)+'</b>visualizações</span><span><b>'+nf(c.likes)+'</b>curtidas</span><span><b>'+nf(c.coment)+'</b>comentários</span><span><b>'+nf(c.shares)+'</b>compartilh.</span></div><p class="hint">Dos prints de '+shortDay(INS.atualizado)+'. Ligado pela data do post.</p></div>'; }
+    return fxRow('ins',ic.eye,'Resultado no Instagram',nf(c.views)+' visualizações','<div class="ires"><span><b>'+nf(c.views)+'</b>visualizações</span><span><b>'+nf(c.likes)+'</b>curtidas</span><span><b>'+nf(c.coment)+'</b>comentários</span><span><b>'+nf(c.shares)+'</b>compartilh.</span></div><p class="hint">Dos prints de '+shortDay(INS.atualizado)+'. Ligado pela data do post.</p>'); }
   function insItemFor(c){ const fs=feed.filter(x=>x.date===c.data); return fs.length===1&&insPostsOn(c.data).length===1?fs[0]:null; }
   function insResumo(C){
     const w=INS_WK[insWk], inW=C.filter(c=>c.data>=w[1]&&c.data<=w[2]);
@@ -2903,14 +2926,27 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
   const inSheetFocus=()=>{ const a=document.activeElement; return !!(a&&a.closest&&a.closest('#panel')&&/INPUT|TEXTAREA/.test(a.tagName)); };
 
   /* ---------- folha de detalhe ---------- */
-  function txtBlk(it,f,title,cls,primaryCopy,emptyMsg){
+  /* Linhas que abrem e fecham. FX guarda o que ela deixou aberto neste aparelho (vale para todos os itens). */
+  let FX={open:{},more:false};
+  try{ const o=JSON.parse(localStorage.getItem('belle_item_abertos')); if(o&&o.open) FX={open:o.open,more:!!o.more}; }catch(_){}
+  const fxSave=()=>{ try{ localStorage.setItem('belle_item_abertos',JSON.stringify(FX)); }catch(_){} };
+  const fxOpen=k=>{ FX.open[k]=true; fxSave(); };
+  const fxAny=()=>Object.values(FX.open).some(Boolean);
+  const fxV=ic.down.replace('class="i"','class="i fx-v"');
+  const umaLinha=t=>String(t||'').replace(/\s+/g,' ').trim();
+  /* k: chave · icon · t: título · sum: resumo (texto ou [texto,'warm'|'hot']) · body: conteúdo · o: {copy, cls, mini} */
+  function fxRow(k,icon,t,sum,body,o){ o=o||{}; const on=!!FX.open[k], sm=Array.isArray(sum)?sum:[sum,''];
+    return '<div class="fx'+(o.cls?' '+o.cls:'')+(o.copy?' hc':'')+'" id="fx-'+k+'"><div class="fx-h"><button class="fx-t" data-act="fx" data-k="'+k+'" aria-expanded="'+on+'" aria-controls="fxb-'+k+'">'+icon+'<span class="fx-x"><b>'+t+'</b><small class="'+sm[1]+'">'+esc(sm[0])+'</small></span>'+(o.mini||'')+fxV+'</button>'
+      +(o.copy?'<button class="fx-c" data-act="copy" data-k="'+reg(o.copy)+'" aria-label="Copiar '+t.toLowerCase()+'">'+ic.copy+'<span>Copiar</span></button>':'')+'</div><div class="fx-b" id="fxb-'+k+'"'+(on?'':' hidden')+'>'+body+'</div></div>'; }
+  function txtRow(it,f,icon,title,cls,emptyMsg){
     const v=it[f]||'', ed=editF===f;
-    const head='<h4><span>'+title+'</span><span class="row" style="gap:6px">'+(!ed&&v?'<button class="btn'+(primaryCopy?' primary':'')+'" data-act="copy" data-k="'+reg(v)+'">'+ic.copy+(primaryCopy?'Copiar '+title.toLowerCase():'Copiar')+'</button>':'')+(!ed?'<button class="btn" data-act="tedit" data-f="'+f+'" title="Editar e salvar na planilha">'+ic.edit+'Editar</button>':'')+'</span></h4>';
-    if(ed) return '<div class="blk">'+head+'<textarea class="in tedit" id="t-edit" rows="'+Math.min(14,Math.max(4,v.split('\n').length+2))+'">'+esc(v)+'</textarea>'
-      +'<div class="row" style="margin-top:8px"><button class="btn primary" data-act="tsave" data-f="'+f+'"'+(editBusy?' disabled':'')+'>'+ic.check+(editBusy?'Salvando…':'Salvar na planilha')+'</button><button class="btn" data-act="tcancel">Cancelar</button></div>'
-      +'<p class="hint">Grava direto na planilha Estratégia Social. Se o texto tiver mudado lá enquanto isso, eu aviso e não sobrescrevo.</p></div>';
-    return '<div class="blk">'+head+'<p class="'+(cls||'txt')+'">'+(v?esc(v):'<span style="color:var(--muted)">'+emptyMsg+'</span>')+'</p></div>';
+    const body=ed?'<textarea class="in tedit" id="t-edit" aria-label="'+title+'" rows="'+Math.min(14,Math.max(4,v.split('\n').length+2))+'">'+esc(v)+'</textarea>'
+        +'<div class="row" style="margin-top:8px"><button class="btn primary" data-act="tsave" data-f="'+f+'"'+(editBusy?' disabled':'')+'>'+ic.check+(editBusy?'Salvando…':'Salvar na planilha')+'</button><button class="btn" data-act="tcancel">Cancelar</button></div>'
+        +'<p class="hint">Grava direto na planilha Estratégia Social. Se o texto tiver mudado lá enquanto isso, eu aviso e não sobrescrevo.</p>'
+      :'<p class="'+cls+'">'+(v?esc(v):'<span style="color:var(--muted)">'+emptyMsg+'</span>')+'</p><div class="row"><button class="btn" data-act="tedit" data-f="'+f+'" title="Editar e salvar na planilha">'+ic.edit+'Editar</button></div>';
+    return fxRow(f,icon,title,umaLinha(v)||'Vazio',body,{copy:!ed&&v?v:'',cls:v?'tx':''});
   }
+  const lkSum=(lk,nota)=>[lk,umaLinha(nota)].filter(Boolean).join(' · ')||'Vazio';
   function renderSheet(){
     if(renderSheet.last!==openId){ editF=null; editBusy=false; renderSheet.last=openId; }
     const it=itemById(openId); const sh=$('#sheet'), p=$('#panel');
@@ -2921,57 +2957,55 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
     let h='<div class="ph-head"><button class="iconbtn" data-act="close" aria-label="Fechar">'+ic.x+'</button><h2>'+esc(itemLabel(it))+' · '+shortDay(it.date)+(sb.length>1?' <span style="color:var(--muted);font-weight:600;font-size:13px">('+(si+1)+' de '+sb.length+')</span>':'')+'</h2>'
       +(assets?'<button class="btn imph'+(impUpd.has(it.id)?' on':'')+'" data-act="impitem" title="Lê a pasta de artes de novo e traz a versão mais nova deste item">'+ic.refresh+'<span>Atualizar artes</span></button>':'')
       +(sb.length>1?'<button class="iconbtn" data-act="inav" data-n="-1" aria-label="Item anterior"'+(si<=0?' disabled style="opacity:.35"':'')+'>'+ic.left+'</button><button class="iconbtn" data-act="inav" data-n="1" aria-label="Próximo item"'+(si>=sb.length-1?' disabled style="opacity:.35"':'')+'>'+ic.right+'</button>':'')+'</div>';
-    { const na=arts.length, rp=!!m.semArte&&!arts.length, pub=st==='Publicado', ag=st==='Agendado', al=alarmOk(it);
-      const na2=needAlarm(it), lv=pub?'ok':(ag&&(!na2||al||!m.hora)?'ok':ag||m.hora?'warm':'hot');
+    const alOn=st!=='Publicado'||!!m.manual, na2=needAlarm(it), alSt=alarmOk(it), R={};
+    { const pub=st==='Publicado', ag=st==='Agendado', lv=pub?'ok':(ag&&(!na2||alSt||!m.hora)?'ok':ag||m.hora?'warm':'hot');
       const meta=pub?(m.manual?'Postado manual':'Publicado'):ag?'Agendado no '+(m.onde==='ig'?'Instagram':'Meta')+(m.hora?' às '+esc(m.hora):''):'Ainda não agendado';
-      const alT=pub?'':(!m.hora?'Sem horário':!na2?'':al?'Alarme às '+esc(m.hora)+' ✓':'Alarme pendente');
-      h+='<button class="qv '+lv+'" data-act="tohora" aria-label="Ir para horário e alarme"><span class="qm"><i class="dot '+lv+'"></i><b>'+meta+'</b></span>'
-        +'<span class="qs">'+(alT?'<span>'+ic.clock+alT+'</span>':'')+(pinOf(it)?'<span>'+ic.pin+'Fixado '+pinOf(it)+'º</span>':'')+'<span>'+ic.img+(na?na+(na===1?' arte':' artes'):rp?'repost (sem arte)':'sem arte')+'</span><span>'+esc(st)+'</span></span></button>'; }
-    h+='<div class="blk"><h4>Situação</h4><div class="seg">'+STATUSES.map(s=>'<button data-act="status" data-s="'+esc(s)+'" aria-pressed="'+(st===s)+'">'+esc(s)+'</button>').join('')+'</div>'
-      +'<p class="hint">Vem da planilha. Se você mudar aqui, vale só neste app até a planilha mudar também.</p></div>';
+      R.status=fxRow('status','<i class="dot '+lv+'"></i>',meta,'Situação: '+st+(!pub&&!ag&&m.hora?' · '+m.hora:'')+(pinOf(it)?' · Fixado '+pinOf(it)+'º':''),'<div class="seg" style="padding-top:12px">'+STATUSES.map(s=>'<button data-act="status" data-s="'+esc(s)+'" aria-pressed="'+(st===s)+'">'+esc(s)+'</button>').join('')+'</div>'
+        +'<p class="hint">Vem da planilha. Se você mudar aqui, vale só neste app até a planilha mudar também.</p>',{cls:'lv '+lv}); }
     if(it.kind==='feed'){ const pv=pinOf(it), used={}; feed.forEach(x=>{ if(x.id!==it.id&&pinOf(x)) used[pinOf(x)]=x; });
-      h+='<div class="blk"><h4>Fixado no perfil</h4><div class="row" style="align-items:center"><select class="in" id="f-pin" style="width:auto;min-width:220px">'
-        +'<option value="0"'+(pv?'':' selected')+'>Não fixado</option>'+[1,2,3].map(n=>'<option value="'+n+'"'+(pv===n?' selected':'')+'>Fixado em '+n+'º'+(used[n]?' (troca com '+esc((used[n].tema||'post').slice(0,22))+')':'')+'</option>').join('')+'</select></div>'
-        +'<p class="hint">Fica no topo da grade do Feed, como no Instagram (até 3 fixados).</p></div>'; }
+      R.pin=fxRow('pin',ic.pin,'Fixado no perfil',pv?'Fixado em '+pv+'º':'Não fixado','<select class="in" id="f-pin" aria-label="Fixado no perfil">'
+        +'<option value="0"'+(pv?'':' selected')+'>Não fixado</option>'+[1,2,3].map(n=>'<option value="'+n+'"'+(pv===n?' selected':'')+'>Fixado em '+n+'º'+(used[n]?' (troca com '+esc((used[n].tema||'post').slice(0,22))+')':'')+'</option>').join('')+'</select>'
+        +'<p class="hint">Fica no topo da grade do Feed, como no Instagram (até 3 fixados).</p>'); }
     // artes
-    h+='<div class="blk"><h4>Artes</h4>';
+    let ar='';
     { const u=impUpd.get(it.id); if(u&&!RO()){ const d=new Date(u.when), nf=u.fs.length;
-      h+='<div class="ur impu"><i class="dot warm"></i><span class="tx">Arte nova na pasta<small>'+nf+(nf===1?' arquivo':' arquivos')+(u.when?', alterado em '+pad(d.getDate())+'/'+pad(d.getMonth()+1)+' às '+pad(d.getHours())+':'+pad(d.getMinutes()):'')+'. A arte aqui está diferente da que está na pasta.</small></span>'
+      ar+='<div class="ur impu"><i class="dot warm"></i><span class="tx">Arte nova na pasta<small>'+nf+(nf===1?' arquivo':' arquivos')+(u.when?', alterado em '+pad(d.getDate())+'/'+pad(d.getMonth()+1)+' às '+pad(d.getHours())+':'+pad(d.getMinutes()):'')+'. A arte aqui está diferente da que está na pasta.</small></span>'
         +'<button class="go" data-act="impre">'+ic.refresh+' Recarregar da pasta</button><button class="linkbtn" data-act="impig" style="padding:0 4px">Manter a atual</button></div>'; } }
-    if(arts.length){ h+='<div class="arts">'+arts.map((a,i)=>'<div class="art">'+artTag(a,'Arte '+(i+1))
+    if(arts.length){ ar+='<div class="arts">'+arts.map((a,i)=>'<div class="art">'+artTag(a,'Arte '+(i+1))
       +'<span class="no">'+(i+1)+'</span>'+(arts.length>1?'<span class="mvb"><button data-act="amove" data-i="'+i+'" data-n="-1" aria-label="Mover arte '+(i+1)+' para antes"'+(i===0?' disabled':'')+'>'+ic.left+'</button><button data-act="amove" data-i="'+i+'" data-n="1" aria-label="Mover arte '+(i+1)+' para depois"'+(i===arts.length-1?' disabled':'')+'>'+ic.right+'</button></span>':'')+'<div class="acts"><button data-act="dl" data-i="'+i+'" aria-label="Baixar arte '+(i+1)+'">'+ic.dl+'</button>'+(assets?'<button data-act="arep" data-i="'+i+'" aria-label="Substituir arte '+(i+1)+'">'+ic.swap+'</button>':'')+'<button data-act="adel" data-i="'+i+'" aria-label="Remover arte '+(i+1)+'">'+ic.trash+'</button></div></div>').join('')+'</div>'; }
-    else h+=m.semArte?'<div class="ur"><i class="dot ok"></i><span class="tx">Sem arte: repost<small>Este item não precisa de arte (por exemplo, repostar o post do feed nos stories).</small></span><button class="go" data-act="noart">Desfazer</button></div>'
+    else ar+=m.semArte?'<div class="ur"><i class="dot ok"></i><span class="tx">Sem arte: repost<small>Este item não precisa de arte (por exemplo, repostar o post do feed nos stories).</small></span><button class="go" data-act="noart">Desfazer</button></div>'
       :'<p class="txt sm" style="margin-bottom:10px">Nenhuma arte enviada ainda.</p><button class="swt" data-act="noart" style="width:100%;text-align:left;margin-bottom:10px"><span class="sl"></span><span class="st"><b>Sem arte (repost)</b><small>Marque quando for só repostar o que já está no feed. Deixa de contar como pendência.</small></span></button>';
-    h+='<div class="row">'+(assets?'<button class="btn primary" data-act="aadd">'+ic.plus+'Adicionar artes</button>':'<span class="hint">Só quem edita a página envia artes.</span>')
+    ar+='<div class="row">'+(assets?'<button class="btn primary" data-act="aadd">'+ic.plus+'Adicionar artes</button>':'<span class="hint">Só quem edita a página envia artes.</span>')
       +(arts.length>1?'<button class="btn" data-act="dlall">'+ic.dl+'Baixar todas</button>':'')
       +(it.kind!=='feed'?'<button class="btn danger" data-act="shide">'+ic.trash+'Excluir '+(it.kind==='destaque'?'destaque':'story')+'</button>':'')+'</div>'
-      +'<p class="hint">Baixe só na hora de postar, para não lotar a memória do celular. O ícone de setas troca aquela arte, mantendo a posição.'+(it.kind!=='feed'?' Excluir tira do app; a planilha não é alterada e dá para restaurar no popup do dia.':'')+'</p></div>';
+      +'<p class="hint">Baixe só na hora de postar, para não lotar a memória do celular. O ícone de setas troca aquela arte, mantendo a posição.'+(it.kind!=='feed'?' Excluir tira do app; a planilha não é alterada e dá para restaurar no popup do dia.':'')+'</p>';
+    { const na=arts.length;
+      R.artes=fxRow('artes',ic.img,'Artes',impUpd.has(it.id)&&!RO()?['Arte nova na pasta','warm']:na?na+(na===1?' arte':' artes'):m.semArte?'Sem arte (repost)':['Falta a arte','hot'],ar,
+        {mini:na?'<span class="fx-m">'+arts.slice(0,3).map(a=>'<i>'+(isVid(a)?ic.img:artTag(a,''))+'</i>').join('')+'</span>':''}); }
     // texto
     if(it.kind==='feed'){
-      h+=txtBlk(it,'gancho','Gancho','txt',false,'Sem gancho na planilha.');
-      h+=txtBlk(it,'legenda','Legenda','txt',true,'Sem legenda pronta na planilha.');
-      h+=txtBlk(it,'cta','CTA','txt',false,'Sem CTA na planilha.');
-      h+=txtBlk(it,'roteiro','Roteiro e cards','txt sm',false,'Sem roteiro na planilha.');
-      h+='<div class="blk"><h4>Dados</h4><p class="txt sm">'+esc([it.formato,it.pilar,(it.redes||[]).join(', ')].filter(Boolean).join(' · '))+'</p></div>';
+      R.txt=txtRow(it,'legenda',ic.edit,'Legenda','txt','Sem legenda pronta na planilha.')+txtRow(it,'gancho',ic.bulb,'Gancho','txt','Sem gancho na planilha.');
+      R.txt2=txtRow(it,'cta',ic.link,'CTA','txt','Sem CTA na planilha.')+txtRow(it,'roteiro',ic.layers,'Roteiro e cards','txt sm','Sem roteiro na planilha.');
+      const dd=[it.formato,it.pilar,(it.redes||[]).join(', ')].filter(Boolean).join(' · ');
+      if(dd) R.dados=fxRow('dados',ic.grid,'Dados da planilha',dd,'<p class="txt sm">'+esc(dd)+'</p>');
     }else{
-      h+=txtBlk(it,'copy',it.kind==='destaque'?'Texto do destaque':'Texto do story','txt',true,'Sem texto na planilha.');
-      if(it.sticker){ h+='<div class="blk"><h4>Figurinha e interação</h4>'+(st0.length?'<div class="chips" style="margin:0 0 8px">'+st0.map(s=>'<span class="chip manual">'+esc(s)+'</span>').join('')+'</div>':'')+'<p class="txt sm">'+esc(it.sticker)+'</p></div>'; }
+      R.txt=txtRow(it,'copy',ic.edit,it.kind==='destaque'?'Texto do destaque':'Texto do story','txt','Sem texto na planilha.');
+      if(it.sticker) R.txt+=fxRow('fig',ic.star,'Figurinha e interação',umaLinha(it.sticker),(st0.length?'<div class="chips" style="margin:0 0 8px">'+st0.map(s=>'<span class="chip manual">'+esc(s)+'</span>').join('')+'</div>':'')+'<p class="txt sm">'+esc(it.sticker)+'</p>');
       const dd=[it.seq?'Sequência: '+it.seq+(it.of>1?' ('+it.n+' de '+it.of+')':''):'',it.tipo,it.pilar?'Pilar: '+it.pilar:'',it.onde?'Onde postar: '+it.onde:'',it.destaque?'Destaque: '+it.destaque:'',it.planHora?'Horário na planilha: '+it.planHora:''].filter(Boolean);
-      if(dd.length) h+='<div class="blk"><h4>Dados</h4><p class="txt sm">'+esc(dd.join('\n'))+'</p></div>';
-      if(it.obs||it.seqObs) h+='<div class="blk"><h4>Observações da planilha</h4>'+(it.obs?'<p class="txt sm">'+esc(it.obs)+'</p>':'')+(it.seqObs?'<p class="hint">Da sequência: '+esc(it.seqObs)+'</p>':'')+'</div>';
+      if(dd.length) R.dados=fxRow('dados',ic.grid,'Dados da planilha',dd.join(' · '),'<p class="txt sm">'+esc(dd.join('\n'))+'</p>');
+      if(it.obs||it.seqObs) R.obs=fxRow('obs',ic.eye,'Observações da planilha',umaLinha(it.obs||it.seqObs),(it.obs?'<p class="txt sm">'+esc(it.obs)+'</p>':'')+(it.seqObs?'<p class="hint">Da sequência: '+esc(it.seqObs)+'</p>':''));
     }
     // link e horário
     const WA=(window.BELLE_CONFIG&&BELLE_CONFIG.WHATSAPP)||'https://wa.me/551132305180', isSt=it.kind!=='feed', lk=m.link||(isSt?WA:'');
-    h+=insBlock(it);
-    h+=moveHTML(it);
-    { const L=evList(), cur=m.evento||''; if(L.length||cur) h+='<div class="blk"><h4>Evento</h4><select class="in" id="f-ev"><option value="">Nenhum evento</option>'+L.map(ev=>'<option value="'+esc(ev.id)+'"'+(cur===ev.id?' selected':'')+'>'+esc(ev.nome)+(ev.cidade?' · '+esc(ev.cidade):'')+'</option>').join('')+'</select><p class="hint">Liga este post ao evento. Ele aparece na tela Eventos.</p></div>'; }
-    h+='<div class="blk"><h4>Link e observações</h4><label class="f" for="f-link">Link para colar na figurinha'+(isSt&&!m.link?' <span style="text-transform:none;letter-spacing:0;font-weight:600">(padrão: WhatsApp)</span>':'')+'<input class="in" id="f-link" type="url" inputmode="url" placeholder="https://" value="'+esc(lk)+'"></label>'
+    R.ins=insBlock(it);
+    if(!RO()) R.mv=fxRow('mv',ic.month,'Mudar de dia',longDay(it.date),moveHTML(it));
+    { const L=evList(), cur=m.evento||''; if(L.length||cur) { const ce=L.find(ev=>ev.id===cur); R.ev=fxRow('ev',ic.star,'Evento',ce?ce.nome:'Nenhum evento','<select class="in" id="f-ev" aria-label="Evento"><option value="">Nenhum evento</option>'+L.map(ev=>'<option value="'+esc(ev.id)+'"'+(cur===ev.id?' selected':'')+'>'+esc(ev.nome)+(ev.cidade?' · '+esc(ev.cidade):'')+'</option>').join('')+'</select><p class="hint">Liga este post ao evento. Ele aparece na tela Eventos.</p>'); } }
+    R.link=fxRow('link',ic.link,'Link e observações',lkSum(lk,m.nota),'<label class="f" for="f-link">Link para colar na figurinha'+(isSt&&!m.link?' <span style="text-transform:none;letter-spacing:0;font-weight:600">(padrão: WhatsApp)</span>':'')+'<input class="in" id="f-link" type="url" inputmode="url" placeholder="https://" value="'+esc(lk)+'"></label>'
       +'<div class="row" style="margin-top:8px"><button class="btn" data-act="copylink">'+ic.copy+'Copiar link</button><button class="btn" data-act="copywa">'+ic.copy+'Copiar WhatsApp</button></div>'
-      +'<label class="f" for="f-note">Observações<textarea class="in" id="f-note" rows="3" placeholder="Anotações só deste item">'+esc(m.nota||'')+'</textarea></label></div>';
+      +'<label class="f" for="f-note">Observações<textarea class="in" id="f-note" rows="3" placeholder="Anotações só deste item">'+esc(m.nota||'')+'</textarea></label>',{copy:lk});
     const sg=suggestHora(it);
     const mv=st==='Agendado'?(m.onde==='ig'?'agig':'ag'):st==='Publicado'?(m.manual?'manual':'pub'):'nao', mo=(v,l)=>'<option value="'+v+'"'+(mv===v?' selected':'')+'>'+l+'</option>';
     let al='';
-    const alOn=st!=='Publicado'||!!m.manual;
     if(alOn){ const on=needAlarm(it);
       al='<label class="swt"><input type="checkbox" id="f-alarm"'+(on?' checked':'')+'><span class="sl"></span><span class="st"><b>Criar alarme no Google Agenda</b><small>Opcional. Aviso 5 minutos antes do horário.</small></span></label>';
       if(on){
@@ -2982,17 +3016,23 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
         else al+='<div class="ur"><i class="dot hot"></i><span class="tx">Alarme ainda não criado<small>Toque para criar no seu Google Agenda.</small></span><button class="go fill" data-act="galarm">Criar alarme</button></div>';
       }
     }
-    if(window.bellePublicar&&!RO()) h+=bellePublicar.bloco(it);
-    h+='<div class="blk" id="blk-hora"><h4>Horário e alarme</h4><div class="hgrid">'
+    if(window.bellePublicar&&!RO()){ const pb=bellePublicar.bloco(it); if(pb) R.pub=fxRow('pub',ic.send,'Publicar sozinho',bellePublicar.resumo(it),pb); }
+    const alTx=!m.hora?'Sem horário':!alOn?m.hora:!na2?m.hora+', sem alarme':alSt?m.hora+', com alarme':[m.hora+', alarme pendente','warm'];
+    R.hora=fxRow('hora',ic.clock,'Horário e alarme',alTx,'<div class="hgrid">'
       +'<label class="f" for="f-hora">Horário<input class="in" id="f-hora" type="time" value="'+esc(m.hora||'')+'"><span class="hsug edonly">'+['12:00','18:00','19:00','20:00'].map(x=>'<button type="button" class="'+(x==='18:00'?'pk':'')+(m.hora===x?' on':'')+'" data-act="hsug" data-h="'+x+'">'+x.replace(':00','h')+'</button>').join('')+'</span></label>'
       +'<label class="f" for="f-meta">Agendamento<select class="in" id="f-meta">'+mo('nao','Ainda não agendado')+mo('ag','Agendado no Meta')+mo('agig','Agendado no Instagram')+mo('manual','Postado manual')+mo('pub','Já publicado')+'</select></label></div>'
       +(m.hora&&m.horaAuto===m.hora&&st!=='Publicado'?'<p class="hint">Horário sugerido pelo pico de seguidores online neste dia da semana. Pode trocar à vontade.</p>':'')
       +(sg&&sg!==m.hora&&st!=='Publicado'?'<p class="hint">Sugestão pelas métricas: <button class="linkbtn" data-act="sugg" data-h="'+sg+'">usar '+sg+'</button></p>':'')
       +'<div style="margin-top:12px">'+al+'</div>'
-      +(m.hora&&alOn&&needAlarm(it)?'<p class="hint">Se preferir, <a id="gcal" data-act="alarm" target="_blank" rel="noopener" href="'+esc(gcalUrl(it,m.hora))+'">crie o alarme manualmente</a>.</p>':'')+'</div>';
+      +(m.hora&&alOn&&needAlarm(it)?'<p class="hint">Se preferir, <a id="gcal" data-act="alarm" target="_blank" rel="noopener" href="'+esc(gcalUrl(it,m.hora))+'">crie o alarme manualmente</a>.</p>':''));
     // checklist
     const cl=checklistFor(it), ck=m.checks||{};
-    h+='<div class="blk"><h4>Checklist</h4><div class="cl">'+cl.map((l,i)=>'<button data-act="chk" data-i="'+i+'" aria-pressed="'+(!!ck[l])+'"><span class="bx">'+ic.check+'</span><span class="l">'+esc(l)+'</span></button>').join('')+'</div></div>';
+    R.check=fxRow('check',ic.check,'Checklist',cl.filter(l=>ck[l]).length+' de '+cl.length+' feitos','<div class="cl">'+cl.map((l,i)=>'<button data-act="chk" data-i="'+i+'" aria-pressed="'+(!!ck[l])+'"><span class="bx">'+ic.check+'</span><span class="l">'+esc(l)+'</span></button>').join('')+'</div>');
+    /* ordem escolhida pela Kaká em 22/12/2026 */
+    h+='<div class="fx-l">'+['status','pub','hora','artes','txt','ins'].map(k=>R[k]||'').join('')+'</div>'
+      +'<button class="fx-t fx-more" data-act="fxmore" aria-expanded="'+FX.more+'" aria-controls="fx-mais"><span class="fx-x"><b>Mais informações</b><small>'+(it.kind==='feed'?'CTA, roteiro, checklist, link, fixado, evento, dia, dados':'Checklist, link, evento, dia, dados, observações')+'</small></span>'+fxV+'</button>'
+      +'<div class="fx-l" id="fx-mais"'+(FX.more?'':' hidden')+'>'+['txt2','check','link','pin','ev','mv','dados','obs'].map(k=>R[k]||'').join('')+'</div>'
+      +'<div class="fx-all"><button class="linkbtn" data-act="fxall">'+(fxAny()?'Fechar tudo':'Abrir tudo')+'</button></div>';
     if(sb.length>1){ const pv=sb[si-1], nx=sb[si+1], lb=x=>esc(itemLabel(x).replace(/^Story /,'Story '));
       h+='<div class="row dfoot inavbar"><button class="btn" data-act="inav" data-n="-1" aria-label="Item anterior"'+(pv?'':' disabled style="opacity:.35"')+'>'+ic.left+(pv?lb(pv):'Anterior')+'</button><span class="hint" style="margin:0;white-space:nowrap">'+(si+1)+' de '+sb.length+'</span><button class="btn" data-act="inav" data-n="1" aria-label="Próximo item"'+(nx?'':' disabled style="opacity:.35"')+'>'+(nx?lb(nx):'Próximo')+ic.right+'</button></div>'; }
     p.innerHTML=h; sh.hidden=false;
@@ -3155,7 +3195,11 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
     if(act==='menu'){ $('#side').classList.add('open'); $('#scrim').hidden=false; return; }
     if(act==='grip'){ return; }
     if(act==='menuclose'){ closeMenu(); return; }
-    if(act==='tohora'){ const b=$('#blk-hora'); if(b) b.scrollIntoView({behavior:'smooth',block:'start'}); return; }
+    /* abre e fecha direto na tela, sem redesenhar, para não perder o que está sendo digitado */
+    if(act==='fx'||act==='fxmore'){ const on=el.getAttribute('aria-expanded')!=='true'; if(act==='fx') FX.open[el.dataset.k]=on; else FX.more=on; fxSave();
+      el.setAttribute('aria-expanded',String(on)); $('#'+el.getAttribute('aria-controls')).hidden=!on; $('[data-act="fxall"]').textContent=fxAny()?'Fechar tudo':'Abrir tudo'; return; }
+    if(act==='fxall'){ const on=!fxAny(); FX.open={}; document.querySelectorAll('#panel [data-act="fx"]').forEach(b=>{ if(on) FX.open[b.dataset.k]=true; b.setAttribute('aria-expanded',String(on)); $('#'+b.getAttribute('aria-controls')).hidden=!on; });
+      if(on){ FX.more=true; $('.fx-more').setAttribute('aria-expanded','true'); $('#fx-mais').hidden=false; } fxSave(); el.textContent=on?'Fechar tudo':'Abrir tudo'; return; }
     if(act==='smove'){ e.stopPropagation(); const it0=itemById(el.dataset.id); if(!it0) return;
       const sib=sortItems(storiesOn(it0.date).filter(x=>x.kind==='story')), k=sib.findIndex(x=>x.id===it0.id), j=k+Number(el.dataset.n);
       if(k<0||j<0||j>=sib.length) return; const tmp=sib[k]; sib[k]=sib[j]; sib[j]=tmp;
@@ -3213,7 +3257,7 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
     if(act==='sched'){ await doSched(it); return; }
     if(act==='unsched'){ await doUnsched(it); return; }
     if(act==='sched_old'){
-      const mm=M(it.id); if(!mm.hora){ toast('Informe o horário em que agendou'); const f=$('#f-hora'); if(f) f.focus(); return; }
+      const mm=M(it.id); if(!mm.hora){ toast('Informe o horário em que agendou'); if(openId){ fxOpen('hora'); renderSheet(); const f=$('#f-hora'); if(f) f.focus(); } return; }
       const ck=Object.assign({},mm.checks||{}); checklistFor(it).forEach(l=>{ if(/agendado no meta/i.test(l)) ck[l]=true; });
       await saveItem(it.id,{status:'Agendado',antes:statusOf(it),checks:ck},true); renderAll(); renderSheet(); toast('Marcado como agendado às '+mm.hora); return;
     }
@@ -3276,6 +3320,7 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
     if(!openId) return;
     if(t.id==='f-link') saveItem(openId,{link:t.value.trim()});
     if(t.id==='f-note') saveItem(openId,{nota:t.value});
+    if(t.id==='f-link'||t.id==='f-note'){ const sm=$('#fx-link small'); if(sm) sm.textContent=lkSum($('#f-link').value.trim(),$('#f-note').value); }
   });
   /* Horário: enquanto digita (13:3 vira 13:03) não salva; salva ao sair do campo ou com Enter */
   const tmField=t=>t&&t.type==='time'&&(t.classList.contains('tchip')||t.id==='f-hora');

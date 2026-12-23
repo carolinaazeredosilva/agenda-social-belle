@@ -19,3 +19,9 @@ Copy, Interação / figurinha, Pilar, Onde postar, Salvar no destaque, Status, O
 - Cada story é identificado por data + sequência + ordem. Trocar a linha de lugar na planilha não perde artes nem checks;
   mudar a data, a sequência ou a ordem pelo app (Mudar de dia) leva tudo junto.
 - A ligação com o formato antigo (aba `excluir`) é feita uma vez pelo app e fica salva. Depois disso a aba `excluir` pode ser apagada.
+
+## Painel Gestão de Estética
+
+Botão na Visão geral (`evento.js`, também abre em `#gestao`). Checklist, datas-chave e a fazeres do evento, na tabela
+`evento_tarefas` do Supabase. As tarefas ficam só no banco, atrás do login: não coloque a lista no código, que é público.
+Só a dona vê e edita. "Atrasada" é calculada pelo prazo; `feito_em` é preenchido pelo banco quando o status vira Feito.

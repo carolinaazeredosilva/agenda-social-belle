@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="belle-ver" content="20261223115816">
+<meta name="belle-ver" content="20261223121846">
 <title>Agenda Social Belle</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#A11176">
@@ -14,12 +14,12 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>try{var t=localStorage.getItem('belle_theme');if(t)document.documentElement.dataset.theme=t;}catch(_){}</script>
-<script src="config.js?v=20261223115816"></script>
+<script src="config.js?v=20261223121846"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=20261223115816"></script>
-<script src="respostas.js?v=20261223115816"></script>
-<script src="publicar.js?v=20261223115816"></script>
-<script src="evento.js?v=20261223115816"></script>
+<script src="shim.js?v=20261223121846"></script>
+<script src="respostas.js?v=20261223121846"></script>
+<script src="publicar.js?v=20261223121846"></script>
+<script src="evento.js?v=20261223121846"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Open+Sans:wght@400;600&display=swap">
 <style>
@@ -1791,6 +1791,7 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
       +'<div class="row" style="margin-top:10px"><button class="btn" data-act="tab" data-v="feed">'+ic.grid+'Organizar grade</button></div></section>';
   }
   function renderCal(){
+    mtLoad();
     const y=+month.slice(0,4), mo=+month.slice(5,7)-1, first=month+'-01', lead=(new Date(y,mo,1,12).getDay()+6)%7, days=new Date(y,mo+1,0).getDate(), tot=Math.ceil((lead+days)/7)*7, t=todayIso();
     let cells=['seg','ter','qua','qui','sex','sáb','dom'].map(w=>'<div class="wd">'+w+'</div>').join('');
     for(let i=0;i<tot;i++){
@@ -1825,7 +1826,15 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
   }
   const descDate=(a,b)=>a.date<b.date?1:a.date>b.date?-1:0;
   const pinOf=x=>{ const v=M(x.id).fixado; return typeof v==='number'&&v>0?v:0; };
-  const gridSort=(a,b)=>{ const pa=pinOf(a), pb=pinOf(b); if(pa||pb) return (pa||99)-(pb||99); return a.date<b.date?1:a.date>b.date?-1:0; };
+  /* Dois posts no mesmo dia: a grade segue a ordem real do Instagram (o mais novo primeiro). A posição vem de metricas.json,
+     achando o post pelo dia e pelo começo da legenda. Sem isso, vale o horário do item; no empate, a linha de baixo da planilha. */
+  const legKey=t=>norm(t).replace(/[^a-z0-9]+/g,' ').trim().slice(0,40);
+  function igPost(x){ const k=legKey(x.legenda), L=(MT&&MT.posts)||[]; if(k.length<12) return null;
+    const i=L.findIndex(p=>p.data===x.date&&legKey(p.legenda)===k); return i<0?null:{i,hora:L[i].hora||''}; }
+  const rowOrd=x=>+x.id.split('_')[2]||0;
+  function dayTie(a,b){ const pa=igPost(a), pb=igPost(b); if(pa&&pb) return pa.i-pb.i;
+    const ha=(pa&&pa.hora)||M(a.id).hora||'', hb=(pb&&pb.hora)||M(b.id).hora||''; return ha<hb?1:ha>hb?-1:rowOrd(b)-rowOrd(a); }
+  const gridSort=(a,b)=>{ const pa=pinOf(a), pb=pinOf(b); if(pa||pb) return (pa||99)-(pb||99); return a.date<b.date?1:a.date>b.date?-1:dayTie(a,b); };
   function tileHTML(it,extra,cls){
     const a=artIds(it)[0], col='var(--s-'+({'Ideia':'ideia','Em produção':'prod','Aprovado':'ok','Agendado':'agend','Publicado':'pub'}[statusOf(it)]||'ideia')+')';
     return '<button class="tile'+(cls?' '+cls:'')+'" data-act="open" data-id="'+esc(it.id)+'" aria-label="'+esc((it.tema||'Post')+', '+statusOf(it)+', '+shortDay(it.date))+'">'
@@ -1834,6 +1843,7 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
       +'<span class="bd" style="--pc:'+col+'"><i></i>'+shortDay(it.date)+'</span></button>';
   }
   function renderFeed(){
+    mtLoad();
     if(org) return renderOrg();
     const list=feed.slice().sort(gridSort);
     const nIdeia=list.filter(x=>statusOf(x)==='Ideia').length;
@@ -1845,7 +1855,7 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
     if(!shown.length) return h+'<p class="empty">Nada neste filtro.</p>';
     return h+'<div class="grid">'+shown.map(it=>tileHTML(it)).join('')+'</div>';
   }
-  function orgList(){ return feed.filter(x=>showIdeas||statusOf(x)!=='Ideia').map(x=>Object.assign({},x,{nd:org.dates[x.id]||x.date})).sort((a,b)=>{ const pa=pinOf(a), pb=pinOf(b); if(pa||pb) return (pa||99)-(pb||99); return a.nd<b.nd?1:a.nd>b.nd?-1:0; }); }
+  function orgList(){ return feed.filter(x=>showIdeas||statusOf(x)!=='Ideia').map(x=>Object.assign({},x,{nd:org.dates[x.id]||x.date})).sort((a,b)=>{ const pa=pinOf(a), pb=pinOf(b); if(pa||pb) return (pa||99)-(pb||99); return a.nd<b.nd?1:a.nd>b.nd?-1:dayTie(a,b); }); }
   const orgMovable=x=>x.date>=todayIso()&&statusOf(x)!=='Publicado'&&!pinOf(x);
   function orgChanges(){ return feed.filter(x=>org.dates[x.id]&&org.dates[x.id]!==x.date).map(x=>({it:x,to:org.dates[x.id]})); }
   function renderOrg(){
@@ -2470,7 +2480,7 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
   /* ---------- Métricas do Instagram (instagram/metricas.json, gerado a cada 3h por .github/workflows/instagram.yml) ---------- */
   let MT, mtBusy=false, mtWin=7;
   function mtLoad(){ if(MT!==undefined||mtBusy) return; mtBusy=true;
-    fetch('instagram/metricas.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{ MT=j; }).catch(()=>{ MT=null; }).finally(()=>{ mtBusy=false; if(['metricas','painel','posts'].includes(view)) renderAll(); }); }
+    fetch('instagram/metricas.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{ MT=j; }).catch(()=>{ MT=null; }).finally(()=>{ mtBusy=false; if(['metricas','painel','posts','cal','feed'].includes(view)) renderAll(); }); }
   const mtN=v=>v==null?'—':trN(v);
   function mtVar(a,b){ if(a==null||!b) return ''; const p=(a-b)/b*100; return '<em class="'+(p>=0?'up':'dn')+'">'+(p>=0?'+':'')+p.toFixed(1).replace('.',',')+'% vs. '+mtWin+' dias antes</em>'; }
   function mtNav(L){ const s={avancou:0,voltou:0,saiu:0,proxima_conta:0}; L.forEach(x=>Object.keys(s).forEach(k=>{ s[k]+=+x[k]||0; })); return s; }
@@ -2728,8 +2738,10 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
      Nome da sequência parecido também vale ("Black Friday" = "BF"); se a sequência mudou de dia na planilha, procura até 7 dias antes ou depois.
      Itens sem arte recebem a arte sozinhos. Itens que já têm arte não são trocados sozinhos: se o arquivo mudou na pasta
      (outro tamanho, data de modificação ou número de arquivos), o item ganha o aviso "Arte nova na pasta" com o botão "Recarregar da pasta".
-     Nada é apagado. */
+     Arquivos "Previa..." e "Frames..." são ignorados. Nada é apagado. */
   const IMP_EXT=/\.(png|jpe?g|webp|mp4|mov)$/i;
+  /* Folha de prévia ("Previa v4 - ...", "Frames v1 - ...") é só para aprovação: nunca vira arte do post. */
+  const IMP_PREV=/^(pr[eé]via|frames)(?![a-z])/i, impIsPrev=n=>IMP_PREV.test(String(n||'').normalize('NFC'));
   const impNum=n=>{ const m=n.replace(IMP_EXT,'').match(/-\s*(\d{1,2})(?:\s+[^-]*)?$/); return m?+m[1]:null; };
   const impSort=(a,b)=>(impNum(a.name)||0)-(impNum(b.name)||0)||(/\d\.\w+$/.test(b.name)-/\d\.\w+$/.test(a.name))||a.name.localeCompare(b.name);
   /* Nome de sequência para comparar pasta e planilha: sem acento, "BF" vira "black friday", sem palavras curtas. */
@@ -2842,7 +2854,7 @@ body.mini .tree{margin-left:0;padding-left:0;border-left:0}
   }
   function impIgnore(id){ const u=impUpd.get(id); if(!u) return; saveItem(id,{artSkip:u.sig},true); impUpd.delete(id); renderAll(); renderSide(); if(openId) renderSheet(); toast('Ok, mantive a arte que já estava aqui'); }
   function impPlan(entries){
-    const dirs={}; entries.forEach(f=>{ if(!IMP_EXT.test(f.name)||/(^|\/)1 - J/i.test(f.path||f.dir||'')) return; const key=f.path||f.dir; (dirs[key]=dirs[key]||{dir:f.dir,fs:[]}).fs.push(f); });
+    const dirs={}; entries.forEach(f=>{ if(!IMP_EXT.test(f.name)||impIsPrev(f.name)||/(^|\/)1 - J/i.test(f.path||f.dir||'')) return; const key=f.path||f.dir; (dirs[key]=dirs[key]||{dir:f.dir,fs:[]}).fs.push(f); });
     /* Cada pasta faz um pedido (claim) pelo item; no fim, cada item fica com a pasta de nota mais alta (empate: a primeira lida). */
     const claims=new Map(), add=(it,fs,sc,dir)=>{ if(!it||M(it.id).oculto) return; const c=claims.get(it.id);
       if(c&&c.sc>=sc){ if(c.dir!==dir) c.lost.add(dir); return; }

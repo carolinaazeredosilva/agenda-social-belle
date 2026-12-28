@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="belle-ver" content="20261228104526">
+<meta name="belle-ver" content="20261228121551">
 <title>Agenda Social Belle</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#A11176">
@@ -14,12 +14,12 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>try{var t=localStorage.getItem('belle_theme');if(t)document.documentElement.dataset.theme=t;}catch(_){}</script>
-<script src="config.js?v=20261228104526"></script>
+<script src="config.js?v=20261228121551"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=20261228104526"></script>
-<script src="respostas.js?v=20261228104526"></script>
-<script src="publicar.js?v=20261228104526"></script>
-<script src="evento.js?v=20261228104526"></script>
+<script src="shim.js?v=20261228121551"></script>
+<script src="respostas.js?v=20261228121551"></script>
+<script src="publicar.js?v=20261228121551"></script>
+<script src="evento.js?v=20261228121551"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Open+Sans:wght@400;600&display=swap">
 <style>
@@ -470,7 +470,6 @@ body.mini .grp,body.mini .tab .ct{display:none}
 .tab .ct.soon{white-space:nowrap;background:rgba(255,255,255,.14);color:#F6C9E8;font-size:9.5px;letter-spacing:.02em}
 .tab[aria-selected="true"] .ct.soon{background:#F6E3EF;color:#A11176}
 #view[data-v="prog"]{max-width:760px}
-.prog{padding:28px}.prog h2{font-size:24px;margin:12px 0 8px}.prog p{margin:0 0 12px}.prog ul{margin:0 0 14px;padding-left:18px}.prog li{margin-bottom:6px}
 .soonb{display:inline-block;font:700 11px var(--font-display);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--accent);border-radius:999px;padding:4px 12px}
 /* somente visualização */
 .ro [data-act="done"],.ro [data-act="aadd"],.ro [data-act="arep"],.ro [data-act="impre"],.ro [data-act="impitem"],.ro [data-act="impig"],.ro [data-act="adel"],.ro .mvb,.ro [data-act="shide"],.ro [data-act="unhide"],.ro .grip,.ro [data-act="org"],.ro [data-act="galarm"],.ro [data-act="gday"],.ro [data-act="gtoday"],.ro [data-act="unalarm"],.ro [data-act="sugg"],.ro [data-act="dsched"],.ro [data-act="sreset"],.ro #gcal{display:none!important}
@@ -1653,6 +1652,7 @@ button.thumb{border:0;padding:0;cursor:zoom-in}
     const t=todayIso(), A=[], end=addDays(t,13), D=todayData();
     D.U.forEach(u=>A.push([-1,'<div class="rw ua '+u[0]+'"><span class="rd"><b class="'+u[0]+'">!</b><span>hoje</span></span><span class="rm"><span class="rt">'+esc(u[1])+'</span>'+(u[2]?'<span class="rs">'+esc(u[2])+'</span>':'')+'</span>'+u[3]+'</div>']));
     if(MT&&MT.ideias) MT.ideias.forEach(x=>A.push([-2,'<div class="rw ua hot"><span class="rd"><b class="hot">!</b><span>aviso</span></span><span class="rm"><span class="rt">Instagram</span><span class="rs">'+x+'</span></span><button class="go" data-act="tab" data-v="metricas">Ver</button></div>']));
+    { const n=window.bellePublicar&&!RO()?bellePublicar.pendencias():0; if(n) A.push([-3,'<div class="rw ua hot"><span class="rd"><b class="hot">!</b><span>aviso</span></span><span class="rm"><span class="rt">Agendamentos</span><span class="rs">'+(n===1?'1 agendamento precisa':n+' agendamentos precisam')+' de atenção</span></span><button class="go" data-act="tab" data-v="prog">Ver</button></div>']); }
     feed.filter(x=>x.date>t&&x.date<=end&&statusOf(x)!=='Publicado'&&statusOf(x)!=='Agendado').sort(byDate).forEach(x=>{ const n=dleft(x.date), st=statusOf(x);
       A.push([n,rowHTML(x,'<span class="due '+urgCls(n)+'">'+(!hasArt(x)?'sem arte · ':st==='Aprovado'?'falta agendar · ':'')+dueTxt(n)+'</span>')]); });
     for(let i=1;i<14;i++){ const d=addDays(t,i); if(FEED_DOW.indexOf(fromIso(d).getDay())>=0&&!feedOn(d).length) A.push([i,'<button class="rw" data-act="goto" data-d="'+d+'"><span class="rd"><b>'+shortDay(d)+'</b><span>'+WD[fromIso(d).getDay()]+'</span></span><span class="rm"><span class="rt">Sem post de feed planejado</span><span class="rs">Dia de feed (seg, qua ou sex)</span></span><span class="due '+urgCls(i)+'">'+dueTxt(i)+'</span></button>']); }
@@ -1935,7 +1935,7 @@ button.thumb{border:0;padding:0;cursor:zoom-in}
     await saveItem(it.id,{status:back,antes:null,manual:null,checks:ck},true); renderAll(); renderSheet(); toast('Status: '+statusOf(it));
   }
   /* Peças do app usadas pelo publicar.js (botão Agendar na Meta) */
-  window.belleApp={M,artIds,statusOf,saveItem,doSched,doUnsched,sibsOf,stickersOf,suggestHora,itemById,toast,storiesDoDia:d=>sortItems(storiesOn(d).filter(x=>x.kind==='story')),rerender:()=>{ renderAll(); if(openId) renderSheet(); }};
+  window.belleApp={M,artIds,statusOf,saveItem,doSched,doUnsched,sibsOf,stickersOf,suggestHora,itemById,toast,storiesDoDia:d=>sortItems(storiesOn(d).filter(x=>x.kind==='story')),itensEntre:(a,b)=>feed.concat(stories).filter(x=>x.date>=a&&x.date<=b),temMes:m=>feed.some(x=>x.date.slice(0,7)===m)&&stories.some(x=>x.date.slice(0,7)===m),rerender:()=>{ renderAll(); if(openId) renderSheet(); }};
   let drag=null, dragJustEnded=false;
   document.addEventListener('pointerdown',e=>{
     const g=e.target.closest&&e.target.closest('.grip'); if(!g) return;
@@ -1978,13 +1978,7 @@ button.thumb{border:0;padding:0;cursor:zoom-in}
   }
   document.addEventListener('pointerup',endDrag); document.addEventListener('pointercancel',endDrag);
   function closeMenu(){ const sd=$('#side'); if(sd) sd.classList.remove('open'); const sc=$('#scrim'); if(sc) sc.hidden=true; }
-  function renderProg(){
-    return '<div class="vcard prog"><span class="soonb">Em produção</span><h2>Programar posts direto pela Agenda Social</h2>'
-      +'<p>Estamos construindo a publicação e o agendamento direto no Instagram da Belle Software, sem passar pelo Meta Business Suite.</p>'
-      +'<ul><li><b>Feed:</b> foto e carrossel (até 20 itens), com legenda e horário.</li><li><b>Reels:</b> vídeo com capa e legenda.</li><li><b>Stories só com arte:</b> publicados no horário marcado.</li><li><b>Stories com figurinha</b> (enquete, link, pergunta) continuam manuais. O Instagram não libera figurinhas pela API, e o app vai avisar.</li></ul>'
-      +'<p class="hint">Enquanto isso, use o atalho <b>Meta Business</b> no menu para agendar.</p>'
-      +'<a class="btn primary" href="https://business.facebook.com/latest/home" target="_blank" rel="noopener">Abrir o Meta Business</a></div>';
-  }
+  function renderProg(){ return window.bellePublicar?bellePublicar.auditoria():''; }
   /* ---------- eventos ---------- */
   const EV_ST=['A fazer','Em produção','Feito'], EV_CLS={'A fazer':'hot','Em produção':'warm','Feito':'ok'};
   let evUpload=null, evConfirm=null, evNew=false, dbReady=false;
@@ -2998,13 +2992,13 @@ button.thumb{border:0;padding:0;cursor:zoom-in}
     $('#banner').innerHTML=stFmtErr?'<div class="banner err"><b>Stories não carregados.</b> '+esc(stFmtErr)+'</div>':loadErr?'<div class="banner err"><b>Planilha indisponível.</b> '+esc(ERR[loadErr.code]||('Erro ao ler: '+(loadErr.message||loadErr.code)))+(feed.length?' Mostrando a última leitura.':'')+'</div>':'';
     $('#btn-refresh').innerHTML=ic.refresh;
     { const hr=new Date().getHours(); $('#hello').textContent=(hr<12?'Bom dia':hr<18?'Boa tarde':'Boa noite')+', '+(((window.BELLE_CONFIG&&BELLE_CONFIG.NOMES)||{})[String(window.belleEmail||'').toLowerCase()]||(window.BELLE_CONFIG&&BELLE_CONFIG.NOME)||'Carolina')+'.';
-      const vn={painel:'Análise · Visão geral',hoje:'Planejador · Hoje',trafego:'Mídia paga · Meta Ads',google:'Mídia paga · Google Ads',ga4:'Mídia paga · GA4 (Google x Meta)',cal:'Planejador · Calendário',feed:'Planejador · Prévia do feed',prog:'Planejador · Programar posts',eventos:'Estratégia · Eventos',lembretes:'Estratégia · Lembretes de automação',config:'Configurações',gestao:'Eventos · Gestão de Estética',ideias:'Planejador · Ideias',metricas:'Análise · Plataformas',respostas:'Análise · Respostas do Instagram',posts:'Análise · Posts',trends:'Estratégia · Trending topics',insights:'Resultados · Relatório dos prints (até 10/11)'}; $('#crumb').textContent=(vn[view]||'')+(RO()?' · Somente visualização':'');
+      const vn={painel:'Análise · Visão geral',hoje:'Planejador · Hoje',trafego:'Mídia paga · Meta Ads',google:'Mídia paga · Google Ads',ga4:'Mídia paga · GA4 (Google x Meta)',cal:'Planejador · Calendário',feed:'Planejador · Prévia do feed',prog:'Planejador · Agendamentos',eventos:'Estratégia · Eventos',lembretes:'Estratégia · Lembretes de automação',config:'Configurações',gestao:'Eventos · Gestão de Estética',ideias:'Planejador · Ideias',metricas:'Análise · Plataformas',respostas:'Análise · Respostas do Instagram',posts:'Análise · Posts',trends:'Estratégia · Trending topics',insights:'Resultados · Relatório dos prints (até 10/11)'}; $('#crumb').textContent=(vn[view]||'')+(RO()?' · Somente visualização':'');
       let sub=longDay(todayIso());
       if(view==='painel'&&loaded){ const D=todayData(); sub+=' · Hoje tem '+D.fT.length+(D.fT.length===1?' post':' posts')+' e '+D.sT.length+(D.sT.length===1?' story':' stories')+'.'+(D.U.length?' '+(D.U.length===1?'Falta 1 coisa':'Faltam '+D.U.length+' coisas')+' para fechar o dia.':' Tudo certo por hoje.'); }
       $('#today-txt').textContent=sub;
       const bh=$('#tab-hoje .ct'); const nH=storiesOn(todayIso()).filter(x=>x.kind==='story').concat(feedOn(todayIso())).filter(x=>statusOf(x)!=='Publicado'&&statusOf(x)!=='Agendado').length; if(bh){ bh.textContent=nH; bh.hidden=!nH; } }
     const nLate=loaded?feed.filter(x=>x.date>=todayIso()&&x.date<=addDays(todayIso(),6)&&statusOf(x)!=='Agendado'&&statusOf(x)!=='Publicado').length:0, nIdeas=(()=>{ try{ return idList().filter(x=>!x.usada).length; }catch(_){ return 0; } })();
-    [['painel','Visão geral',ic.dash],['trafego','Meta Ads',ic.metaads],['google','Google Ads',ic.gads],['ga4','GA4',ic.ga4],['cal','Calendário',ic.month,nLate,'Posts dos próximos 7 dias ainda sem agendar'],['feed','Prévia do feed',ic.grid],['prog','Programar posts',ic.send],['ideias','Ideias',ic.bulb,nIdeas,'Ideias guardadas ainda não usadas'],['metricas','Plataformas',ic.ig],['posts','Posts',ic.img],['respostas','Respostas',ic.ig,(window.belleRespostas?belleRespostas.count():0),'Comentários e DMs esperando resposta'],['trends','Trending topics',ic.trend],['eventos','Eventos',ic.star,evList().length,'Eventos ativos'],['lembretes','Lembretes',ic.bell,lbSoon(7).length,'Lembretes de hoje até daqui a 7 dias'],['config','Configurações',ic.gear]].forEach(t=>{ const b=$('#tab-'+t[0]); if(!b) return; b.innerHTML=t[2]+'<span class="lb">'+t[1]+'</span>'+(t[3]?'<span class="ct" title="'+t[4]+'">'+t[3]+'</span>':''); b.title=t[1]; b.setAttribute('aria-selected',String(view===t[0]||(view==='gestao'&&t[0]==='painel'))); });
+    [['painel','Visão geral',ic.dash],['trafego','Meta Ads',ic.metaads],['google','Google Ads',ic.gads],['ga4','GA4',ic.ga4],['cal','Calendário',ic.month,nLate,'Posts dos próximos 7 dias ainda sem agendar'],['feed','Prévia do feed',ic.grid],['prog','Agendamentos',ic.send,(window.bellePublicar&&!RO()&&loaded?bellePublicar.pendencias():0),'Agendamentos que precisam de atenção'],['ideias','Ideias',ic.bulb,nIdeas,'Ideias guardadas ainda não usadas'],['metricas','Plataformas',ic.ig],['posts','Posts',ic.img],['respostas','Respostas',ic.ig,(window.belleRespostas?belleRespostas.count():0),'Comentários e DMs esperando resposta'],['trends','Trending topics',ic.trend],['eventos','Eventos',ic.star,evList().length,'Eventos ativos'],['lembretes','Lembretes',ic.bell,lbSoon(7).length,'Lembretes de hoje até daqui a 7 dias'],['config','Configurações',ic.gear]].forEach(t=>{ const b=$('#tab-'+t[0]); if(!b) return; b.innerHTML=t[2]+'<span class="lb">'+t[1]+'</span>'+(t[3]?'<span class="ct" title="'+t[4]+'">'+t[3]+'</span>':''); b.title=t[1]; b.setAttribute('aria-selected',String(view===t[0]||(view==='gestao'&&t[0]==='painel'))); });
     const v=$('#view'); const evTyping=()=>{ const a=document.activeElement; return !!(a&&v.contains(a)&&/INPUT|TEXTAREA/.test(a.tagName)); };
     const wkOld=v.dataset.v==='painel'&&view==='painel'?v.querySelector('.wkx'):null, wkLeft=wkOld?wkOld.scrollLeft:null;
     if(!loaded&&!feed.length&&view!=='trafego'&&view!=='google'&&view!=='ga4'&&view!=='metricas'&&view!=='respostas'&&view!=='config'&&view!=='gestao'){ v.innerHTML='<p class="empty">Carregando os posts e stories da planilha Estratégia Social…</p>'; }

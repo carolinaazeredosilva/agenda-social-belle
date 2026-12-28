@@ -6,14 +6,15 @@
 //
 // Instagram: cria o contêiner da mídia, espera a Meta processar (vídeo pode levar minutos, então a espera
 // continua nas próximas rodadas) e publica. Facebook: publica direto na página.
+// Antes de publicar, confere se o mesmo conteúdo já está no ar (ver liberar) e, a cada 10 minutos, se o que
+// saiu está mesmo lá (ver _shared/auditoria.ts).
 // YouTube: envia o vídeo do Reels como Short público (ver _shared/youtube.ts).
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2";
+import { instagramId, meta, MetaErro, type Pagina, pagina } from "../_shared/meta.ts";
+import { auditar, Conferente, type Linha, type Midia } from "../_shared/auditoria.ts";
 import { publicarShort, YtErro } from "../_shared/youtube.ts";
 
 const env = (k: string, padrao = "") => (Deno.env.get(k) ?? padrao).trim();
-const API = "https://graph.facebook.com/" + env("IG_API_VERSION", "v23.0");
-const TOKEN = env("IG_PUBLICAR_TOKEN") || env("IG_RESPOSTAS_TOKEN");
-const IG_USER_ID = env("IG_USER_ID");
 const MAX_TENTATIVAS = 3;
 const ESPERA_MAX_MIN = 45; // vídeo que não termina de processar em 45 min vira erro
 
@@ -29,62 +30,59 @@ function banco(): SupabaseClient {
   return createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"), { auth: { persistSession: false } });
 }
 
-/* ---------------- Meta ---------------- */
-
-class MetaErro extends Error {
-  constructor(msg: string, public temporario = false) {
-    super(msg);
-  }
-}
-
-async function meta(metodo: "GET" | "POST", caminho: string, params: Record<string, unknown> = {}, token = TOKEN) {
-  if (!token) throw new MetaErro("falta a chave IG_PUBLICAR_TOKEN no repositório");
-  const url = new URL(caminho.startsWith("http") ? caminho : API + "/" + caminho.replace(/^\//, ""));
-  let init: RequestInit = { method: metodo };
-  if (metodo === "GET") {
-    for (const [k, v] of Object.entries(params)) url.searchParams.set(k, String(v));
-    url.searchParams.set("access_token", token);
-  } else {
-    init = { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + token }, body: JSON.stringify(params) };
-  }
-  const r = await fetch(url, init);
-  const j = await r.json().catch(() => ({}));
-  if (!r.ok || j.error) {
-    const e = j.error || {};
-    // 1, 2, 4, 17, 32, 341 e 5xx costumam passar sozinhos; o resto é problema da peça ou da chave.
-    const temp = r.status >= 500 || [1, 2, 4, 17, 32, 341, 9007].includes(Number(e.code)) || !!e.is_transient;
-    throw new MetaErro(`${e.error_user_msg || e.message || "erro HTTP " + r.status} (código ${e.code ?? r.status}${e.error_subcode ? "/" + e.error_subcode : ""})`, temp);
-  }
-  return j;
-}
-
-type Pagina = { id: string; token: string; igId: string };
-let paginaCache: Pagina | null = null;
-async function pagina(): Promise<Pagina> {
-  if (paginaCache) return paginaCache;
-  const r = await meta("GET", "me/accounts", { fields: "id,name,access_token,instagram_business_account{id,username}", limit: 100 });
-  const ps = (r.data || []).filter((p: any) => p.instagram_business_account);
-  if (!ps.length) throw new MetaErro("a chave não enxerga nenhuma página do Facebook com o Instagram da Belle ligado");
-  const p = ps.find((p: any) => p.instagram_business_account.id === IG_USER_ID)
-    || ps.find((p: any) => /belle/i.test(p.instagram_business_account.username || ""))
-    || ps[0];
-  paginaCache = { id: p.id, token: p.access_token, igId: p.instagram_business_account.id };
-  return paginaCache;
-}
-
-/* ---------------- tabela ---------------- */
-
-type Midia = { path: string; video?: boolean };
-type Linha = {
-  id: string; item_id: string; rede: "instagram" | "facebook" | "youtube"; tipo: "foto" | "carrossel" | "reels" | "story";
-  midias: Midia[]; legenda: string | null; titulo?: string | null; quando: string; grupo: string | null; ordem: number;
-  status: string; etapa: Record<string, any>; tentativas: number; criado_em: string; atualizado_em: string;
-};
-
 async function linkAssinado(db: SupabaseClient, path: string): Promise<string> {
   const { data, error } = await db.storage.from("artes").createSignedUrl(path, 3 * 3600);
   if (error || !data?.signedUrl) throw new MetaErro("não achei a arte " + path + " no armazenamento");
   return data.signedUrl;
+}
+
+/* ---------------- trava contra duplicata ---------------- */
+
+/** O conteúdo já está no ar: não publica. meu = foi esta mesma linha que publicou, numa tentativa que pareceu falhar. */
+class JaNoAr extends Error {
+  constructor(public meu: boolean, public id: string | null, public link: string | null, public quando: string) {
+    super("já está no ar");
+  }
+}
+class Parar extends Error {
+  constructor(public motivo: "cancelado" | "esperando") {
+    super(motivo);
+  }
+}
+type Liberar = () => Promise<void>;
+
+/** Última checagem, chamada logo antes do pedido que publica de verdade.
+ *  Primeira tentativa: se não der para ler a Meta, publica assim mesmo (a trava do banco já impede linha repetida).
+ *  Nova tentativa depois de uma falha: só publica se der para provar que a anterior não saiu. */
+async function liberar(db: SupabaseClient, c: Conferente, l: Linha, et: Record<string, any>) {
+  const segunda = !!et.tentou_em;
+  if (l.rede !== "youtube" && (segunda || !l.repetir)) {
+    try {
+      const r = await c.procurar(l, segunda ? Date.parse(et.tentou_em) - 60e3 : Conferente.desde(l));
+      if (r.achou) throw new JaNoAr(segunda, r.achou.id, r.achou.link, r.achou.quando);
+      if (r.parcial && (et.conferindo || 0) < 6) {
+        et.conferindo = (et.conferindo || 0) + 1;
+        throw new Parar("esperando");
+      }
+      // No Instagram o contêiner só publica uma vez, então repetir o pedido é seguro.
+      if (segunda && l.rede === "facebook" && (r.duvida || (l.tipo !== "story" && !(l.legenda || "").trim()))) {
+        throw new MetaErro("a tentativa anterior pode ter saído. Confira no Facebook antes de publicar de novo");
+      }
+    } catch (e) {
+      if (e instanceof JaNoAr || e instanceof Parar) throw e;
+      if (segunda && l.rede === "facebook") throw e;
+      console.warn("publicando sem conferir a Meta:", l.id, e instanceof MetaErro ? e.message : "erro");
+    }
+  }
+  if (!segunda && !l.repetir) {
+    const o = await c.outraLinha(l);
+    if (o) throw new JaNoAr(false, null, o.link, o.quando);
+  }
+  // Deixa registrado que vai publicar ANTES de publicar: se a rodada cair no meio, a próxima sabe que precisa conferir.
+  et.tentou_em ||= new Date().toISOString();
+  const { data, error } = await db.from("ig_agendamentos").update({ etapa: et }).eq("id", l.id).neq("status", "cancelado").select("id");
+  if (error) throw new MetaErro("não consegui registrar a publicação: " + error.message, true);
+  if (!data?.length) throw new Parar("cancelado");
 }
 
 /* ---------------- Instagram ---------------- */
@@ -96,8 +94,8 @@ async function igStatus(id: string): Promise<string> {
 }
 
 /** Um passo do Instagram. Devolve "pronto" quando publicou, "esperando" quando o vídeo ainda processa. */
-async function passoInstagram(db: SupabaseClient, l: Linha, et: Record<string, any>) {
-  const ig = IG_USER_ID || (await pagina()).igId;
+async function passoInstagram(db: SupabaseClient, l: Linha, et: Record<string, any>, liberar: Liberar) {
+  const ig = await instagramId();
   const leg = l.legenda || "";
   const url = (m: Midia) => linkAssinado(db, m.path);
 
@@ -123,7 +121,22 @@ async function passoInstagram(db: SupabaseClient, l: Linha, et: Record<string, a
       et.conteiner = (await meta("POST", `${ig}/media`, p)).id;
     }
   }
-  if ((await igStatus(et.conteiner)) !== "FINISHED") return "esperando";
+  let st: string;
+  try {
+    st = await igStatus(et.conteiner);
+  } catch (e) {
+    // Contêiner recusado ou vencido não volta: a próxima tentativa cria outro.
+    if (e instanceof MetaErro && !e.temporario) { delete et.conteiner; delete et.filhos; }
+    throw e;
+  }
+  if (st === "PUBLISHED") {
+    // Já saiu numa rodada que caiu antes de anotar. liberar() acha o link; se a lista ainda não mostrar, vale assim mesmo.
+    et.tentou_em ||= l.criado_em;
+    await liberar();
+    return { id: "", link: "" };
+  }
+  if (st !== "FINISHED") return "esperando";
+  await liberar();
   const pub = await meta("POST", `${ig}/media_publish`, { creation_id: et.conteiner });
   let link = "";
   try { link = (await meta("GET", pub.id, { fields: "permalink" })).permalink || ""; } catch { /* sem link, tudo bem */ }
@@ -132,38 +145,43 @@ async function passoInstagram(db: SupabaseClient, l: Linha, et: Record<string, a
 
 /* ---------------- Facebook ---------------- */
 
-async function fbVideo(pg: Pagina, rota: "video_reels" | "video_stories", arquivo: string, fim: Record<string, unknown>) {
+async function fbVideo(pg: Pagina, rota: "video_reels" | "video_stories", arquivo: string, fim: Record<string, unknown>, liberar: Liberar) {
   const ini = await meta("POST", `${pg.id}/${rota}`, { upload_phase: "start" }, pg.token);
   const up = await fetch(ini.upload_url || `https://rupload.facebook.com/video-upload/v23.0/${ini.video_id}`, {
-    method: "POST", headers: { Authorization: "OAuth " + pg.token, file_url: arquivo },
+    method: "POST", headers: { Authorization: "OAuth " + pg.token, file_url: arquivo }, signal: AbortSignal.timeout(120e3),
   });
   const uj = await up.json().catch(() => ({}));
   if (!up.ok || uj.success === false) throw new MetaErro("o Facebook não recebeu o vídeo (" + (uj.debug_info?.message || up.status) + ")", up.status >= 500);
+  await liberar();
   const r = await meta("POST", `${pg.id}/${rota}`, { upload_phase: "finish", video_id: ini.video_id, ...fim }, pg.token);
   return (r.post_id || ini.video_id) as string;
 }
 
-async function passoFacebook(db: SupabaseClient, l: Linha) {
+async function passoFacebook(db: SupabaseClient, l: Linha, liberar: Liberar) {
   const pg = await pagina();
   const leg = l.legenda || "";
   const url = (m: Midia) => linkAssinado(db, m.path);
   let id = "";
   if (l.tipo === "reels") {
-    id = await fbVideo(pg, "video_reels", await url(l.midias[0]), { video_state: "PUBLISHED", description: leg });
+    id = await fbVideo(pg, "video_reels", await url(l.midias[0]), { video_state: "PUBLISHED", description: leg }, liberar);
   } else if (l.tipo === "story") {
     const m = l.midias[0];
-    if (m.video) id = await fbVideo(pg, "video_stories", await url(m), {});
+    if (m.video) id = await fbVideo(pg, "video_stories", await url(m), {}, liberar);
     else {
       const foto = await meta("POST", `${pg.id}/photos`, { url: await url(m), published: false }, pg.token);
+      await liberar();
       id = (await meta("POST", `${pg.id}/photo_stories`, { photo_id: foto.id }, pg.token)).post_id || foto.id;
     }
   } else if (l.tipo === "carrossel") {
     if (l.midias.some((m) => m.video)) throw new MetaErro("carrossel com vídeo não sai no Facebook pela API: publique esse à mão");
     const fotos: string[] = [];
     for (const m of l.midias) fotos.push((await meta("POST", `${pg.id}/photos`, { url: await url(m), published: false }, pg.token)).id);
+    await liberar();
     id = (await meta("POST", `${pg.id}/feed`, { message: leg, attached_media: fotos.map((f) => ({ media_fbid: f })) }, pg.token)).id;
   } else {
-    const r = await meta("POST", `${pg.id}/photos`, { url: await url(l.midias[0]), message: leg }, pg.token);
+    const arte = await url(l.midias[0]);
+    await liberar();
+    const r = await meta("POST", `${pg.id}/photos`, { url: arte, message: leg }, pg.token);
     id = r.post_id || r.id;
   }
   return { id, link: id ? "https://www.facebook.com/" + id : "" };
@@ -171,8 +189,9 @@ async function passoFacebook(db: SupabaseClient, l: Linha) {
 
 /* ---------------- YouTube ---------------- */
 
-async function passoYoutube(db: SupabaseClient, l: Linha, et: Record<string, any>) {
+async function passoYoutube(db: SupabaseClient, l: Linha, et: Record<string, any>, liberar: Liberar) {
   if (l.tipo !== "reels") throw new YtErro("só Reels vai para o YouTube Shorts");
+  await liberar();
   return await publicarShort(db, {
     titulo: (l.titulo || "").trim() || "Belle Software", descricao: l.legenda || "", arquivo: await linkAssinado(db, l.midias[0].path),
   }, et, async () => {
@@ -183,7 +202,7 @@ async function passoYoutube(db: SupabaseClient, l: Linha, et: Record<string, any
 
 /* ---------------- rodada ---------------- */
 
-async function processar(db: SupabaseClient, l: Linha) {
+async function processar(db: SupabaseClient, c: Conferente, l: Linha) {
   // Story de sequência só sai depois do anterior da mesma rede.
   if (l.grupo && l.ordem > 0) {
     const { data: antes } = await db.from("ig_agendamentos").select("id")
@@ -191,31 +210,47 @@ async function processar(db: SupabaseClient, l: Linha) {
     if (antes?.length) return "fila";
   }
   const et = { ...(l.etapa || {}) };
+  let disparou = false; // o pedido que publica já foi feito nesta rodada?
+  const lib = async () => { await liberar(db, c, l, et); disparou = true; };
   try {
-    const r = l.rede === "instagram" ? await passoInstagram(db, l, et)
-      : l.rede === "youtube" ? await passoYoutube(db, l, et) : await passoFacebook(db, l);
+    const r = l.rede === "instagram" ? await passoInstagram(db, l, et, lib)
+      : l.rede === "youtube" ? await passoYoutube(db, l, et, lib) : await passoFacebook(db, l, lib);
     if (r === "esperando") {
       const desde = Date.parse(et.desde || new Date().toISOString());
       if (!et.desde) et.desde = new Date().toISOString();
       if (Date.now() - desde > ESPERA_MAX_MIN * 60e3) throw new MetaErro("a Meta não terminou de processar o vídeo em " + ESPERA_MAX_MIN + " minutos");
-      await db.from("ig_agendamentos").update({ status: "processando", etapa: et, bloqueado_ate: null }).eq("id", l.id);
+      await db.from("ig_agendamentos").update({ status: "processando", etapa: et, bloqueado_ate: null }).eq("id", l.id).neq("status", "cancelado");
       return "esperando";
     }
     await db.from("ig_agendamentos").update({
       status: "publicado", etapa: et, publicado_id: r.id, link: r.link || null, publicado_em: new Date().toISOString(), erro: null, bloqueado_ate: null,
     }).eq("id", l.id);
+    await c.anotar(l, r.id, r.link);
     return "publicado";
   } catch (e) {
+    if (e instanceof JaNoAr) {
+      await db.from("ig_agendamentos").update({
+        status: e.meu ? "publicado" : "pulado", etapa: et, publicado_id: e.id, link: e.link, publicado_em: e.quando, bloqueado_ate: null,
+        erro: null, conferencia: { ok: true, em: new Date().toISOString() },
+      }).eq("id", l.id);
+      return e.meu ? "publicado" : "pulado";
+    }
+    if (e instanceof Parar) {
+      if (e.motivo === "esperando") await db.from("ig_agendamentos").update({ etapa: et, bloqueado_ate: null }).eq("id", l.id);
+      return e.motivo;
+    }
     const conhecido = e instanceof MetaErro || e instanceof YtErro;
     const msg = conhecido ? e.message : String(e);
     const temp = conhecido ? e.temporario : true;
+    // Recusa clara da Meta: não publicou, a próxima tentativa começa do zero. Falha sem resposta continua em dúvida.
+    if (disparou && conhecido && !temp) delete et.tentou_em;
     const n = (l.tentativas || 0) + 1;
     const desiste = !temp || n >= MAX_TENTATIVAS;
     // Erro temporário volta pra fila; o contêiner já criado é aproveitado (etapa).
     await db.from("ig_agendamentos").update({
       status: desiste ? "erro" : l.status, tentativas: n, erro: msg, etapa: et,
       bloqueado_ate: desiste ? null : new Date(Date.now() + 2 * 60e3 * n).toISOString(),
-    }).eq("id", l.id);
+    }).eq("id", l.id).neq("status", "cancelado");
     return desiste ? "erro" : "tentar de novo";
   }
 }
@@ -223,6 +258,12 @@ async function processar(db: SupabaseClient, l: Linha) {
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   const db = banco();
+  const pedido = await req.json().catch(() => ({}));
+  const c = new Conferente(db, (path) => linkAssinado(db, path));
+  if (pedido?.acao === "conferir") {
+    const r = await auditar(db, c);
+    return resp(200, { ok: true, recente: !r, erros: r?.erros || [] });
+  }
   const agora = new Date().toISOString();
   const { data, error } = await db.from("ig_agendamentos").select("*")
     .in("status", ["pendente", "processando"]).lte("quando", agora)
@@ -234,15 +275,21 @@ Deno.serve(async (req) => {
   const inicio = Date.now();
   for (const l of (data || []) as Linha[]) {
     if (Date.now() - inicio > 100e3) break; // deixa o resto para o próximo minuto
-    // Pega a linha só se nenhuma outra rodada pegou (trava de 3 min).
+    // Pega a linha só se nenhuma outra rodada pegou (trava de 7 min, mais que a vida máxima de uma rodada).
     const { data: meu } = await db.from("ig_agendamentos")
-      .update({ bloqueado_ate: new Date(Date.now() + 3 * 60e3).toISOString() })
+      .update({ bloqueado_ate: new Date(Date.now() + 7 * 60e3).toISOString() })
       .eq("id", l.id).in("status", ["pendente", "processando"]).or(`bloqueado_ate.is.null,bloqueado_ate.lt."${agora}"`)
       .select("id");
     if (!meu?.length) continue;
-    const r = await processar(db, l);
+    const r = await processar(db, c, l);
     if (r === "fila") await db.from("ig_agendamentos").update({ bloqueado_ate: null }).eq("id", l.id);
     feito[l.id] = r;
   }
-  return resp(200, { ok: true, linhas: feito });
+  // Confere a Meta a cada 10 minutos, numa rodada sem nada para publicar para não gastar o tempo dela.
+  let conferiu = false;
+  if (!Object.keys(feito).length) {
+    const { data: a } = await db.from("ig_auditoria").select("conferido_em").eq("id", 1).maybeSingle();
+    if (a && Date.now() - Date.parse(a.conferido_em) > 9.5 * 60e3) conferiu = !!(await auditar(db, c));
+  }
+  return resp(200, { ok: true, linhas: feito, conferiu });
 });

@@ -176,6 +176,8 @@
     if(it.kind==='story'){
       st=a.stickersOf(it.sticker).filter(function(s){ return s!=='Compartilhar'&&s!=='Resposta direta (DM)'; });
       if(!/sem figurinha/i.test(it.sticker||'')){ if(/lembrete/i.test(it.sticker||'')) st.push('Lembrete'); if(/r[eé]gua/i.test(it.sticker||'')) st.push('Régua de emoji'); }
+      /* Link clicável só existe no Business Suite: por aqui sairia sem link, ou repetido se já foi programado lá. */
+      if(st.indexOf('Link')>=0) return {nao:'Este story tem link, e a Meta só aceita link pelo Business Suite. Para não sair repetido nem sem o link, a Agenda não agenda este.', curto:'Tem link: só pelo Business Suite'};
       if(it.share&&!arts.length) return {nao:'Story de compartilhar post não tem arte própria: compartilhe pelo app do Instagram.'};
     }
     if(!arts.length) return {nao:m.semArte?'Item marcado como repost (sem arte).':'Falta a arte. Coloque na pasta e use Atualizar artes.'};
@@ -277,7 +279,7 @@
     if(p.tipo==='reels') h+=ytCampos(it,false);
     if(seq.length>1) h+='<label style="display:flex;gap:6px;align-items:center;margin-top:8px"><input type="checkbox" id="pub-seq" checked> Agendar a sequência toda ('+seq.length+' stories, na ordem)</label>';
     h+='<div class="row" style="margin-top:10px"><button class="btn primary" data-pub="go" data-id="'+esc(it.id)+'"'+(S.busy[it.id]?' disabled':'')+'>'+(S.busy[it.id]?esc(S.busy[it.id]):(p.tipo==='reels'&&S.yt&&S.yt.conectado?'Agendar Reels e Short':p.fig?'Agendar só a arte':'Agendar na Meta'))+'</button></div>'
-      +'<p class="hint">A arte e a legenda saem exatamente como estão aqui. Figurinhas de link, enquete e perguntas não entram.</p>';
+      +'<p class="hint">A arte e a legenda saem exatamente como estão aqui. Enquete e outras figurinhas não entram.</p>';
     return h;
   }
 
@@ -293,7 +295,7 @@
     if(pe.length) return 'Agendado para '+quandoTxt(pe[0].quando)+' · '+nomes(pe);
     if(L.some(function(r){ return r.status==='publicado'&&(r.conferencia||{}).ok===false; })) return ['Publicado, mas não está mais na rede','hot'];
     if(L.length) return 'Publicado · '+nomes(L);
-    var p=plano(it); if(p.nao) return p.curto||p.nao;
+    var p=plano(it); if(p.nao&&!(p.curto&&porFora(it))) return p.curto||p.nao;
     var st=A().statusOf(it); if(/^(Agendado|Publicado)$/.test(st)) return 'Já está como '+st;
     if(p.fig) return 'Tem '+p.fig+': postar à mão ou agendar só a arte';
     var rd=redesPadrao(it), h=A().M(it.id).hora;
@@ -329,7 +331,7 @@
     if(isNaN(quando)){ a.toast('Data ou horário inválido'); return; }
     if(quando<Date.now()-60e3&&!confirm('Esse horário já passou. Publicar agora?')) return;
     if(porFora(it)&&!confirm('Este item já está como '+a.statusOf(it)+'. Se ele já foi programado no Business Suite, vai sair duas vezes. Agendar mesmo assim?')) return;
-    var pi=plano(it);
+    var pi=plano(it); if(pi.nao){ a.toast(pi.curto||pi.nao); return; }
     if(pi.tipo==='reels'&&!pi.capa&&!confirm('Este Reels está sem capa. Agendar mesmo assim, com o começo do vídeo como capa?')) return;
     if(pi.semFb){ redes=redes.filter(function(r){ return r!=='facebook'; }); if(!redes.length){ a.toast('Carrossel com vídeo não sai no Facebook por aqui'); return; } }
     var itens=[it];
@@ -371,7 +373,7 @@
       var p=plano(x), L=doItem(x.id), st=a.statusOf(x), hora=a.M(x.id).hora||a.suggestHora(x)||'', o={it:x, p:p, hora:hora, fig:p.fig||''};
       if(L.length) o.trava=resumo(x);
       else if(porFora(x)) o.trava='Já está como '+st;
-      else if(p.nao) o.trava=p.nao;
+      else if(p.nao) o.trava=p.curto||p.nao;
       else if(p.tipo==='reels'&&!p.capa) o.trava='Reels sem capa: coloque a imagem da capa na pasta e use Atualizar artes';
       else if(!hora) o.trava='Falta o horário';
       else if(new Date(x.date+'T'+hora+':00')<agora) o.trava='O horário já passou: abra o item para publicar agora';
@@ -410,7 +412,7 @@
     if(livres.length) h+='<div class="row" style="gap:16px;margin:8px 0">'+['instagram','facebook'].concat(comYt?['youtube']:[]).map(function(k){
         return '<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-pubrede="'+k+'" data-tipo="'+tipo+'"'+(rd[k]?' checked':'')+(busy?' disabled':'')+'> '+REDE[k]+(k==='youtube'?' (Reels, às 19h)':'')+'</label>'; }).join('')+'</div>'
       +'<div class="row"><button class="btn primary" data-pub="diago" data-tipo="'+tipo+'"'+(busy||!on?' disabled':'')+'>'+(busy?esc(busy):on?'Agendar '+qtd(on,tipo)+' na Meta':'Agendar na Meta')+'</button></div>'
-      +'<p class="hint">'+(story?'Cada story sai sozinho no horário dele. Enquete, link e outras figurinhas não entram: nesses, marque só se quiser publicar a arte sem a figurinha.':'Cada post sai sozinho no horário dele, com a legenda da planilha. O Reels vai com a capa da pasta. Para mudar a legenda ou o horário antes, abra o item.')+'</p>';
+      +'<p class="hint">'+(story?'Cada story sai sozinho no horário dele. Story com link fica travado: só pelo Business Suite. Enquete e outras figurinhas não entram: nesses, marque só se quiser publicar a arte sem a figurinha.':'Cada post sai sozinho no horário dele, com a legenda da planilha. O Reels vai com a capa da pasta. Para mudar a legenda ou o horário antes, abra o item.')+'</p>';
     return {resumo:res, corpo:h};
   }
   async function agendarDia(tipo){

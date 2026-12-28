@@ -27,6 +27,13 @@ jobs:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ vars.IG_USER_ID }}
         run: python scripts/instagram_metricas.py
+      - name: Enviar para a tabela protegida
+        if: always()
+        continue-on-error: true
+        env:
+          PAINEL_URL: ${{ vars.PAINEL_URL }}
+          PAINEL_CHAVE: ${{ secrets.PAINEL_CHAVE }}
+        run: python scripts/publicar_painel.py instagram/audiencia.json instagram/metricas.json instagram/seguidores.json instagram/stories.json
       - name: Publicar
         if: always()
         run: |

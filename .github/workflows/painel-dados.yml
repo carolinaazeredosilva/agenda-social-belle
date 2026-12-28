@@ -1,0 +1,22 @@
+name: Métricas para a tabela protegida
+
+# Enquanto os robôs do computador ainda publicarem por git, copia para o banco o que chega em trafego*/.
+# Na etapa final, eles chamam scripts/publicar_painel.py direto e esta rotina deixa de ser necessária.
+on:
+  push:
+    branches: [main]
+    paths: ['trafego/*.json', 'trafego-google/*.json', 'trafego-ga4/*.json', 'insights.json']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          PAINEL_URL: ${{ vars.PAINEL_URL }}
+          PAINEL_CHAVE: ${{ secrets.PAINEL_CHAVE }}
+        run: python3 scripts/publicar_painel.py trafego/*.json trafego-google/*.json trafego-ga4/*.json insights.json

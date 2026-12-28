@@ -29,6 +29,10 @@ env:
   IG_VERIFY_TOKEN: ${{ secrets.IG_VERIFY_TOKEN }}
   ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
   IG_USER_ID: ${{ vars.IG_USER_ID }}
+  # Dados com login: chave dos robôs, conta de serviço do Google (só leitura) e ids das planilhas.
+  PAINEL_CHAVE: ${{ secrets.PAINEL_CHAVE }}
+  GOOGLE_CONTA_SERVICO: ${{ secrets.GOOGLE_CONTA_SERVICO }}
+  PLANILHAS: ${{ vars.PLANILHAS }}
   AGENTE_LINK_TESTE: ${{ vars.AGENTE_LINK_TESTE }}
   AGENTE_WHATSAPP: ${{ vars.AGENTE_WHATSAPP }}
   AGENTE_SUPORTE: ${{ vars.AGENTE_SUPORTE }}
@@ -70,9 +74,11 @@ jobs:
       - name: Guardar as chaves no Supabase
         run: |
           f=$(mktemp)
-          for s in IG_RESPOSTAS_TOKEN IG_PUBLICAR_TOKEN YT_CLIENT_ID YT_CLIENT_SECRET META_APP_SECRET IG_VERIFY_TOKEN ANTHROPIC_API_KEY IG_USER_ID AGENTE_LINK_TESTE AGENTE_WHATSAPP AGENTE_SUPORTE AGENTE_IGNORAR; do
+          for s in IG_RESPOSTAS_TOKEN IG_PUBLICAR_TOKEN YT_CLIENT_ID YT_CLIENT_SECRET META_APP_SECRET IG_VERIFY_TOKEN ANTHROPIC_API_KEY IG_USER_ID AGENTE_LINK_TESTE AGENTE_WHATSAPP AGENTE_SUPORTE AGENTE_IGNORAR PAINEL_CHAVE PLANILHAS; do
             if [ -n "${!s}" ]; then printf '%s=%s\n' "$s" "${!s}" >> "$f"; fi
           done
+          # O JSON da conta de serviço vai numa linha só.
+          if [ -n "$GOOGLE_CONTA_SERVICO" ]; then printf "GOOGLE_CONTA_SERVICO='%s'\n" "$(printf '%s' "$GOOGLE_CONTA_SERVICO" | jq -c .)" >> "$f"; fi
           supabase secrets set --project-ref "$PROJECT_REF" --env-file "$f" --yes >/dev/null
           rm -f "$f"
 
@@ -82,6 +88,8 @@ jobs:
           supabase functions deploy ig-enviar --project-ref "$PROJECT_REF" --yes
           supabase functions deploy ig-publicar --project-ref "$PROJECT_REF" --no-verify-jwt --yes
           supabase functions deploy yt-conectar --project-ref "$PROJECT_REF" --no-verify-jwt --yes
+          supabase functions deploy painel-dados --project-ref "$PROJECT_REF" --no-verify-jwt --yes
+          supabase functions deploy planilha-ler --project-ref "$PROJECT_REF" --no-verify-jwt --yes
 
       - name: Ligar os avisos da página do Facebook
         run: python3 scripts/agente_assinar.py

@@ -20,6 +20,18 @@ export async function meta(metodo: "GET" | "POST", caminho: string, params: Reco
   } else {
     init = { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + token }, body: JSON.stringify(params) };
   }
+  return await pedir(url, init);
+}
+
+/** Envia um arquivo (multipart). Usado na capa do Reels no Facebook, que não aceita endereço de imagem. */
+export async function metaArquivo(caminho: string, campos: Record<string, string>, nome: string, arquivo: Blob, token: string) {
+  const f = new FormData();
+  for (const [k, v] of Object.entries(campos)) f.set(k, v);
+  f.set(nome, arquivo, "capa.jpg");
+  return await pedir(new URL(API + "/" + caminho), { method: "POST", headers: { Authorization: "Bearer " + token }, body: f });
+}
+
+async function pedir(url: URL, init: RequestInit) {
   let r: Response;
   try {
     r = await fetch(url, { ...init, signal: AbortSignal.timeout(60e3) });

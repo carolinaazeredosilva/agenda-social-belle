@@ -247,6 +247,14 @@ export async function auditar(db: SupabaseClient, c: Conferente): Promise<{ erro
       erros.push(`${l.item_id}: ${e instanceof MetaErro ? e.message : "não consegui conferir"}`);
     }
   }
+  // Capa do Reels no Facebook pede permissões próprias: avisa antes da hora de publicar, não depois.
+  if ((data || []).some((l: any) => l.rede === "facebook" && l.tipo === "reels" && l.status === "pendente" && l.midias?.[1])) {
+    try {
+      const tem = new Set(((await meta("GET", "me/permissions")).data || []).filter((p: any) => p.status === "granted").map((p: any) => p.permission));
+      const falta = ["pages_manage_engagement", "pages_read_user_content"].filter((p) => !tem.has(p));
+      if (falta.length) erros.push(`Falta permissão na chave da Meta para pôr a capa do Reels no Facebook: ${falta.join(" e ")}`);
+    } catch { /* não deu para saber: a tentativa real avisa */ }
+  }
   await db.from("ig_auditoria").update({ erros: erros.slice(0, 10) }).eq("id", 1);
   return { erros };
 }

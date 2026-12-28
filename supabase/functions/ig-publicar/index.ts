@@ -8,15 +8,18 @@
 // continua nas próximas rodadas) e publica. Facebook: publica direto na página.
 // Antes de publicar, confere se o mesmo conteúdo já está no ar (ver liberar) e, a cada 10 minutos, se o que
 // saiu está mesmo lá (ver _shared/auditoria.ts).
+// Capa do Reels: no Instagram vai junto (cover_url); no Facebook entra logo depois de publicar (ver porCapas).
 // YouTube: envia o vídeo do Reels como Short público (ver _shared/youtube.ts).
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2";
-import { instagramId, meta, MetaErro, type Pagina, pagina } from "../_shared/meta.ts";
+import { instagramId, meta, metaArquivo, MetaErro, type Pagina, pagina } from "../_shared/meta.ts";
 import { auditar, Conferente, type Linha, type Midia } from "../_shared/auditoria.ts";
 import { publicarShort, YtErro } from "../_shared/youtube.ts";
 
 const env = (k: string, padrao = "") => (Deno.env.get(k) ?? padrao).trim();
 const MAX_TENTATIVAS = 3;
 const ESPERA_MAX_MIN = 45; // vídeo que não termina de processar em 45 min vira erro
+const CAPA_MAX_MIN = 60; // quanto esperar o Facebook processar o Reels para pôr a capa
+const CAPA_TENTATIVAS = 5;
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -145,28 +148,35 @@ async function passoInstagram(db: SupabaseClient, l: Linha, et: Record<string, a
 
 /* ---------------- Facebook ---------------- */
 
-async function fbVideo(pg: Pagina, rota: "video_reels" | "video_stories", arquivo: string, fim: Record<string, unknown>, liberar: Liberar) {
+async function fbVideo(pg: Pagina, rota: "video_reels" | "video_stories", arquivo: string, fim: Record<string, unknown>, liberar: Liberar, antes?: (video: string) => void) {
   const ini = await meta("POST", `${pg.id}/${rota}`, { upload_phase: "start" }, pg.token);
   const up = await fetch(ini.upload_url || `https://rupload.facebook.com/video-upload/v23.0/${ini.video_id}`, {
     method: "POST", headers: { Authorization: "OAuth " + pg.token, file_url: arquivo }, signal: AbortSignal.timeout(120e3),
   });
   const uj = await up.json().catch(() => ({}));
   if (!up.ok || uj.success === false) throw new MetaErro("o Facebook não recebeu o vídeo (" + (uj.debug_info?.message || up.status) + ")", up.status >= 500);
+  antes?.(String(ini.video_id));
   await liberar();
   const r = await meta("POST", `${pg.id}/${rota}`, { upload_phase: "finish", video_id: ini.video_id, ...fim }, pg.token);
-  return (r.post_id || ini.video_id) as string;
+  return { id: (r.post_id || ini.video_id) as string, video: String(ini.video_id) };
 }
 
-async function passoFacebook(db: SupabaseClient, l: Linha, liberar: Liberar) {
+async function passoFacebook(db: SupabaseClient, l: Linha, et: Record<string, any>, liberar: Liberar) {
   const pg = await pagina();
   const leg = l.legenda || "";
   const url = (m: Midia) => linkAssinado(db, m.path);
   let id = "";
   if (l.tipo === "reels") {
-    id = await fbVideo(pg, "video_reels", await url(l.midias[0]), { video_state: "PUBLISHED", description: leg }, liberar);
+    // A publicação do Facebook não aceita capa: ela entra depois, quando o vídeo terminar de processar (ver porCapas).
+    const capa = (video: string) => { if (l.midias[1]) et.capa_fb = { video, estado: "pendente", tentativas: 0 }; };
+    // Anota antes de publicar, para a capa não se perder se a rodada cair. Numa nova tentativa, mantém o vídeo da anterior até sair.
+    const v = await fbVideo(pg, "video_reels", await url(l.midias[0]), { video_state: "PUBLISHED", description: leg }, liberar,
+      (video) => { if (!et.tentou_em) capa(video); });
+    id = v.id;
+    capa(v.video);
   } else if (l.tipo === "story") {
     const m = l.midias[0];
-    if (m.video) id = await fbVideo(pg, "video_stories", await url(m), {}, liberar);
+    if (m.video) id = (await fbVideo(pg, "video_stories", await url(m), {}, liberar)).id;
     else {
       const foto = await meta("POST", `${pg.id}/photos`, { url: await url(m), published: false }, pg.token);
       await liberar();
@@ -185,6 +195,44 @@ async function passoFacebook(db: SupabaseClient, l: Linha, liberar: Liberar) {
     id = r.post_id || r.id;
   }
   return { id, link: id ? "https://www.facebook.com/" + id : "" };
+}
+
+/** Capa do Reels no Facebook: a imagem da pasta vira a miniatura preferida do vídeo já publicado.
+ *  Se não der, o Reels continua no ar e a Agenda avisa para trocar a capa à mão. */
+async function porCapas(db: SupabaseClient): Promise<Record<string, string>> {
+  const feito: Record<string, string> = {}, agora = new Date().toISOString();
+  const { data } = await db.from("ig_agendamentos").select("*")
+    .eq("rede", "facebook").eq("tipo", "reels").eq("status", "publicado").eq("etapa->capa_fb->>estado", "pendente")
+    .or(`bloqueado_ate.is.null,bloqueado_ate.lt."${agora}"`).order("publicado_em").limit(3);
+  for (const l of (data || []) as Linha[]) {
+    const { data: meu } = await db.from("ig_agendamentos").update({ bloqueado_ate: new Date(Date.now() + 5 * 60e3).toISOString() })
+      .eq("id", l.id).or(`bloqueado_ate.is.null,bloqueado_ate.lt."${agora}"`).select("id");
+    if (!meu?.length) continue;
+    const c = { ...l.etapa.capa_fb };
+    const velha = Date.now() - Date.parse(l.publicado_em || l.quando) > CAPA_MAX_MIN * 60e3;
+    try {
+      const pg = await pagina();
+      const st = (await meta("GET", c.video, { fields: "status" }, pg.token)).status?.video_status;
+      if (st === "ready") {
+        const r = await fetch(await linkAssinado(db, l.midias[1].path), { signal: AbortSignal.timeout(30e3) }).catch(() => null);
+        if (!r?.ok) throw new MetaErro("não consegui abrir a imagem da capa", true);
+        await metaArquivo(`${c.video}/thumbnails`, { is_preferred: "true" }, "source", new Blob([await r.arrayBuffer()], { type: "image/jpeg" }), pg.token);
+        c.estado = "ok";
+      } else if (st === "error") {
+        throw new MetaErro("o Facebook não processou o vídeo");
+      } else if (velha) {
+        throw new MetaErro("o Facebook demorou demais para processar o vídeo");
+      }
+    } catch (e) {
+      const conhecido = e instanceof MetaErro;
+      c.tentativas = (c.tentativas || 0) + 1;
+      c.erro = conhecido ? e.message : "erro inesperado";
+      if (velha || c.tentativas >= CAPA_TENTATIVAS || (conhecido && !e.temporario)) c.estado = "falhou";
+    }
+    await db.from("ig_agendamentos").update({ etapa: { ...l.etapa, capa_fb: c }, bloqueado_ate: null }).eq("id", l.id);
+    feito[l.id] = "capa " + c.estado;
+  }
+  return feito;
 }
 
 /* ---------------- YouTube ---------------- */
@@ -214,7 +262,7 @@ async function processar(db: SupabaseClient, c: Conferente, l: Linha) {
   const lib = async () => { await liberar(db, c, l, et); disparou = true; };
   try {
     const r = l.rede === "instagram" ? await passoInstagram(db, l, et, lib)
-      : l.rede === "youtube" ? await passoYoutube(db, l, et, lib) : await passoFacebook(db, l, lib);
+      : l.rede === "youtube" ? await passoYoutube(db, l, et, lib) : await passoFacebook(db, l, et, lib);
     if (r === "esperando") {
       const desde = Date.parse(et.desde || new Date().toISOString());
       if (!et.desde) et.desde = new Date().toISOString();
@@ -285,6 +333,7 @@ Deno.serve(async (req) => {
     if (r === "fila") await db.from("ig_agendamentos").update({ bloqueado_ate: null }).eq("id", l.id);
     feito[l.id] = r;
   }
+  if (Date.now() - inicio < 60e3) Object.assign(feito, await porCapas(db));
   // Confere a Meta a cada 10 minutos, numa rodada sem nada para publicar para não gastar o tempo dela.
   let conferiu = false;
   if (!Object.keys(feito).length) {

@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="belle-ver" content="20261228121551">
+<meta name="belle-ver" content="20261228131309">
 <title>Agenda Social Belle</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#A11176">
@@ -14,12 +14,12 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>try{var t=localStorage.getItem('belle_theme');if(t)document.documentElement.dataset.theme=t;}catch(_){}</script>
-<script src="config.js?v=20261228121551"></script>
+<script src="config.js?v=20261228131309"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=20261228121551"></script>
-<script src="respostas.js?v=20261228121551"></script>
-<script src="publicar.js?v=20261228121551"></script>
-<script src="evento.js?v=20261228121551"></script>
+<script src="shim.js?v=20261228131309"></script>
+<script src="respostas.js?v=20261228131309"></script>
+<script src="publicar.js?v=20261228131309"></script>
+<script src="evento.js?v=20261228131309"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Open+Sans:wght@400;600&display=swap">
 <style>
@@ -1935,7 +1935,7 @@ button.thumb{border:0;padding:0;cursor:zoom-in}
     await saveItem(it.id,{status:back,antes:null,manual:null,checks:ck},true); renderAll(); renderSheet(); toast('Status: '+statusOf(it));
   }
   /* Peças do app usadas pelo publicar.js (botão Agendar na Meta) */
-  window.belleApp={M,artIds,statusOf,saveItem,doSched,doUnsched,sibsOf,stickersOf,suggestHora,itemById,toast,storiesDoDia:d=>sortItems(storiesOn(d).filter(x=>x.kind==='story')),itensEntre:(a,b)=>feed.concat(stories).filter(x=>x.date>=a&&x.date<=b),temMes:m=>feed.some(x=>x.date.slice(0,7)===m)&&stories.some(x=>x.date.slice(0,7)===m),rerender:()=>{ renderAll(); if(openId) renderSheet(); }};
+  window.belleApp={M,artIds,statusOf,saveItem,doSched,doUnsched,sibsOf,stickersOf,suggestHora,itemById,toast,postsDoDia:d=>sortItems(feedOn(d)),storiesDoDia:d=>sortItems(storiesOn(d).filter(x=>x.kind==='story')),itensEntre:(a,b)=>feed.concat(stories).filter(x=>x.date>=a&&x.date<=b),temMes:m=>feed.some(x=>x.date.slice(0,7)===m)&&stories.some(x=>x.date.slice(0,7)===m),rerender:()=>{ renderAll(); if(openId) renderSheet(); }};
   let drag=null, dragJustEnded=false;
   document.addEventListener('pointerdown',e=>{
     const g=e.target.closest&&e.target.closest('.grip'); if(!g) return;
@@ -3147,7 +3147,7 @@ button.thumb{border:0;padding:0;cursor:zoom-in}
       if(ss.length<2) dOrd=false;
       h+='<div class="dbar"><div class="seg" role="group" aria-label="Forma de ver o dia"><button data-act="dview" data-v="lista" aria-pressed="'+(dview==='lista')+'">Lista</button><button data-act="dview" data-v="horas" aria-pressed="'+(dview==='horas')+'">Por horário</button></div>'
         +(ss.length>1&&!RO()?'<button class="linkbtn" data-act="dord" aria-pressed="'+dOrd+'">'+(dOrd?'Pronto':'Mudar ordem')+'</button>':'')+'</div>';
-      if(window.bellePublicar&&!RO()&&!dOrd){ const pd=bellePublicar.dia(d,ss); if(pd) h+='<div class="fx-l">'+dayMore('pubdia',ic.send,'Agendar stories na Meta',pd.resumo,pd.corpo)+'</div>'; }
+      if(window.bellePublicar&&!RO()&&!dOrd){ const pf=bellePublicar.dia(d,fs), pd=bellePublicar.dia(d,ss); if(pf||pd) h+='<div class="fx-l">'+(pf?dayMore('pubfeed',ic.send,fs.length===1?'Agendar post na Meta':'Agendar posts na Meta',pf.resumo,pf.corpo):'')+(pd?dayMore('pubdia',ic.send,'Agendar stories na Meta',pd.resumo,pd.corpo):'')+'</div>'; }
       if(dview==='lista'){
         h+='<h3 class="dgt t">Feed</h3>'+(fs.length?dayList(fs,true):'<p class="empty">Sem post de feed.</p>');
         h+='<h3 class="dgt t"><span>Stories</span>'+(hasOrdem(d)?'<button class="linkbtn" data-act="sreset" data-d="'+d+'">ordenar por horário</button>':'')+'</h3>'+(ss.length?dayList(ss,true):'<p class="empty">Sem stories.</p>');

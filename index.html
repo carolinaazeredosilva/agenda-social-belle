@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="belle-ver" content="20261223174424">
+<meta name="belle-ver" content="20261228104526">
 <title>Agenda Social Belle</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#A11176">
@@ -14,12 +14,12 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>try{var t=localStorage.getItem('belle_theme');if(t)document.documentElement.dataset.theme=t;}catch(_){}</script>
-<script src="config.js?v=20261223174424"></script>
+<script src="config.js?v=20261228104526"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=20261223174424"></script>
-<script src="respostas.js?v=20261223174424"></script>
-<script src="publicar.js?v=20261223174424"></script>
-<script src="evento.js?v=20261223174424"></script>
+<script src="shim.js?v=20261228104526"></script>
+<script src="respostas.js?v=20261228104526"></script>
+<script src="publicar.js?v=20261228104526"></script>
+<script src="evento.js?v=20261228104526"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Open+Sans:wght@400;600&display=swap">
 <style>
@@ -1155,7 +1155,7 @@ button.thumb{border:0;padding:0;cursor:zoom-in}
   const stSlug=t=>norm(t).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
   function stAssignIds(list){ /* id estável: data + sequência + posição; não depende da linha da planilha */
     const seen={}; list.forEach(x=>{ const base='s_'+x.date+'_'+(x.seqSlug||'u')+'_'+x.n; const c=seen[base]=(seen[base]||0)+1; x.id=c>1?base+'-'+c:base; }); return list; }
-  const stPlanHora=t=>{ const m=String(t||'').match(/^(\d{1,2}):(\d{2})/); if(m) return pad(+m[1])+':'+m[2]; const n=norm(t); return n.startsWith('manha')?'09:00':n.startsWith('tarde')?'14:00':n.startsWith('noite')?'20:00':''; };
+  const stPlanHora=t=>{ const m=String(t||'').match(/^\s*(\d{1,2})(?::(\d{2})|h(\d{2})?)/i); if(m) return pad(+m[1])+':'+(m[2]||m[3]||'00'); const n=norm(t); return n.startsWith('manha')?'09:00':n.startsWith('tarde')?'14:00':n.startsWith('noite')?'20:00':''; };
   function parseStories(values){
     stFmtErr='';
     if(!values||values.length<2) return [];
@@ -1378,7 +1378,7 @@ button.thumb{border:0;padding:0;cursor:zoom-in}
   async function horaAuto(){
     if(horaAutoBusy||!dbReady||!loaded||RO()) return; horaAutoBusy=true;
     try{
-      const t=todayIso(), list=feed.concat(stories).filter(x=>x.date>=t&&x.kind!=='destaque'&&statusOf(x)!=='Publicado'&&(!M(x.id).hora&&!M(x.id).horaAuto||M(x.id).horaAuto&&M(x.id).hora===M(x.id).horaAuto&&!alarmOk(x)));
+      const t=todayIso(), list=feed.concat(stories).filter(x=>x.date>=t&&x.kind!=='destaque'&&statusOf(x)!=='Publicado'&&(!M(x.id).hora&&!M(x.id).horaAuto||M(x.id).horaAuto&&M(x.id).hora===M(x.id).horaAuto&&!alarmOk(x)&&statusOf(x)!=='Agendado'));
       let n=0; for(const x of list){ const h=suggestHora(x); if(!h||h===M(x.id).hora) continue; await saveItem(x.id,{hora:h,horaAuto:h},true); n++; }
       if(n){ renderAll(); toast(n===1?'1 publicação ganhou o horário sugerido':n+' publicações ganharam o horário sugerido'); }
     }catch(_){ }
@@ -1935,7 +1935,7 @@ button.thumb{border:0;padding:0;cursor:zoom-in}
     await saveItem(it.id,{status:back,antes:null,manual:null,checks:ck},true); renderAll(); renderSheet(); toast('Status: '+statusOf(it));
   }
   /* Peças do app usadas pelo publicar.js (botão Agendar na Meta) */
-  window.belleApp={M,artIds,statusOf,saveItem,doSched,doUnsched,sibsOf,stickersOf,suggestHora,itemById,toast,rerender:()=>{ renderAll(); if(openId) renderSheet(); }};
+  window.belleApp={M,artIds,statusOf,saveItem,doSched,doUnsched,sibsOf,stickersOf,suggestHora,itemById,toast,storiesDoDia:d=>sortItems(storiesOn(d).filter(x=>x.kind==='story')),rerender:()=>{ renderAll(); if(openId) renderSheet(); }};
   let drag=null, dragJustEnded=false;
   document.addEventListener('pointerdown',e=>{
     const g=e.target.closest&&e.target.closest('.grip'); if(!g) return;
@@ -3153,6 +3153,7 @@ button.thumb{border:0;padding:0;cursor:zoom-in}
       if(ss.length<2) dOrd=false;
       h+='<div class="dbar"><div class="seg" role="group" aria-label="Forma de ver o dia"><button data-act="dview" data-v="lista" aria-pressed="'+(dview==='lista')+'">Lista</button><button data-act="dview" data-v="horas" aria-pressed="'+(dview==='horas')+'">Por horário</button></div>'
         +(ss.length>1&&!RO()?'<button class="linkbtn" data-act="dord" aria-pressed="'+dOrd+'">'+(dOrd?'Pronto':'Mudar ordem')+'</button>':'')+'</div>';
+      if(window.bellePublicar&&!RO()&&!dOrd){ const pd=bellePublicar.dia(d,ss); if(pd) h+='<div class="fx-l">'+dayMore('pubdia',ic.send,'Agendar stories na Meta',pd.resumo,pd.corpo)+'</div>'; }
       if(dview==='lista'){
         h+='<h3 class="dgt t">Feed</h3>'+(fs.length?dayList(fs,true):'<p class="empty">Sem post de feed.</p>');
         h+='<h3 class="dgt t"><span>Stories</span>'+(hasOrdem(d)?'<button class="linkbtn" data-act="sreset" data-d="'+d+'">ordenar por horário</button>':'')+'</h3>'+(ss.length?dayList(ss,true):'<p class="empty">Sem stories.</p>');
@@ -3165,7 +3166,7 @@ button.thumb{border:0;padding:0;cursor:zoom-in}
     if(ds.length) h+='<h3 class="dgt t">Destaques</h3>'+dayList(ds,true);
     let mais='';
     const simples=ss.filter(x=>!stickersOf(x.sticker).length);
-    if(simples.length&&!RO()) mais+=dayMore('ag',ic.check,'Agendar os stories do dia',simples.length+(simples.length===1?' story simples':' stories simples'),'<div class="row"><input class="in" id="d-hora" type="time" style="width:auto" value="'+esc(dHora)+'" aria-label="Horário dos stories"><button class="btn primary" data-act="dsched">'+ic.check+'Agendei '+simples.length+(simples.length===1?' story simples':' stories simples')+'</button></div><p class="hint">Aplica o horário e marca como Agendado. Stories com figurinha ou link ficam de fora, porque você posta no celular.</p>');
+    if(simples.length&&!RO()) mais+=dayMore('ag',ic.check,'Já agendei por fora',simples.length+(simples.length===1?' story simples':' stories simples'),'<div class="row"><input class="in" id="d-hora" type="time" style="width:auto" value="'+esc(dHora)+'" aria-label="Horário dos stories"><button class="btn primary" data-act="dsched">'+ic.check+'Agendei '+simples.length+(simples.length===1?' story simples':' stories simples')+'</button></div><p class="hint">Só marca como Agendado, não envia nada para a Meta. Stories com figurinha ou link ficam de fora, porque você posta no celular.</p>');
     { const al=its.filter(x=>statusOf(x)!=='Publicado'), pend=al.filter(x=>needAlarm(x)&&(!alarmOk(x)||oldAviso(x))), comH=pend.filter(x=>M(x.id).hora), semH=pend.length-comH.length, lig=al.some(needAlarm);
       if(al.length) mais+=dayMore('al',ic.bell,'Alarmes do dia',pend.length?[pend.length+(pend.length===1?' alarme para criar':' alarmes para criar'),'warm']:lig?'Todos criados':'Nenhum alarme ligado',pend.length?'<div class="row"><button class="btn primary" data-act="gday"'+(comH.length?'':' disabled')+'>'+ic.clock+'Criar '+comH.length+(comH.length===1?' alarme':' alarmes')+' no Google Agenda</button></div><p class="hint">Um evento por item, com aviso 5 minutos antes.'+(semH?' '+semH+(semH===1?' item está':' itens estão')+' sem horário e fica'+(semH===1?'':'m')+' de fora.':'')+'</p>':'<p class="txt sm">'+(lig?'Todos os alarmes ligados estão criados.':'Nenhum item com alarme ligado. Ligue a chave "Criar alarme" no item que precisar.')+'</p>'); }
     mais+=dayMore('mh',ic.trend,'Melhores horários','Pico às 18h, forte das 12h às 21h',bestHoursHTML(d));

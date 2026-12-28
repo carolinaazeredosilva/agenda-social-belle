@@ -111,12 +111,24 @@
       else f+=c; }
     if(f!==''||row.length){ row.push(f); rows.push(row); } return rows;
   }
+  /* Leitura com login (função planilha-ler). Se ela ainda não estiver no ar, devolve null e vale a leitura direta de antes. */
+  async function lerComLogin(id,aba){
+    try{ var r=await client().functions.invoke('planilha-ler',{body:{planilha:id,aba:aba}}); if(r.error||!r.data||!r.data.values) return null;
+      var v=r.data.values; while(v.length&&v[v.length-1].every(function(x){ return x===''; })) v.pop(); return v.length?v:null;
+    }catch(_){ return null; }
+  }
+  /* Métricas com login (tabela painel_dados). Enquanto a linha não existir, lê o arquivo antigo. */
+  window.belleDados=async function(chave){
+    try{ await ensureSession(); var r=await client().from('painel_dados').select('dados').eq('chave',chave).maybeSingle(); if(!r.error&&r.data) return r.data.dados; }catch(_){}
+    var f=await fetch(chave+'?t='+Date.now(),{cache:'no-store'}); if(!f.ok) throw err('tool_error'); return f.json();
+  };
   var mcp={
     callTool:async function(server,tool,input){
       if(tool!=='get_values') throw err('tool_error');
       await ensureSession();
       var aba=/^([^!]+)!/.exec(input.range); aba=aba&&aba[1];
       if(aba!==ABA_F&&aba!==ABA_S&&aba!==((window.BELLE_CONFIG&&BELLE_CONFIG.ABA_STORIES_ANTIGA)||'excluir')) throw err('tool_error');
+      var lida=await lerComLogin(input.spreadsheetId,aba); if(lida) return {payload:{values:lida}};
       var url='https://docs.google.com/spreadsheets/d/'+input.spreadsheetId+'/gviz/tq?tqx=out:csv&headers=0&sheet='+encodeURIComponent(aba);
       var r=await fetch(url,{cache:'no-store'}); if(!r.ok) throw err('tool_error','Planilha '+r.status);
       var rows=parseCSV(await r.text());

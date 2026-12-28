@@ -17,3 +17,11 @@ verify_jwt = false
 # Conecta o canal do YouTube. O Google volta para cá sem login; os pedidos do app conferem o e-mail da dona.
 [functions.yt-conectar]
 verify_jwt = false
+
+# Recebe as métricas dos robôs, que não têm login; a segurança é a chave PAINEL_CHAVE.
+[functions.painel-dados]
+verify_jwt = false
+
+# Lê as planilhas do calendário para quem está logado. O navegador consulta antes sem login (OPTIONS); a função confere o e-mail.
+[functions.planilha-ler]
+verify_jwt = false

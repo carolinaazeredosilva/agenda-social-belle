@@ -1,7 +1,7 @@
 /* Botão "Agendar": publica sozinho no Instagram e no Facebook na hora marcada, e o Reels também no YouTube Shorts.
    O app grava a peça na tabela ig_agendamentos do Supabase (arte, legenda, hora) e a função ig-publicar,
    que roda a cada minuto, publica quando a hora chega. Só a dona agenda (regra no banco).
-   Usado pelo index.html: bellePublicar.bloco(it) e resumo(it) no detalhe do item. Fala com o app por window.belleApp. */
+   Usado pelo index.html: bellePublicar.bloco(it) e resumo(it) no detalhe do item, dia(d,stories) na lista do dia. Fala com o app por window.belleApp. */
 (function(){
   'use strict';
   var S={rows:null, carregando:false, erro:null, busy:{}, abertos:{}, yt:null};
@@ -108,14 +108,15 @@
   function plano(it){
     var a=A(), arts=a.artIds(it), m=a.M(it.id);
     if(it.kind==='destaque') return {nao:'Destaque não é publicado pela API da Meta.'};
+    var st;
     if(it.kind==='story'){
-      var st=a.stickersOf(it.sticker).filter(function(s){ return s!=='Compartilhar'&&s!=='Resposta direta (DM)'; });
-      if(st.length) return {curto:'Tem '+st.join(', ').toLowerCase()+': postar à mão', nao:'Este story tem '+st.join(', ').toLowerCase()+'. A API da Meta não coloca figurinhas, então ele continua sendo postado à mão.'};
+      st=a.stickersOf(it.sticker).filter(function(s){ return s!=='Compartilhar'&&s!=='Resposta direta (DM)'; });
+      if(!/sem figurinha/i.test(it.sticker||'')){ if(/lembrete/i.test(it.sticker||'')) st.push('Lembrete'); if(/r[eé]gua/i.test(it.sticker||'')) st.push('Régua de emoji'); }
       if(it.share&&!arts.length) return {nao:'Story de compartilhar post não tem arte própria: compartilhe pelo app do Instagram.'};
     }
     if(!arts.length) return {nao:m.semArte?'Item marcado como repost (sem arte).':'Falta a arte. Coloque na pasta e use Atualizar artes.'};
     if(arts.some(function(x){ return /\.webm$/i.test(x); })) return {nao:'Vídeo .webm não é aceito pela Meta. Exporte em .mp4.'};
-    if(it.kind==='story') return {tipo:'story'};
+    if(it.kind==='story') return {tipo:'story', fig:st&&st.length?st.join(', ').toLowerCase():''};
     var nv=arts.filter(isVid).length;
     /* A pasta do Reels traz o vídeo e a capa: publica o vídeo e usa a imagem como capa. */
     if(nv===1&&(arts.length===1||/reel/i.test(it.formato||''))) return {tipo:'reels', video:arts.filter(isVid)[0], capa:arts.filter(function(x){ return !isVid(x); })[0]||null};
@@ -125,6 +126,11 @@
   }
   /* Stories da mesma sequência (o sibsOf do app traz todos os stories do dia). */
   function daSeq(it){ return A().sibsOf(it).filter(function(x){ return (x.seq||'')===(it.seq||''); }); }
+  /* Já marcado como Agendado ou Publicado sem ter passado por aqui: foi agendado por fora (Planner), não duplicar. */
+  function porFora(it){ return /^(Agendado|Publicado)$/.test(A().statusOf(it))&&!doItem(it.id).length; }
+  /* Stories da sequência que podem ir junto com este. Os com figurinha só entram se for o próprio item aberto. */
+  function seqLivre(it){ return daSeq(it).filter(function(x){ var p=plano(x); return x.id===it.id||(!p.nao&&!p.fig&&!doItem(x.id).length&&!porFora(x)); }); }
+  function posSeq(it){ return Math.max(0,daSeq(it).findIndex(function(y){ return y.id===it.id; })); }
   function redesPadrao(it){
     var txt=(it.kind==='feed'?(it.redes||[]).join(' '):(it.onde||''));
     var ig=/insta/i.test(txt), fb=/face/i.test(txt);
@@ -170,10 +176,12 @@
     var m=a.M(it.id), rd=redesPadrao(it), jaMeta=p.tipo==='reels'&&/^(Agendado|Publicado)$/.test(a.statusOf(it));
     if(jaMeta) rd={instagram:false,facebook:false}; /* já agendado por fora: não duplicar na Meta */
     var hora=m.hora||a.suggestHora(it)||'19:00';
-    var seq=it.kind==='story'?daSeq(it).filter(function(x){ return !plano(x).nao&&!doItem(x.id).length; }):[];
+    var seq=it.kind==='story'?seqLivre(it):[];
     h+='<p class="txt sm" style="margin-bottom:8px">'+esc(TIPO[p.tipo])+(p.tipo==='carrossel'?' com '+Math.min(20,a.artIds(it).length)+' artes':'')+'</p>'
       +(p.capa?'<p class="hint">A imagem da pasta vai como capa no Instagram.</p>':'')
       +(jaMeta?'<p class="hint">Este Reels já está como '+esc(a.statusOf(it))+'. Instagram e Facebook ficam desmarcados para não publicar duas vezes.</p>':'')
+      +(p.fig?'<p class="hint">Este story tem '+esc(p.fig)+'. A Meta não deixa colocar figurinha por aqui: agendando, sai só a arte. Se quiser a figurinha, poste à mão.</p>':'')
+      +(it.kind==='story'&&porFora(it)?'<p class="hint">Este story já está como '+esc(a.statusOf(it))+'. Se ele já foi programado no Business Suite, agendar aqui publica duas vezes.</p>':'')
       +(p.aviso?'<p class="hint">'+esc(p.aviso)+'</p>':'')
       +'<div class="row" style="gap:16px;margin-bottom:8px">'
       +'<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="pub-ig"'+(rd.instagram?' checked':'')+'> Instagram</label>'
@@ -184,7 +192,7 @@
       +(it.legenda?'':'<p class="hint">A planilha não tem legenda para este post. Escreva aqui ou o post sai sem legenda.</p>');
     if(p.tipo==='reels') h+=ytCampos(it,false);
     if(seq.length>1) h+='<label style="display:flex;gap:6px;align-items:center;margin-top:8px"><input type="checkbox" id="pub-seq" checked> Agendar a sequência toda ('+seq.length+' stories, na ordem)</label>';
-    h+='<div class="row" style="margin-top:10px"><button class="btn primary" data-pub="go" data-id="'+esc(it.id)+'"'+(S.busy[it.id]?' disabled':'')+'>'+(S.busy[it.id]?esc(S.busy[it.id]):(p.tipo==='reels'&&S.yt&&S.yt.conectado?'Agendar Reels e Short':'Agendar na Meta'))+'</button></div>'
+    h+='<div class="row" style="margin-top:10px"><button class="btn primary" data-pub="go" data-id="'+esc(it.id)+'"'+(S.busy[it.id]?' disabled':'')+'>'+(S.busy[it.id]?esc(S.busy[it.id]):(p.tipo==='reels'&&S.yt&&S.yt.conectado?'Agendar Reels e Short':p.fig?'Agendar só a arte':'Agendar na Meta'))+'</button></div>'
       +'<p class="hint">A arte e a legenda saem exatamente como estão aqui. Figurinhas de link, enquete e perguntas não entram.</p>';
     return h;
   }
@@ -201,6 +209,7 @@
     if(L.length) return 'Publicado · '+nomes(L);
     var p=plano(it); if(p.nao) return p.curto||p.nao;
     var st=A().statusOf(it); if(/^(Agendado|Publicado)$/.test(st)) return 'Já está como '+st;
+    if(p.fig) return 'Tem '+p.fig+': postar à mão ou agendar só a arte';
     var rd=redesPadrao(it), h=A().M(it.id).hora;
     return [rd.instagram&&'Instagram',rd.facebook&&'Facebook'].filter(Boolean).join(' e ')+(h?', às '+h:', falta o horário');
   }
@@ -230,7 +239,7 @@
     if(isNaN(quando)){ a.toast('Data ou horário inválido'); return; }
     if(quando<Date.now()-60e3&&!confirm('Esse horário já passou. Publicar agora?')) return;
     var itens=[it];
-    if(it.kind==='story'&&$('pub-seq')&&$('pub-seq').checked) itens=daSeq(it).filter(function(x){ return !plano(x).nao&&!doItem(x.id).length; });
+    if(it.kind==='story'&&$('pub-seq')&&$('pub-seq').checked) itens=seqLivre(it);
     var legenda=it.kind==='feed'?(($('pub-leg')||{}).value||''):null;
     /* lê os campos do YouTube antes do redraw, que recria a tela */
     var yt=comYt?ytLinha(it,dia,null):null; if(comYt&&!yt) return;
@@ -243,7 +252,7 @@
         for(var k=0;k<arts.length&&k<20;k++) md.push(await midiaPronta(arts[k]));
         var grupos=p.tipo==='story'?md.map(function(m){ return [m]; }):[md];
         grupos.forEach(function(g,j){ redes.forEach(function(rede){
-          rows.push({item_id:x.id, rede:rede, tipo:p.tipo, midias:g, legenda:legenda, quando:quando.toISOString(), grupo:grupo, ordem:i*10+j});
+          rows.push({item_id:x.id, rede:rede, tipo:p.tipo, midias:g, legenda:legenda, quando:quando.toISOString(), grupo:grupo, ordem:(p.tipo==='story'?posSeq(x):i)*10+j});
         }); });
         if(yt&&x===it&&p.tipo==='reels'){ yt.midias=[md[0]]; rows.push(yt); }
       }
@@ -256,10 +265,87 @@
     finally{ delete S.busy[it.id]; await carregar(); }
   }
 
+  /* ---- Stories do dia: agenda todos de uma vez, cada um no seu horário ---- */
+  function diaLista(its){
+    var a=A(), agora=Date.now();
+    return its.filter(function(x){ return x.kind==='story'; }).map(function(x){
+      var p=plano(x), L=doItem(x.id), st=a.statusOf(x), hora=a.M(x.id).hora||a.suggestHora(x)||'', o={it:x, hora:hora, fig:p.fig||''};
+      if(L.length) o.trava=resumo(x);
+      else if(porFora(x)) o.trava='Já está como '+st;
+      else if(p.nao) o.trava=p.nao;
+      else if(!hora) o.trava='Falta o horário';
+      else if(new Date(x.date+'T'+hora+':00')<agora) o.trava='O horário já passou: abra o item para publicar agora';
+      if(Array.isArray(o.trava)) o.trava=o.trava[0];
+      o.pronto=!o.trava&&!o.fig&&st==='Aprovado';
+      o.nota=o.trava||(o.fig?'Tem '+o.fig+': sai só a arte':st==='Aprovado'?'':'Situação: '+st);
+      var m=S.dia.marc[x.id]; o.on=!o.trava&&(m===undefined?o.pronto:m);
+      return o;
+    });
+  }
+  function diaEstado(d){ if(!S.dia||S.dia.d!==d) S.dia={d:d, marc:{}, rede:{}}; return S.dia; }
+  function diaRedes(L){
+    var livres=L.filter(function(o){ return !o.trava; }), r=S.dia.rede;
+    var todos=function(k){ return livres.length>0&&livres.every(function(o){ return redesPadrao(o.it)[k]; }); };
+    return {instagram:r.instagram===undefined?true:r.instagram, facebook:r.facebook===undefined?todos('facebook'):r.facebook};
+  }
+  /* Para a lista do dia do app: {resumo, corpo} ou null quando não há o que mostrar. */
+  function dia(d,its){
+    if(!dona()||!sb()||!its.length) return null;
+    if(S.rows===null){ carregar(); return {resumo:'Carregando…', corpo:'<p class="hint">Carregando…</p>'}; }
+    if(S.erro) return {resumo:['Não consegui ler os agendamentos','warm'], corpo:'<p class="hint">'+esc(S.erro)+'</p><div class="row"><button class="btn" data-pub="reload">Tentar de novo</button></div>'};
+    diaEstado(d);
+    var L=diaLista(its), livres=L.filter(function(o){ return !o.trava; }), on=L.filter(function(o){ return o.on; }).length, rd=diaRedes(L), busy=S.busy['dia'];
+    var ja=L.filter(function(o){ return doItem(o.it.id).length||porFora(o.it); }).length;
+    var res=on?on+(on===1?' story pronto para sair sozinho':' stories prontos para sair sozinhos'):ja===L.length?'Todos já agendados':livres.length?'Escolha quais agendar':'Nenhum pronto para agendar';
+    var h=L.map(function(o){
+      return '<label style="display:flex;gap:10px;align-items:flex-start;padding:8px 0'+(o.trava?';opacity:.65':'')+'"><input type="checkbox" data-pubdia="'+esc(o.it.id)+'"'+(o.on?' checked':'')+(o.trava||busy?' disabled':'')+' style="margin-top:3px">'
+        +'<span style="min-width:0"><b>'+esc((o.hora?o.hora+' · ':'')+(o.it.seq?o.it.seq+' ':'Story ')+(o.it.of>1?o.it.n+' de '+o.it.of:''))+'</b><small style="display:block;color:var(--muted)">'+esc([String(o.it.copy||'').replace(/\s+/g,' ').slice(0,60),o.nota].filter(Boolean).join(' · '))+'</small></span></label>';
+    }).join('');
+    if(livres.length) h+='<div class="row" style="gap:16px;margin:8px 0">'+['instagram','facebook'].map(function(k){
+        return '<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-pubrede="'+k+'"'+(rd[k]?' checked':'')+(busy?' disabled':'')+'> '+REDE[k]+'</label>'; }).join('')+'</div>'
+      +'<div class="row"><button class="btn primary" data-pub="diago"'+(busy||!on?' disabled':'')+'>'+(busy?esc(busy):on?'Agendar '+on+(on===1?' story':' stories')+' na Meta':'Agendar na Meta')+'</button></div>'
+      +'<p class="hint">Cada story sai sozinho no horário dele. Enquete, link e outras figurinhas não entram: nesses, marque só se quiser publicar a arte sem a figurinha.</p>';
+    return {resumo:res, corpo:h};
+  }
+  async function agendarDia(){
+    var a=A(); if(!S.dia||S.busy['dia']||!a.storiesDoDia) return;
+    var L=diaLista(a.storiesDoDia(S.dia.d)), sel=L.filter(function(o){ return o.on; }), rd=diaRedes(L);
+    var redes=['instagram','facebook'].filter(function(k){ return rd[k]; });
+    if(!sel.length){ a.toast('Marque pelo menos um story'); return; }
+    if(!redes.length){ a.toast('Marque pelo menos uma rede'); return; }
+    S.busy['dia']='Preparando as artes…'; redraw();
+    try{
+      await window.belleSb.ensureSession();
+      var rows=[];
+      for(var i=0;i<sel.length;i++){
+        var x=sel[i].it, arts=a.artIds(x), pos=posSeq(x);
+        for(var k=0;k<arts.length&&k<10;k++){
+          var m=await midiaPronta(arts[k]);
+          redes.forEach(function(rede){ rows.push({item_id:x.id, rede:rede, tipo:'story', midias:[m], legenda:null,
+            quando:new Date(x.date+'T'+sel[i].hora+':00').toISOString(), grupo:'seq:'+x.date+':'+(x.seq||x.id), ordem:pos*10+k}); });
+        }
+      }
+      S.busy['dia']='Agendando…'; redraw();
+      var r=await sb().from('ig_agendamentos').insert(rows); if(r.error) throw r.error;
+      for(var n=0;n<sel.length;n++){ await a.saveItem(sel[n].it.id,{hora:sel[n].hora},true); await a.doSched(sel[n].it,null); }
+      S.dia.marc={};
+      a.toast(sel.length===1?'1 story agendado na Meta':sel.length+' stories agendados na Meta');
+    }catch(e){ a.toast('Não consegui agendar: '+(e.message||e)); }
+    finally{ delete S.busy['dia']; await carregar(); }
+  }
+  document.addEventListener('change',function(e){
+    var t=e.target; if(!t.dataset||!S.dia) return;
+    if(t.dataset.pubdia) S.dia.marc[t.dataset.pubdia]=t.checked;
+    else if(t.dataset.pubrede) S.dia.rede[t.dataset.pubrede]=t.checked;
+    else return;
+    redraw();
+  });
+
   document.addEventListener('click',async function(e){
     var el=e.target.closest&&e.target.closest('[data-pub]'); if(!el) return;
     var a=A(); if(!a) return; var act=el.dataset.pub, it=el.dataset.id&&a.itemById(el.dataset.id);
     if(act==='reload'){ carregar(); return; }
+    if(act==='diago'){ agendarDia(); return; }
     if(act==='ytgo'&&it){ ytSozinho(it); return; }
     if(act==='ytcon'){ try{ location.href=(await ytChamar('iniciar')).url; }catch(e2){ a.toast('Não consegui abrir o Google: '+(e2.message||e2)); } return; }
     if(act==='go'&&it){ agendar(it); return; }
@@ -281,5 +367,5 @@
   });
   setInterval(function(){ if(S.rows&&!document.hidden&&(S.rows||[]).some(function(r){ return r.status==='pendente'||r.status==='processando'; })) carregar(); },60000);
 
-  window.bellePublicar={bloco:bloco, resumo:resumo, recarregar:carregar};
+  window.bellePublicar={bloco:bloco, resumo:resumo, dia:dia, recarregar:carregar};
 })();

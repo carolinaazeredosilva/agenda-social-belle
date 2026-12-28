@@ -1,7 +1,7 @@
 /* Botão "Agendar": publica sozinho no Instagram e no Facebook na hora marcada, e o Reels também no YouTube Shorts.
    O app grava a peça na tabela ig_agendamentos do Supabase (arte, legenda, hora) e a função ig-publicar,
    que roda a cada minuto, publica quando a hora chega. Só a dona agenda (regra no banco).
-   Usado pelo index.html: bellePublicar.bloco(it) e resumo(it) no detalhe do item, dia(d,stories) na lista do dia,
+   Usado pelo index.html: bellePublicar.bloco(it) e resumo(it) no detalhe do item, dia(d,itens) na lista do dia (posts e stories em blocos separados),
    auditoria() na tela Agendamentos, pendencias() no menu e na Visão geral. Fala com o app por window.belleApp. */
 (function(){
   'use strict';
@@ -74,6 +74,10 @@
     if(isNaN(q)){ A().toast('Escolha o horário do YouTube'); return null; }
     if(!v('pub-yt-tit')){ A().toast('Escreva o título do YouTube'); return null; }
     return {item_id:it.id, rede:'youtube', tipo:'reels', midias:midia, titulo:v('pub-yt-tit').replace(/[<>]/g,''), legenda:v('pub-yt-desc').replace(/[<>]/g,''), quando:q.toISOString(), grupo:null, ordem:0};
+  }
+  /* Linha do Short com o título, a descrição e o horário padrão (usada no botão do dia). */
+  function ytLinhaPadrao(it,midia){
+    return {item_id:it.id, rede:'youtube', tipo:'reels', midias:midia, titulo:ytTitulo(it), legenda:ytDescricao(it), quando:new Date(it.date+'T'+YT_HORA+':00').toISOString(), grupo:null, ordem:0};
   }
   async function ytSozinho(it){
     var a=A(), dia=(document.getElementById('pub-data')||{}).value||it.date, l; if(S.busy[it.id]) return; l=ytLinha(it,dia,[{path:plano(it).video,video:true}]); if(!l) return;
@@ -177,11 +181,12 @@
     if(!arts.length) return {nao:m.semArte?'Item marcado como repost (sem arte).':'Falta a arte. Coloque na pasta e use Atualizar artes.'};
     if(arts.some(function(x){ return /\.webm$/i.test(x); })) return {nao:'Vídeo .webm não é aceito pela Meta. Exporte em .mp4.'};
     if(it.kind==='story') return {tipo:'story', fig:st&&st.length?st.join(', ').toLowerCase():''};
-    var nv=arts.filter(isVid).length;
+    var nv=arts.filter(isVid).length, reel=/reel/i.test(it.formato||'');
+    if(reel&&nv>1) return {nao:'Este Reels tem '+nv+' vídeos. Deixe só o vídeo final e a capa.'};
     /* A pasta do Reels traz o vídeo e a capa: publica o vídeo e usa a imagem como capa. */
-    if(nv===1&&(arts.length===1||/reel/i.test(it.formato||''))) return {tipo:'reels', video:arts.filter(isVid)[0], capa:arts.filter(function(x){ return !isVid(x); })[0]||null};
-    if(arts.length>1) return {tipo:'carrossel', aviso:arts.length>20?'Só as 20 primeiras artes entram no carrossel.':''};
-    if(/reel/i.test(it.formato||'')) return {nao:'O formato é Reels, mas a arte é imagem. Coloque o vídeo (.mp4) na pasta.'};
+    if(nv===1&&(arts.length===1||reel)) return {tipo:'reels', video:arts.filter(isVid)[0], capa:arts.filter(function(x){ return !isVid(x); })[0]||null};
+    if(arts.length>1) return {tipo:'carrossel', semFb:nv>0, aviso:[arts.length>20&&'Só as 20 primeiras artes entram no carrossel.',nv>0&&'Carrossel com vídeo não sai no Facebook por aqui: vai só para o Instagram.'].filter(Boolean).join(' ')};
+    if(reel) return {nao:'O formato é Reels, mas a arte é imagem. Coloque o vídeo (.mp4) na pasta.'};
     return {tipo:'foto'};
   }
   /* Stories da mesma sequência (o sibsOf do app traz todos os stories do dia). */
@@ -206,7 +211,10 @@
     if(r.status==='processando') return ['A Meta está processando o vídeo','warm'];
     if(r.status==='publicado'){
       if(c.ok===false) return ['Publicado em '+em+', mas não está mais na rede','hot',true];
-      return ['Publicado em '+em+(c.ok?' · confirmado na rede':' · ainda sem confirmação'),c.ok?'ok':''];
+      var cp=(r.etapa||{}).capa_fb||{}, pub='Publicado em '+em+(c.ok?' · confirmado na rede':' · ainda sem confirmação');
+      /* Pede atenção por 3 dias: a capa se troca à mão no Facebook, e a Agenda não fica sabendo. */
+      if(cp.estado==='falhou') return [pub+' · sem a capa: '+cp.erro+'. Troque a capa pelo Facebook','warm',Date.now()-Date.parse(r.publicado_em||r.quando)<3*864e5];
+      return [pub+(cp.estado==='pendente'?' · colocando a capa':''),c.ok?'ok':''];
     }
     if(al&&al.tipo==='no_ar') return ['Já está no ar desde '+quandoTxt(al.quando)+'. A Agenda não vai publicar de novo','warm',true];
     if(al) return ['Agendado para '+quandoTxt(r.quando)+', e também programado no Business Suite para '+quandoTxt(al.quando),'hot',true];
@@ -254,7 +262,7 @@
     var hora=m.hora||a.suggestHora(it)||'19:00';
     var seq=it.kind==='story'?seqLivre(it):[];
     h+='<p class="txt sm" style="margin-bottom:8px">'+esc(TIPO[p.tipo])+(p.tipo==='carrossel'?' com '+Math.min(20,a.artIds(it).length)+' artes':'')+'</p>'
-      +(p.capa?'<p class="hint">A imagem da pasta vai como capa no Instagram.</p>':'')
+      +(p.capa?'<p class="hint">A imagem da pasta vai como capa no Instagram e no Facebook.</p>':p.tipo==='reels'?'<p class="hint"><b>Sem capa.</b> Coloque a imagem da capa na pasta do Reels e use Atualizar artes. Sem ela, a capa vira o começo do vídeo.</p>':'')
       +(jaMeta?'<p class="hint">Este Reels já está como '+esc(a.statusOf(it))+'. Instagram e Facebook ficam desmarcados para não publicar duas vezes.</p>':'')
       +(p.fig?'<p class="hint">Este story tem '+esc(p.fig)+'. A Meta não deixa colocar figurinha por aqui: agendando, sai só a arte. Se quiser a figurinha, poste à mão.</p>':'')
       +(it.kind==='story'&&porFora(it)?'<p class="hint">Este story já está como '+esc(a.statusOf(it))+'. Se ele já foi programado no Business Suite, agendar aqui publica duas vezes.</p>':'')
@@ -321,6 +329,9 @@
     if(isNaN(quando)){ a.toast('Data ou horário inválido'); return; }
     if(quando<Date.now()-60e3&&!confirm('Esse horário já passou. Publicar agora?')) return;
     if(porFora(it)&&!confirm('Este item já está como '+a.statusOf(it)+'. Se ele já foi programado no Business Suite, vai sair duas vezes. Agendar mesmo assim?')) return;
+    var pi=plano(it);
+    if(pi.tipo==='reels'&&!pi.capa&&!confirm('Este Reels está sem capa. Agendar mesmo assim, com o começo do vídeo como capa?')) return;
+    if(pi.semFb){ redes=redes.filter(function(r){ return r!=='facebook'; }); if(!redes.length){ a.toast('Carrossel com vídeo não sai no Facebook por aqui'); return; } }
     var itens=[it];
     if(it.kind==='story'&&$('pub-seq')&&$('pub-seq').checked) itens=seqLivre(it);
     var legenda=it.kind==='feed'?(($('pub-leg')||{}).value||''):null;
@@ -349,71 +360,84 @@
     finally{ delete S.busy[it.id]; await carregar(); }
   }
 
-  /* ---- Stories do dia: agenda todos de uma vez, cada um no seu horário ---- */
-  function diaLista(its){
+  /* ---- Lista do dia: agenda de uma vez os posts (feed) ou os stories do dia, cada um no seu horário ----
+     São dois blocos separados, porque as redes de cada um podem ser diferentes na planilha. */
+  var NOME_DIA={feed:['post','posts'],story:['story','stories']};
+  function qtd(n,tipo){ return n+' '+NOME_DIA[tipo][n===1?0:1]; }
+  function ehStory(tipo){ return tipo==='story'; }
+  function diaLista(its,tipo){
     var a=A(), agora=Date.now();
-    return its.filter(function(x){ return x.kind==='story'; }).map(function(x){
-      var p=plano(x), L=doItem(x.id), st=a.statusOf(x), hora=a.M(x.id).hora||a.suggestHora(x)||'', o={it:x, hora:hora, fig:p.fig||''};
+    return its.filter(function(x){ return x.kind===tipo; }).map(function(x){
+      var p=plano(x), L=doItem(x.id), st=a.statusOf(x), hora=a.M(x.id).hora||a.suggestHora(x)||'', o={it:x, p:p, hora:hora, fig:p.fig||''};
       if(L.length) o.trava=resumo(x);
       else if(porFora(x)) o.trava='Já está como '+st;
       else if(p.nao) o.trava=p.nao;
+      else if(p.tipo==='reels'&&!p.capa) o.trava='Reels sem capa: coloque a imagem da capa na pasta e use Atualizar artes';
       else if(!hora) o.trava='Falta o horário';
       else if(new Date(x.date+'T'+hora+':00')<agora) o.trava='O horário já passou: abra o item para publicar agora';
       if(Array.isArray(o.trava)) o.trava=o.trava[0];
-      o.pronto=!o.trava&&!o.fig&&st==='Aprovado';
-      o.nota=o.trava||(o.fig?'Tem '+o.fig+': sai só a arte':st==='Aprovado'?'':'Situação: '+st);
+      var semLeg=x.kind==='feed'&&!String(x.legenda||'').trim();
+      o.pronto=!o.trava&&!o.fig&&!semLeg&&st==='Aprovado';
+      o.nota=o.trava||[o.fig&&'Tem '+o.fig+': sai só a arte',semLeg&&'Sem legenda na planilha',p.tipo==='reels'&&'Vai com a capa',p.aviso,st!=='Aprovado'&&!o.fig&&'Situação: '+st].filter(Boolean).join(' · ');
       var m=S.dia.marc[x.id]; o.on=!o.trava&&(m===undefined?o.pronto:m);
       return o;
     });
   }
-  function diaEstado(d){ if(!S.dia||S.dia.d!==d) S.dia={d:d, marc:{}, rede:{}}; return S.dia; }
-  function diaRedes(L){
-    var livres=L.filter(function(o){ return !o.trava; }), r=S.dia.rede;
+  function diaEstado(d){ if(!S.dia||S.dia.d!==d) S.dia={d:d, marc:{}, rede:{feed:{},story:{}}}; return S.dia; }
+  function diaRedes(L,tipo){
+    var livres=L.filter(function(o){ return !o.trava; }), r=S.dia.rede[tipo];
     var todos=function(k){ return livres.length>0&&livres.every(function(o){ return redesPadrao(o.it)[k]; }); };
-    return {instagram:r.instagram===undefined?true:r.instagram, facebook:r.facebook===undefined?todos('facebook'):r.facebook};
+    return {instagram:r.instagram===undefined?true:r.instagram, facebook:r.facebook===undefined?todos('facebook'):r.facebook, youtube:r.youtube===undefined?true:r.youtube};
   }
-  /* Para a lista do dia do app: {resumo, corpo} ou null quando não há o que mostrar. */
+  /* O Short sai às 19h; se essa hora já passou, só pelo item. */
+  function ytCabe(o){ return !o.trava&&o.p.tipo==='reels'&&!!(S.yt&&S.yt.conectado)&&!!ytTitulo(o.it)&&Date.parse(o.it.date+'T'+YT_HORA+':00')>Date.now(); }
+  /* Para a lista do dia do app: {resumo, corpo} ou null quando não há o que mostrar. its: só posts ou só stories. */
   function dia(d,its){
     if(!dona()||!sb()||!its.length) return null;
     if(S.rows===null){ carregar(); return {resumo:'Carregando…', corpo:'<p class="hint">Carregando…</p>'}; }
     if(S.erro) return {resumo:['Não consegui ler os agendamentos','warm'], corpo:'<p class="hint">'+esc(S.erro)+'</p><div class="row"><button class="btn" data-pub="reload">Tentar de novo</button></div>'};
     diaEstado(d);
-    var L=diaLista(its), livres=L.filter(function(o){ return !o.trava; }), on=L.filter(function(o){ return o.on; }).length, rd=diaRedes(L), busy=S.busy['dia'];
+    var tipo=its[0].kind, story=ehStory(tipo), L=diaLista(its,tipo), livres=L.filter(function(o){ return !o.trava; }), on=L.filter(function(o){ return o.on; }).length, busy=S.busy['dia'];
+    if(livres.some(function(o){ return o.p.tipo==='reels'; })&&!S.yt) ytStatus();
+    var rd=diaRedes(L,tipo), comYt=livres.some(ytCabe);
     var ja=L.filter(function(o){ return doItem(o.it.id).length||porFora(o.it); }).length;
-    var res=on?on+(on===1?' story pronto para sair sozinho':' stories prontos para sair sozinhos'):ja===L.length?'Todos já agendados':livres.length?'Escolha quais agendar':'Nenhum pronto para agendar';
+    var res=on?qtd(on,tipo)+(on===1?' pronto para sair sozinho':' prontos para sair sozinhos'):ja===L.length?(L.length===1?L[0].trava:'Todos já agendados'):L.length===1&&L[0].trava?L[0].trava:livres.length?'Escolha quais agendar':'Nenhum pronto para agendar';
     var h=L.map(function(o){
+      var nome=story?(o.it.seq?o.it.seq+' ':'Story ')+(o.it.of>1?o.it.n+' de '+o.it.of:''):(TIPO[o.p.tipo]||o.it.formato||'Post');
       return '<label style="display:flex;gap:10px;align-items:flex-start;padding:8px 0'+(o.trava?';opacity:.65':'')+'"><input type="checkbox" data-pubdia="'+esc(o.it.id)+'"'+(o.on?' checked':'')+(o.trava||busy?' disabled':'')+' style="margin-top:3px">'
-        +'<span style="min-width:0"><b>'+esc((o.hora?o.hora+' · ':'')+(o.it.seq?o.it.seq+' ':'Story ')+(o.it.of>1?o.it.n+' de '+o.it.of:''))+'</b><small style="display:block;color:var(--muted)">'+esc([String(o.it.copy||'').replace(/\s+/g,' ').slice(0,60),o.nota].filter(Boolean).join(' · '))+'</small></span></label>';
+        +'<span style="min-width:0"><b>'+esc((o.hora?o.hora+' · ':'')+nome)+'</b><small style="display:block;color:var(--muted)">'+esc([String((story?o.it.copy:o.it.tema)||'').replace(/\s+/g,' ').slice(0,60),o.nota].filter(Boolean).join(' · '))+'</small></span></label>';
     }).join('');
-    if(livres.length) h+='<div class="row" style="gap:16px;margin:8px 0">'+['instagram','facebook'].map(function(k){
-        return '<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-pubrede="'+k+'"'+(rd[k]?' checked':'')+(busy?' disabled':'')+'> '+REDE[k]+'</label>'; }).join('')+'</div>'
-      +'<div class="row"><button class="btn primary" data-pub="diago"'+(busy||!on?' disabled':'')+'>'+(busy?esc(busy):on?'Agendar '+on+(on===1?' story':' stories')+' na Meta':'Agendar na Meta')+'</button></div>'
-      +'<p class="hint">Cada story sai sozinho no horário dele. Enquete, link e outras figurinhas não entram: nesses, marque só se quiser publicar a arte sem a figurinha.</p>';
+    if(livres.length) h+='<div class="row" style="gap:16px;margin:8px 0">'+['instagram','facebook'].concat(comYt?['youtube']:[]).map(function(k){
+        return '<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-pubrede="'+k+'" data-tipo="'+tipo+'"'+(rd[k]?' checked':'')+(busy?' disabled':'')+'> '+REDE[k]+(k==='youtube'?' (Reels, às 19h)':'')+'</label>'; }).join('')+'</div>'
+      +'<div class="row"><button class="btn primary" data-pub="diago" data-tipo="'+tipo+'"'+(busy||!on?' disabled':'')+'>'+(busy?esc(busy):on?'Agendar '+qtd(on,tipo)+' na Meta':'Agendar na Meta')+'</button></div>'
+      +'<p class="hint">'+(story?'Cada story sai sozinho no horário dele. Enquete, link e outras figurinhas não entram: nesses, marque só se quiser publicar a arte sem a figurinha.':'Cada post sai sozinho no horário dele, com a legenda da planilha. O Reels vai com a capa da pasta. Para mudar a legenda ou o horário antes, abra o item.')+'</p>';
     return {resumo:res, corpo:h};
   }
-  async function agendarDia(){
-    var a=A(); if(!S.dia||S.busy['dia']||!a.storiesDoDia) return;
-    var L=diaLista(a.storiesDoDia(S.dia.d)), sel=L.filter(function(o){ return o.on; }), rd=diaRedes(L);
+  async function agendarDia(tipo){
+    var a=A(); if(!S.dia||S.busy['dia']||!NOME_DIA[tipo]) return;
+    var story=ehStory(tipo), L=diaLista((story?a.storiesDoDia:a.postsDoDia)(S.dia.d),tipo), sel=L.filter(function(o){ return o.on; }), rd=diaRedes(L,tipo);
     var redes=['instagram','facebook'].filter(function(k){ return rd[k]; });
-    if(!sel.length){ a.toast('Marque pelo menos um story'); return; }
-    if(!redes.length){ a.toast('Marque pelo menos uma rede'); return; }
+    if(!sel.length){ a.toast('Marque pelo menos um '+NOME_DIA[tipo][0]); return; }
+    if(!redes.length){ a.toast('Marque Instagram ou Facebook'); return; }
+    if(sel.some(function(o){ return o.p.semFb; })&&redes.indexOf('instagram')<0){ a.toast('Carrossel com vídeo não sai no Facebook por aqui'); return; }
     S.busy['dia']='Preparando as artes…'; redraw();
     try{
       await window.belleSb.ensureSession();
       var rows=[];
       for(var i=0;i<sel.length;i++){
-        var x=sel[i].it, arts=a.artIds(x), pos=posSeq(x);
-        for(var k=0;k<arts.length&&k<10;k++){
-          var m=await midiaPronta(arts[k]);
-          redes.forEach(function(rede){ rows.push({item_id:x.id, rede:rede, tipo:'story', midias:[m], legenda:null,
-            quando:new Date(x.date+'T'+sel[i].hora+':00').toISOString(), grupo:'seq:'+x.date+':'+(x.seq||x.id), ordem:pos*10+k}); });
-        }
+        var o=sel[i], x=o.it, quando=new Date(x.date+'T'+o.hora+':00').toISOString(), arts=o.p.tipo==='reels'?[o.p.video,o.p.capa]:a.artIds(x).slice(0,story?10:20), md=[];
+        for(var k=0;k<arts.length;k++) md.push(await midiaPronta(arts[k]));
+        (story?md.map(function(m){ return [m]; }):[md]).forEach(function(g,j){ redes.forEach(function(rede){
+          if(rede==='facebook'&&o.p.semFb) return;
+          rows.push({item_id:x.id, rede:rede, tipo:o.p.tipo, midias:g, legenda:story?null:(x.legenda||''), quando:quando,
+            grupo:story?'seq:'+x.date+':'+(x.seq||x.id):null, ordem:story?posSeq(x)*10+j:0}); }); });
+        if(rd.youtube&&ytCabe(o)) rows.push(ytLinhaPadrao(x,[md[0]]));
       }
       S.busy['dia']='Agendando…'; redraw();
       if(!await inserir(rows)) return;
       for(var n=0;n<sel.length;n++){ await a.saveItem(sel[n].it.id,{hora:sel[n].hora},true); await a.doSched(sel[n].it,null); }
-      S.dia.marc={};
-      a.toast(sel.length===1?'1 story agendado na Meta':sel.length+' stories agendados na Meta');
+      sel.forEach(function(o){ delete S.dia.marc[o.it.id]; });
+      a.toast(qtd(sel.length,tipo)+(sel.length===1?' agendado':' agendados')+' na Meta');
     }catch(e){ a.toast('Não consegui agendar: '+(e.message||e)); }
     finally{ delete S.busy['dia']; await carregar(); }
   }
@@ -499,7 +523,7 @@
     var velha=!F.em||Date.now()-Date.parse(F.em)>36e5;
     h+='<section class="vcard"><h3><span>Conferência com a Meta</span><button class="btn" data-pub="conferir"'+(S.busy.aud?' disabled':'')+'>'+(S.busy.aud?'Conferindo…':'Conferir agora')+'</button></h3>'
       +'<p class="txt sm">'+(F.erro?'Não consegui ler a conferência: '+esc(F.erro):velha&&!(F.em&&Date.parse(F.em)>0)?'Ainda não houve conferência.':'Última conferência: '+quandoTxt(F.em)+(velha?'. Está atrasada, o normal é a cada 10 minutos.':'.'))+'</p>'
-      +F.erros.map(function(e){ return '<p class="hint">Não deu para ler '+esc(e)+'</p>'; }).join('')+'</section>';
+      +F.erros.map(function(e){ return '<p class="hint">'+(/^Falta /.test(e)?'':'Não deu para ler ')+esc(e)+'</p>'; }).join('')+'</section>';
     h+='<section class="vcard" style="margin-top:14px"><h3><span>Precisa de atenção</span><small>'+(P.length||'tudo certo')+'</small></h3>'+(P.map(function(p){
       if(p.it) return ur('hot',nomeItem(p.it.id),'Está como '+A().statusOf(p.it)+' desde '+p.it.date.slice(8)+'/'+p.it.date.slice(5,7)+', mas não achei no Instagram',abrir(p.it.id));
       if(p.ids) return ur('hot',nomeItem(p.r.item_id),'Agendado para '+quandoTxt(p.r.quando)+', mas o item mudou de data ou saiu da planilha. Se você reagendou, cancele este','<button class="go" data-pub="rowcancel" data-id="'+esc(p.ids.join(','))+'">Cancelar este</button>');
@@ -526,7 +550,7 @@
   document.addEventListener('change',function(e){
     var t=e.target; if(!t.dataset||!S.dia) return;
     if(t.dataset.pubdia) S.dia.marc[t.dataset.pubdia]=t.checked;
-    else if(t.dataset.pubrede) S.dia.rede[t.dataset.pubrede]=t.checked;
+    else if(t.dataset.pubrede) S.dia.rede[t.dataset.tipo][t.dataset.pubrede]=t.checked;
     else return;
     redraw();
   });
@@ -535,7 +559,7 @@
     var el=e.target.closest&&e.target.closest('[data-pub]'); if(!el) return;
     var a=A(); if(!a) return; var act=el.dataset.pub, it=el.dataset.id&&a.itemById(el.dataset.id);
     if(act==='reload'){ carregar(); return; }
-    if(act==='diago'){ agendarDia(); return; }
+    if(act==='diago'){ agendarDia(el.dataset.tipo); return; }
     if(act==='ytgo'&&it){ ytSozinho(it); return; }
     if(act==='ytcon'){ try{ location.href=(await ytChamar('iniciar')).url; }catch(e2){ a.toast('Não consegui abrir o Google: '+(e2.message||e2)); } return; }
     if(act==='go'&&it){ agendar(it); return; }

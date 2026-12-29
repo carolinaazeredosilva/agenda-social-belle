@@ -25,3 +25,10 @@ Copy, Interação / figurinha, Pilar, Onde postar, Salvar no destaque, Status, O
 Botão na Visão geral (`evento.js`, também abre em `#gestao`). Checklist, datas-chave e a fazeres do evento, na tabela
 `evento_tarefas` do Supabase. As tarefas ficam só no banco, atrás do login: não coloque a lista no código, que é público.
 Só a dona vê e edita. "Atrasada" é calculada pelo prazo; `feito_em` é preenchido pelo banco quando o status vira Feito.
+
+## Meu tráfego
+
+Item do menu em Mídia paga. Gestor (`gestor.js`, também abre em `#gestor`): Hoje, Posts, Verba, Campanha, Leitura, Decisões e Rotina.
+Números: Meta Ads, Google Ads e GA4, as mesmas abas de antes. Só leitura: nada cria, liga ou pausa campanha.
+A escolha dos posts e os valores da conta ficam no aparelho (`belle_gestor`). O aviso de números incompletos aparece quando o GA4
+conta bem mais cadastros vindos da Meta do que o arquivo da Meta.

@@ -1,69 +1,73 @@
 {
-  "generated_at": "2026-12-28T16:27:29-03:00",
+  "generated_at": "2026-12-29T13:20:06-03:00",
   "customer_id": "5616239123",
   "currency": "BRL",
   "period": {
-    "start": "2026-12-24",
-    "end": "2026-12-27",
+    "start": "2026-12-25",
+    "end": "2026-12-28",
     "days": 4
   },
   "kpi_acoes": [
     "[LEAD] Cadastro no trial - Belle Software"
   ],
-  "kpi_acoes_encontradas": [
-    "[LEAD] Cadastro no trial - Belle Software"
-  ],
+  "kpi_acoes_encontradas": [],
   "campaigns": [
     {
       "id": "22652857170",
       "name": "[PMAX][LEADS] Belle - Cadastro no trial",
-      "status": "PAUSED",
+      "status": "ENABLED",
       "channel": "PERFORMANCE_MAX",
       "budget_daily": 100.0,
       "budget_resource": "customers/5616239123/campaignBudgets/14650649218",
       "budget_shared": false,
-      "impressions": 2018,
-      "clicks": 53,
-      "spend": 269.65,
-      "conversions": 1.0,
+      "impressions": 701,
+      "clicks": 21,
+      "spend": 151.6,
+      "conversions": 0.0,
       "conversion_value": 0.0,
-      "conversions_todas": 1.0,
+      "conversions_todas": 0.0,
       "conversion_value_todas": 0.0,
-      "cpa": 269.65
+      "cpa": null,
+      "decide": "KEEP",
+      "decide_reason": "sem conversões ainda, gasto 151.60 abaixo do kill_at 300"
     },
     {
       "id": "21708075117",
       "name": "[SEARCH][TRAFEGO] Branding Belle",
-      "status": "PAUSED",
+      "status": "ENABLED",
       "channel": "SEARCH",
       "budget_daily": 25.0,
       "budget_resource": "customers/5616239123/campaignBudgets/13936392922",
       "budget_shared": false,
-      "impressions": 646,
-      "clicks": 99,
-      "spend": 134.46,
+      "impressions": 346,
+      "clicks": 49,
+      "spend": 48.99,
       "conversions": 0.0,
       "conversion_value": 0.0,
       "conversions_todas": 0.0,
       "conversion_value_todas": 0.0,
-      "cpa": null
+      "cpa": null,
+      "decide": "KEEP",
+      "decide_reason": "gasto 48.99 abaixo do mínimo para julgar (150)"
     },
     {
       "id": "24542195906",
       "name": "[SEARCH][LEADS][ODONTOGRAMA]",
-      "status": "PAUSED",
+      "status": "ENABLED",
       "channel": "SEARCH",
       "budget_daily": 20.0,
       "budget_resource": "customers/5616239123/campaignBudgets/16106568870",
       "budget_shared": false,
-      "impressions": 108,
-      "clicks": 11,
-      "spend": 59.85,
+      "impressions": 18,
+      "clicks": 3,
+      "spend": 23.52,
       "conversions": 0.0,
       "conversion_value": 0.0,
       "conversions_todas": 0.0,
       "conversion_value_todas": 0.0,
-      "cpa": null
+      "cpa": null,
+      "decide": "KEEP",
+      "decide_reason": "gasto 23.52 abaixo do mínimo para julgar (150)"
     },
     {
       "id": "84871980",
@@ -883,14 +887,14 @@
     }
   ],
   "totals": {
-    "spend": 463.96,
-    "impressions": 2772,
-    "clicks": 163,
-    "conversions": 1.0
+    "spend": 224.11,
+    "impressions": 1065,
+    "clicks": 73,
+    "conversions": 0.0
   },
   "kpi": {
     "nome": "cpa",
-    "valor": 463.96,
+    "valor": null,
     "scale_at": 60,
     "kill_at": 300,
     "gasto_minimo_para_julgar": 150

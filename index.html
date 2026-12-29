@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="belle-ver" content="20261229003822">
+<meta name="belle-ver" content="20261229114359">
 <title>Agenda Social Belle</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#A11176">
@@ -14,13 +14,13 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>try{var t=localStorage.getItem('belle_theme');if(t)document.documentElement.dataset.theme=t;}catch(_){}</script>
-<script src="config.js?v=20261229003822"></script>
+<script src="config.js?v=20261229114359"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=20261229003822"></script>
-<script src="respostas.js?v=20261229003822"></script>
-<script src="publicar.js?v=20261229003822"></script>
-<script src="evento.js?v=20261229003822"></script>
-<script src="gestor.js?v=20261229003822"></script>
+<script src="shim.js?v=20261229114359"></script>
+<script src="respostas.js?v=20261229114359"></script>
+<script src="publicar.js?v=20261229114359"></script>
+<script src="evento.js?v=20261229114359"></script>
+<script src="gestor.js?v=20261229114359"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Open+Sans:wght@400;600&display=swap">
 <style>
@@ -612,18 +612,11 @@ video.vtap{width:100%;height:100%;object-fit:cover;display:block;background:var(
 .trad-n{flex:none;text-align:right;display:flex;flex-direction:column;gap:1px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}.trad-n span:first-child{font-weight:700;color:var(--ink)}
 .trad.low{opacity:.62}
 /* GA4 */
-.g4cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
-.g4cmp h3{margin:0 0 10px;font-size:15px}
-.g4cmp dl{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:0;font-size:13.5px}
-.g4cmp dt{color:var(--muted)}.g4cmp dd{margin:0;font-weight:600;text-align:right}
-.g4cmp dd.big{font-size:20px}
-.g4t{width:100%;border-collapse:collapse;font-size:13px}
-.g4t th,.g4t td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
-.g4t th:first-child,.g4t td:first-child{text-align:left}
-.g4t th{font-weight:600;color:var(--muted);font-size:12px}
-.g4t td small{display:block;color:var(--muted)}
-.g4wrap{overflow-x:auto}
-@media (max-width:640px){.g4cmp{grid-template-columns:1fr}.g4t .hm{display:none}}
+.g4s{margin-bottom:18px}.g4r{display:grid;grid-template-columns:minmax(110px,170px) minmax(0,1fr) 44px;gap:2px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.g4r:last-child{border:0;padding-bottom:0}
+.g4r span{font-weight:600;color:var(--ink);font-size:14px}.g4r b{text-align:right;color:var(--ink);font-size:16px}.g4r small{grid-column:2/-1;font-size:13px;color:var(--muted)}.g4b{height:12px}.g4b i{display:block;height:100%;min-width:2px;border-radius:0 4px 4px 0;background:var(--accent)}
+.g4v{width:100%;border-collapse:collapse;font-size:14px}.g4v th,.g4v td{padding:11px 8px;border-bottom:1px solid var(--line);text-align:right;color:var(--ink);font-weight:600}.g4v th[scope=row]{text-align:left;font-weight:400;color:var(--muted);padding-left:0}.g4v .fo td{font-size:17px;font-weight:700;white-space:nowrap}@media (max-width:640px){.g4v .fo td{font-size:15px}.g4v th,.g4v td{padding:11px 4px}}.g4l li:last-child{border:0}.gt-2>.g4s{margin:0}.gt-2+.hint{margin-top:18px}.g4v .fo>*{border:0}
+.g4l{list-style:none;margin:0;padding:0}.g4l li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}.g4l b{display:block;font-size:14px;color:var(--ink);font-weight:600;overflow-wrap:anywhere}.g4l small{font-size:13px;color:var(--muted)}.g4l strong{font-size:16px;color:var(--ink)}.g4s summary{cursor:pointer;padding:12px 0 4px;font-weight:600;color:var(--accent)}
+@media (max-width:640px){.g4r{grid-template-columns:minmax(0,1fr) auto}.g4r span{grid-area:1/1}.g4r b{grid-area:1/2}.g4r .g4b{grid-column:1/-1}.g4r small{grid-column:1/-1}}
 /* Google Ads */
 .gag{position:relative;height:14px;border-radius:99px;background:linear-gradient(90deg,color-mix(in srgb,var(--s-green) 18%,var(--bg)) var(--a),color-mix(in srgb,var(--s-prod) 18%,var(--bg)) var(--a) var(--b),color-mix(in srgb,var(--danger) 18%,var(--bg)) var(--b));margin:22px 0 26px}
 .gag i{position:absolute;top:-4px;width:14px;height:22px;margin-left:-7px;border-radius:99px;background:var(--tc,var(--accent));border:3px solid var(--panel)}
@@ -970,21 +963,24 @@ button.thumb{border:0;padding:0;cursor:zoom-in}
 .gt-seg [aria-current]{background:var(--accent);color:var(--accent-ink)}.gt-tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-top:8px;position:relative}.gt-tabs::-webkit-scrollbar{display:none}.gt-tabs button{flex:none}.gt-tabs [aria-current]{background:var(--ink);color:var(--bg)}
 @media (min-width:960px){.gt-nav{display:none}}
 .gt-h{margin:6px 0 18px}.gt-h h2{font-size:clamp(23px,3.4vw,30px);font-weight:800;letter-spacing:-.02em}.gt-h p{margin:4px 0 0;color:var(--muted)}
-.gt-chat{display:flex;flex-direction:column;gap:10px;max-width:660px;margin-bottom:18px}.gt-b{align-self:flex-start;max-width:92%;background:var(--panel);border:1px solid var(--line);border-radius:18px 18px 18px 5px;padding:13px 17px;color:var(--ink);font-size:15.5px}.gt-b p{margin:0 0 10px}
+.gt-st{margin-bottom:18px}.gt-st h2{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;margin:0 0 6px}.gt-st p{margin:0;font-size:15.5px}.gt-st p b{color:var(--ink)}
+.gt-cd{display:flex;flex-direction:column}.gt-cd>p{margin:0 0 14px;font-size:14px}.gt-cd>.btn{align-self:flex-start;margin-top:auto}
+.gt-mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px;max-width:480px}.gt-mini figure{margin:0}.gt-mini figcaption{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.35}.gt-mini figcaption b{color:var(--ink)}.gt-mini .gt-ph{font-size:11px;padding:8px}
+.gt-ol{margin:0 0 16px;padding:0;list-style:none}.gt-ol li{padding:11px 0;border-bottom:1px solid var(--line)}.gt-ol li:first-child{padding-top:0}.gt-ol li:last-child{border:0}.gt-ol b{display:block;font-size:14.5px;font-weight:600;color:var(--ink);overflow-wrap:anywhere}.gt-ol small{font-size:13px;color:var(--muted)}
 .ikpis.gt-k{grid-template-columns:repeat(3,minmax(0,1fr))}.gt-k .ik span{text-transform:none;letter-spacing:0;font-size:13px}.gt-k .ik b{font-size:26px}
 @media (max-width:640px){.ikpis.gt-k{grid-template-columns:repeat(2,minmax(0,1fr))}.gt-k>:last-child{grid-column:1/-1}.gt-k .ik b{font-size:clamp(18px,5.6vw,22px)}}
 .gt-av{background:color-mix(in srgb,var(--accent) 10%,var(--panel));color:var(--ink);border-radius:16px;padding:14px 18px;margin-bottom:18px;font-size:14px}.vcard+.gt-av{margin-top:18px}.gt-av b{display:block;margin-bottom:2px}
 #gt-regua>.vcard,.gt-w,.gt-ps{margin-bottom:18px}#gt-regua p{margin:0;font-size:14px}
 .gt-n1{margin:0 0 10px;font-size:14px}.gt-n1 b{color:var(--ink)}
 .gt-ps{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}.gt-p{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;padding:14px}.gt-p.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
-.gt-c{border-radius:12px;overflow:hidden;aspect-ratio:4/5;background:var(--tile);align-self:start}.gt-c img{width:100%;height:100%;object-fit:cover;display:block}.gt-ph{height:100%;padding:12px;background:linear-gradient(150deg,#A11176,#5B3BC4);color:#fff;font:700 13px/1.3 var(--font-display);overflow:hidden}
+.gt-c{border-radius:12px;overflow:hidden;aspect-ratio:4/5;background:var(--tile);align-self:start}.gt-c{position:relative}.gt-c .cp{position:absolute;inset:0}.gt-dot{flex:none;width:11px;height:11px;border-radius:50%}.gt-c img{width:100%;height:100%;object-fit:cover;display:block}.gt-ph{height:100%;padding:12px;background:linear-gradient(150deg,#A11176,#5B3BC4);color:#fff;font:700 13px/1.3 var(--font-display);overflow:hidden}
 .gt-x{display:block;font:800 26px/1.1 var(--font-display);color:var(--ink)}.gt-l{font-size:13px;font-weight:600;color:var(--ink)}.gt-p h3{display:block;font-size:14px;margin:8px 0 4px;overflow-wrap:anywhere}.gt-p small{display:block;font-size:13px;color:var(--muted)}.gt-a{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin-top:10px}.gt-a a{text-decoration:none}
 @media (min-width:700px){.gt-p{display:flex;flex-direction:column}.gt-p .gt-c{width:100%}.gt-p .gt-t{display:flex;flex-direction:column;flex:1}.gt-p .gt-a{margin-top:auto;padding-top:10px}}
 .gt-m{position:relative;margin:36px 0 60px}.gt-z{display:flex;gap:2px;height:28px;border-radius:99px;overflow:hidden}.gt-z i{display:block}i.gt-g{background:#2DC27A}i.gt-y{background:#F2B600}i.gt-r{background:#F06262}i.gt-n{background:var(--line)}
 .gt-lb{position:absolute;top:36px;transform:translateX(-50%);text-align:center;font-size:13px;line-height:1.3;white-space:nowrap}.gt-lb.e{transform:translateX(-100%);text-align:right}.gt-lb b{display:block;color:var(--ink)}
 .gt-now{position:absolute;top:-32px;height:60px;width:2px;background:var(--ink)}.gt-now span{position:absolute;left:8px;top:-4px;font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap}.gt-now.esq span{left:auto;right:8px}
 .gt-f{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}.gt-f label{display:flex;flex-direction:column;justify-content:space-between;gap:6px;font-size:14px;font-weight:600;color:var(--ink)}.gt-f input{width:100%;min-height:46px;font-size:16px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:0 13px}
-.gt-2{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}@media (min-width:800px){.gt-2{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
+.gt-2{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}@media (min-width:800px){.gt-2{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}.gt-2.gt-eq{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .gt-dl{margin:0 0 16px}.gt-dl div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}.gt-dl dt{color:var(--muted)}.gt-dl dd{margin:0;color:var(--ink);font-weight:600;text-align:right}
 .gt-ig{display:flex;gap:10px;align-items:center;margin-bottom:10px;line-height:1.25}.gt-ig b,.gt-ig small{display:block;color:var(--ink)}.gt-cta{background:var(--tile);color:var(--ink);font-weight:700;font-size:14px;padding:11px 14px;border-radius:12px;margin-top:8px}
 .gt-r1{padding:12px 0;border-bottom:1px solid var(--line)}.gt-r1>div:first-child{display:flex;justify-content:space-between;gap:14px;color:var(--ink);font-weight:600}.gt-r1 b{white-space:nowrap}.gt-r1 small{font-size:13px;color:var(--muted)}.gt-tr{position:relative;height:10px;border-radius:10px;background:var(--tile);margin:8px 0 6px}.gt-tr i{display:block;height:100%;border-radius:10px}.gt-tr s{position:absolute;top:-3px;height:16px;width:2px;background:var(--ink)}
@@ -2740,37 +2736,30 @@ button.thumb{border:0;padding:0;cursor:zoom-in}
     if(!(g4Win in G4)) return h+'<p class="empty">Carregando os números do GA4…</p>';
     const d=G4[g4Win];
     if(!d) return h+'<div class="note">Ainda não há dados de '+g4Win+' dias do GA4. No Claude Code, peça <b>atualizar métricas google</b> para gerar.</div>';
-    const evs=d.key_events||[]; if(g4Evt==null||(g4Evt&&evs.indexOf(g4Evt)<0)) g4Evt=g4EvtDefault(evs);
-    const rows=d.rows||[], g={};
-    rows.forEach(r=>{ const k=r.grupo||'outros'; const x=g[k]||(g[k]={s:0,e:0,ev:0}); x.s+=r.sessions||0; x.e+=r.engaged_sessions||0; x.ev+=g4Ev(r); });
-    const totS=rows.reduce((a,r)=>a+(r.sessions||0),0), totEv=rows.reduce((a,r)=>a+g4Ev(r),0);
-    h+='<p class="ihd">Últimos '+g4Win+' dias ('+d.period.start.split('-').reverse().slice(0,2).join('/')+' a '+d.period.end.split('-').reverse().slice(0,2).join('/')+'), atualizado em '+trWhen(d.generated_at)+'<br><small>Visitas e eventos medidos pelo Google Analytics, pela origem da sessão (UTM). Os números das plataformas ficam nas abas Meta Ads e Google Ads.</small></p>';
-    if(evs.length>1) h+='<div class="iwsel" role="group" aria-label="Evento">'+evs.map(e=>'<button class="chip'+(e===g4Evt?' on':'')+'" data-act="g4e" data-e="'+esc(e)+'" aria-pressed="'+(e===g4Evt)+'">'+esc(e)+'</button>').join('')+'</div>';
-    const EV=g4Evt?esc(g4Evt):'eventos-chave';
-    const M=TR[g4Win], A=GA[g4Win];
-    const card=(nome,k,spend,plat,platLbl)=>{ const x=g[k]||{s:0,e:0,ev:0};
-      return '<div class="vcard"><h3>'+nome+'</h3><dl>'
-        +'<dt>Investido</dt><dd>'+(spend==null?'—':brl(spend))+'</dd>'
-        +'<dt>Sessões no site</dt><dd>'+trN(x.s)+'</dd>'
-        +'<dt>Sessões engajadas</dt><dd>'+trP(x.s?x.e/x.s*100:null,0)+'</dd>'
-        +'<dt>'+EV+' (GA4)</dt><dd class="big">'+trN(x.ev)+'</dd>'
-        +'<dt>Custo por '+EV+' (GA4)</dt><dd>'+(spend&&x.ev?brl(spend/x.ev):'—')+'</dd>'
-        +'<dt>Custo por sessão</dt><dd>'+(spend&&x.s?brl(spend/x.s):'—')+'</dd>'
-        +'<dt>'+platLbl+' (plataforma)</dt><dd>'+(plat==null?'—':trN(plat))+'</dd>'
-        +'</dl></div>'; };
-    h+='<div class="g4cmp">'
-      +card('Google Ads','google_pago',A?A.totals&&A.totals.spend:null,A?A.totals&&A.totals.conversions:null,'Cadastros')
-      +card('Meta Ads','meta_pago',M?M.spend_total:null,M?M.raws_total&&M.raws_total.leads:null,'Leads')
-      +'</div>';
-    h+='<div class="note">Os cadastros no trial ainda não carregam a UTM até o fim do formulário, então o GA4 pode atribuir parte deles a "Direto" ou "Outros". Compare as duas colunas com cuidado até essa correção entrar no site.</div>';
-    h+='<h2 class="ish">Por canal</h2><div class="vcard g4wrap"><table class="g4t"><thead><tr><th>Canal</th><th>Sessões</th><th class="hm">% das sessões</th><th>'+EV+'</th><th class="hm">Conversão</th></tr></thead><tbody>'
-      +Object.keys(g).sort((a,b)=>g[b].s-g[a].s).map(k=>{ const x=g[k]; return '<tr><td>'+esc(G4_GRP[k]||k)+'</td><td>'+trN(x.s)+'</td><td class="hm">'+trP(totS?x.s/totS*100:null,0)+'</td><td>'+trN(x.ev)+'</td><td class="hm">'+trP(x.s?x.ev/x.s*100:null,1)+'</td></tr>'; }).join('')
-      +'<tr><td><b>Total</b></td><td><b>'+trN(totS)+'</b></td><td class="hm"></td><td><b>'+trN(totEv)+'</b></td><td class="hm">'+trP(totS?totEv/totS*100:null,1)+'</td></tr></tbody></table></div>';
-    const top=rows.filter(r=>r.sessions||g4Ev(r)).slice().sort((a,b)=>g4Ev(b)-g4Ev(a)||b.sessions-a.sessions).slice(0,40);
-    h+='<h2 class="ish">Por origem / mídia / campanha</h2><div class="vcard g4wrap"><table class="g4t"><thead><tr><th>Origem / mídia<small>campanha</small></th><th>Sessões</th><th class="hm">Engajadas</th><th>'+EV+'</th></tr></thead><tbody>'
-      +top.map(r=>'<tr><td>'+esc(r.source)+' / '+esc(r.medium)+'<small>'+esc(r.campaign)+'</small></td><td>'+trN(r.sessions)+'</td><td class="hm">'+trP(r.sessions?r.engaged_sessions/r.sessions*100:null,0)+'</td><td>'+trN(g4Ev(r))+'</td></tr>').join('')
-      +'</tbody></table></div>';
-    h+='<p class="hint" style="margin-top:16px">Mostrando as 40 combinações com mais '+EV+'. Atualiza junto com o Google Ads, três vezes por dia.</p>';
+    /* Só entram os eventos que aconteceram no período. Com um só (o cadastro), não há o que escolher. */
+    const rows=d.rows||[], evs=(d.key_events||[]).filter(e=>rows.some(r=>r.eventos&&r.eventos[e]));
+    if(!g4Evt||evs.indexOf(g4Evt)<0) g4Evt=g4EvtDefault(evs)||'sign_up';
+    const cad=g4Evt==='sign_up', UM=cad?'cadastro':'evento', VS=cad?'cadastros':'eventos', q=(n,a,b)=>trN(n)+' '+(n===1?a:b);
+    const g={}; rows.forEach(r=>{ const k=r.grupo||'outros', x=g[k]||(g[k]={s:0,ev:0}); x.s+=r.sessions||0; x.ev+=g4Ev(r); });
+    const totS=rows.reduce((a,r)=>a+(r.sessions||0),0), totEv=rows.reduce((a,r)=>a+g4Ev(r),0), dm=t=>t.split('-').reverse().slice(0,2).join('/');
+    const taxa=x=>x.ev&&x.s?'1 '+UM+' a cada '+trN(Math.round(x.s/x.ev)):'nenhum '+UM;
+    const ks=Object.keys(g).filter(k=>g[k].s||g[k].ev).sort((a,b)=>g[b].ev-g[a].ev||g[b].s-g[a].s), top=ks[0], nm=k=>G4_GRP[k]||k;
+    if(evs.length>1) h+='<div class="iwsel" role="group" aria-label="O que contar">'+evs.map(e=>'<button class="chip'+(e===g4Evt?' on':'')+'" data-act="g4e" data-e="'+esc(e)+'" aria-pressed="'+(e===g4Evt)+'">'+(e==='sign_up'?'Cadastros':esc(e.replace(/_/g,' ')))+'</button>').join('')+'</div>';
+    h+='<div class="gt-h"><h2>'+(totEv?esc(nm(top))+(g[top].ev===totEv?' trouxe todos os '+VS:g[top].ev*2>totEv?' trouxe a maioria dos '+VS:' foi quem mais trouxe '+VS):'Nenhum '+UM+' no período')+'</h2><p>O que aconteceu no site de '+dm(d.period.start)+' a '+dm(d.period.end)+', medido pelo Google Analytics</p></div>';
+    const kp=(l,v,e)=>'<div class="vcard ik"><span>'+l+'</span><b>'+v+'</b><em>'+e+'</em></div>';
+    h+='<div class="ikpis gt-k">'+kp('Visitas ao site',trN(totS),'em '+g4Win+' dias')+kp(cad?'Cadastros':'Eventos',trN(totEv),cad?'no teste grátis':esc(g4Evt))+kp('De cada 100 visitas',totS?(totEv/totS*100).toFixed(1).replace('.',','):'—',cad?'viraram cadastro':'geraram o evento')+'</div>';
+    const mx=Math.max(1,...ks.map(k=>g[k].ev));
+    h+='<section class="vcard g4s"><h3>De onde vieram os '+VS+'</h3>'+ks.map(k=>{ const x=g[k]; return '<div class="g4r"><span>'+esc(nm(k))+'</span><div class="g4b">'+(x.ev?'<i style="width:'+x.ev/mx*100+'%"></i>':'')+'</div><b>'+trN(x.ev)+'</b><small>'+q(x.s,'visita','visitas')+', '+taxa(x)+'</small></div>'; }).join('')+'</section>';
+    const Me=TR[g4Win], Go=GA[g4Win], col=(k,sp,pl)=>{ const x=g[k]||{s:0,ev:0}; return {x,sp:sp==null?null:+sp,pl:pl==null?null:+pl,dif:cad&&x.ev>=20&&pl!=null&&x.ev>pl*1.5}; };
+    const A=col('google_pago',Go&&Go.totals?Go.totals.spend:null,Go&&Go.totals?Go.totals.conversions:null), B=col('meta_pago',Me?Me.spend_total:null,Me&&Me.raws_total?Me.raws_total.leads:null);
+    const ln=(t,f,c)=>'<tr'+(c?' class="'+c+'"':'')+'><th scope="row">'+t+'</th><td>'+f(A)+'</td><td>'+f(B)+'</td></tr>';
+    h+='<div class="gt-2 gt-eq"><section class="vcard g4s"><h3>Google Ads e Meta Ads, lado a lado</h3><table class="g4v"><thead><tr><td></td><th scope="col">Google Ads</th><th scope="col">Meta Ads</th></tr></thead><tbody>'
+      +ln('Investido',c=>c.sp==null?'—':brl(c.sp))+ln('Visitas',c=>trN(c.x.s))+ln(cad?'Cadastros':'Eventos',c=>trN(c.x.ev))+ln('Custo por '+UM,c=>c.dif?'a conferir':c.sp&&c.x.ev?brl(c.sp/c.x.ev):'—','fo')+'</tbody></table>'
+      +'<p class="hint">Na conta de cada plataforma: Google '+(A.pl==null?'sem dado':q(A.pl,'cadastro','cadastros'))+', Meta '+(B.pl==null?'sem dado':q(B.pl,'lead','leads'))+'. É normal não bater com o GA4, porque cada um conta do seu jeito.'+(A.dif||B.dif?' O custo ficou como "a conferir" porque o GA4 contou bem mais '+VS+' do que a plataforma informou, então o valor investido pode estar incompleto.':'')+'</p></section>';
+    const cm={}; rows.filter(r=>/_pago/.test(r.grupo||'')||r.grupo==='outros_pagos').forEach(r=>{ const k=r.grupo+'|'+r.campaign, x=cm[k]||(cm[k]={n:r.campaign,g:r.grupo,s:0,ev:0}); x.s+=r.sessions||0; x.ev+=g4Ev(r); });
+    const cs=Object.values(cm).filter(x=>x.ev>0).sort((a,b)=>b.ev-a.ev||b.s-a.s), li=x=>'<li><span><b>'+esc(x.n)+'</b><small>'+esc(nm(x.g))+', '+q(x.s,'visita','visitas')+'</small></span><strong>'+trN(x.ev)+'</strong></li>';
+    h+='<section class="vcard g4s"><h3>Campanhas que trouxeram '+VS+'</h3>'+(cs.length?'':'<p class="empty">Nenhuma campanha paga trouxe '+UM+' no período.</p>')+'<ol class="g4l">'+cs.slice(0,5).map(li).join('')+'</ol>'+(cs.length>5?'<details><summary>Ver mais '+(cs.length-5)+'</summary><ol class="g4l">'+cs.slice(5).map(li).join('')+'</ol></details>':'')+'</section></div>';
+    h+='<p class="hint">Atualizado em '+trWhen(d.generated_at)+'. Parte dos cadastros pode aparecer em "Direto" ou "Outros", porque o site ainda não guarda a origem até o fim do formulário.</p>';
     return h;
   }
 
@@ -3034,7 +3023,7 @@ button.thumb{border:0;padding:0;cursor:zoom-in}
     const sy=$('#sync');
     if(lastRead){ const d=new Date(lastRead); sy.textContent='Planilha lida às '+pad(d.getHours())+':'+pad(d.getMinutes())+' · '+feed.length+' posts, '+stories.filter(x=>x.kind==='story').length+' stories'; }
     else sy.textContent=loaded?'Não consegui ler a planilha':'Lendo a planilha…';
-    $('#banner').innerHTML=stFmtErr?'<div class="banner err"><b>Stories não carregados.</b> '+esc(stFmtErr)+'</div>':loadErr?'<div class="banner err"><b>Planilha indisponível.</b> '+esc(ERR[loadErr.code]||('Erro ao ler: '+(loadErr.message||loadErr.code)))+(feed.length?' Mostrando a última leitura.':'')+'</div>':'';
+    $('#banner').innerHTML=window.belleSemBanco&&!window.belleRole&&!loaded?'<div class="banner err"><b>Sem conexão com o banco da Agenda.</b> Por isso os posts e as artes não aparecem. Confira a internet e recarregue a página.</div>':stFmtErr?'<div class="banner err"><b>Stories não carregados.</b> '+esc(stFmtErr)+'</div>':loadErr?'<div class="banner err"><b>Planilha indisponível.</b> '+esc(ERR[loadErr.code]||('Erro ao ler: '+(loadErr.message||loadErr.code)))+(feed.length?' Mostrando a última leitura.':'')+'</div>':'';
     $('#btn-refresh').innerHTML=ic.refresh;
     { const hr=new Date().getHours(); $('#hello').textContent=(hr<12?'Bom dia':hr<18?'Boa tarde':'Boa noite')+', '+(((window.BELLE_CONFIG&&BELLE_CONFIG.NOMES)||{})[String(window.belleEmail||'').toLowerCase()]||(window.BELLE_CONFIG&&BELLE_CONFIG.NOME)||'Carolina')+'.';
       const vn={painel:'Análise · Visão geral',hoje:'Planejador · Hoje',trafego:'Meu tráfego · Meta Ads',google:'Meu tráfego · Google Ads',ga4:'Meu tráfego · GA4 (Google x Meta)',cal:'Planejador · Calendário',feed:'Planejador · Prévia do feed',prog:'Planejador · Agendamentos',eventos:'Estratégia · Eventos',lembretes:'Estratégia · Lembretes de automação',config:'Configurações',gestao:'Eventos · Gestão de Estética',ideias:'Planejador · Ideias',metricas:'Análise · Plataformas',respostas:'Análise · Respostas do Instagram',posts:'Análise · Posts',trends:'Estratégia · Trending topics',insights:'Resultados · Relatório dos prints (até 10/11)'}; belleGestor.telas.forEach(t=>{ vn[t[0]]='Meu tráfego · '+t[1]; }); $('#crumb').textContent=(vn[view]||'')+(RO()?' · Somente visualização':'');

@@ -41,7 +41,8 @@
   function escolhidos(R){ var ids=R.lista.map(function(r){ return r.p.id; }), e=S.posts&&S.posts.filter(function(i){ return ids.indexOf(i)>=0; }); if(!S.posts) e=ids.slice(0,3); return R.lista.filter(function(r){ return e.indexOf(r.p.id)>=0; }); }
   function titulo(p){ var it=X.item(p); if(it&&it.tema) return it.tema;
     var t=String(p.legenda||'').split('\n')[0].replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\uFE0F]/gu,'').trim().replace(/\.$/,''); return t.length>80?t.slice(0,80).replace(/\s+\S*$/,'')+'…':t||'Post'; }
-  function capa(p){ return X.arte(p)||'<div class="gt-ph">'+esc(titulo(p))+'</div>'; }
+  /* Capa: cópia pequena que vem do Instagram (não depende do login), depois a arte da Agenda, depois o título. */
+  function capa(p){ return /^capas\/\d+\.jpg$/.test(p.capa||'')?'<div class="gt-ph">'+esc(titulo(p))+'</div><img class="cp" src="instagram/'+p.capa+'" alt="" onerror="this.remove()">':X.arte(p)||'<div class="gt-ph">'+esc(titulo(p))+'</div>'; }
 
   /* Sugestões por anúncio que já vêm calculadas no arquivo da Meta. */
   function decisoes(){
@@ -59,12 +60,14 @@
   T['gt-hoje']=function(){
     var m=meta(30), s=meta(7), on=ativas(), R=ranking(), E=escolhidos(R), D=decisoes(), q=proxima(), L=limites();
     if(!m) return cab('Hoje','O resumo do seu tráfego')+'<div class="note">Ainda não há dados da Meta para mostrar.</div>';
-    var h=cab(on.length?pl(on.length,'campanha no ar','campanhas no ar'):'Nenhuma campanha no ar',on.length?'Na Meta, neste momento':'Todas as campanhas da Meta estão pausadas');
-    h+='<div class="gt-chat"><div class="gt-b">Nos últimos 30 dias a Meta gastou <b>'+brl(m.gasto)+'</b> e trouxe <b>'+pl(m.leads,'lead','leads')+'</b>'+(m.cpl?', a '+brl(m.cpl)+' cada. O alvo é '+brl(L.alvo):'')+'.</div>'
-      +(E.length?'<div class="gt-b"><p>Separei '+pl(E.length,'post','posts')+' que o seu público mais guardou ou enviou, para virar anúncio.</p><button class="btn" data-act="tab" data-v="gt-posts">Ver os posts</button></div>':'')
-      +(D.L.length?'<div class="gt-b"><p>Tenho '+pl(D.L.length,'sugestão','sugestões')+' para você avaliar.</p><button class="btn" data-act="tab" data-v="gt-decisoes">Ver as decisões</button></div>':'')+'</div>';
-    h+='<div class="ikpis gt-k">'+kpi('Gasto em 7 dias',s?brl(s.gasto):'—','na Meta')+kpi('Leads em 7 dias',s?num(s.leads):'—',s&&s.cpl?brl(s.cpl)+' cada':'na Meta')+kpi('Próxima leitura',DIAS[q.getDay()],'às 10h')+'</div>';
-    return h+parcial()+'<p class="hint">Meta atualizada em '+X.trWhen(m.d.generated_at)+'. Aqui você acompanha e escolhe. Publicar pela Agenda ainda não está ligado.</p>'; };
+    var h='<div class="vcard gt-st"><h2><i class="gt-dot '+(on.length?'gt-g':'gt-y')+'"></i>'+(on.length?pl(on.length,'campanha no ar','campanhas no ar'):'Nenhuma campanha no ar')+'</h2><p>Nos últimos 30 dias a Meta gastou <b>'+brl(m.gasto)+'</b> e trouxe <b>'+pl(m.leads,'lead','leads')+'</b>'+(m.cpl?', a '+brl(m.cpl)+' cada. O alvo é '+brl(L.alvo):'')+'.</p></div>';
+    h+='<div class="ikpis gt-k">'+kpi('Gasto em 7 dias',s?brl(s.gasto):'—','na Meta')+kpi('Leads em 7 dias',s?num(s.leads):'—',s&&s.cpl?brl(s.cpl)+' cada':'na Meta')+kpi('Próxima leitura',DIAS[q.getDay()],'às 10h')+'</div>'+parcial();
+    h+='<div class="gt-2 gt-eq"><section class="vcard gt-cd"><h3>Posts para virar anúncio</h3>'
+      +(E.length?'<p>Os que o seu público mais guardou ou enviou.</p><div class="gt-mini">'+E.slice(0,3).map(function(r){ return '<figure><div class="gt-c">'+capa(r.p)+'</div><figcaption><b>'+vezes(r.x)+'</b> a média de '+r.tipo+'</figcaption></figure>'; }).join('')+'</div>':X.MT===undefined?'<p>Carregando os posts do Instagram…</p>':'<p>Nenhum post escolhido ainda.</p>')
+      +'<button class="btn" data-act="tab" data-v="gt-posts">Ver os posts</button></section><section class="vcard gt-cd"><h3>Decisões para avaliar</h3>'
+      +(D.L.length?'<p>'+(D.on?'Com os números dos últimos 7 dias.':'Para quando você religar as campanhas.')+'</p><ol class="gt-ol">'+D.L.slice(0,3).map(function(x){ return '<li><b>'+esc(frase(x,D.on))+'</b><small>'+brl(x.gasto)+' gastos, '+(x.leads?pl(x.leads,'lead','leads'):'sem lead')+'</small></li>'; }).join('')+'</ol>':'<p>Nenhum anúncio pede mudança agora.</p>')
+      +'<button class="btn" data-act="tab" data-v="gt-decisoes">'+(D.L.length>3?'Ver as '+D.L.length+' decisões':'Ver as decisões')+'</button></section></div>';
+    return h+'<p class="hint" style="margin-top:18px">Meta atualizada em '+X.trWhen(m.d.generated_at)+'. Aqui você acompanha e escolhe. Publicar pela Agenda ainda não está ligado.</p>'; };
 
   T['gt-posts']=function(){
     var h=cab('Os posts que viram anúncio','O que o seu público já guardou ou enviou, em vez de criativo do zero');

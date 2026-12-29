@@ -9,9 +9,11 @@ Arquivos gerados (lidos pela aba Métricas do app):
   instagram/stories.json    histórico de stories (a Meta só mostra os números de um story por 24h,
                             então cada rodada guarda o último número visto de cada story)
   instagram/seguidores.json seguidores ao fim de cada dia, para acompanhar a evolução
+  instagram/capas/<id>.jpg  capa pequena de cada post já publicado, para o Gestor (precisa do Pillow)
 
 Só usa a biblioteca padrão do Python.
 """
+import io
 import json
 import os
 import sys
@@ -187,10 +189,35 @@ def stories(ig, agora):
     return lista, len(vivos)
 
 
+def capa(p):
+    """Guarda uma cópia pequena da capa do post. Só baixa uma vez. Sem capa, o app mostra o título."""
+    nome = 'capas/%s.jpg' % p['id']
+    destino = os.path.join(OUT, nome)
+    if os.path.exists(destino):
+        return nome
+    filhos = (p.get('children') or {}).get('data') or [{}]
+    url = p.get('thumbnail_url') or (p.get('media_url') if p.get('media_type') != 'VIDEO' else None) \
+        or filhos[0].get('thumbnail_url') or (filhos[0].get('media_url') if filhos[0].get('media_type') == 'IMAGE' else None)
+    if not url:
+        return None
+    try:
+        from PIL import Image
+        with urllib.request.urlopen(url, timeout=40) as r:
+            im = Image.open(io.BytesIO(r.read())).convert('RGB')
+        im.thumbnail((640, 800))
+        os.makedirs(os.path.dirname(destino), exist_ok=True)
+        im.save(destino, 'JPEG', quality=78, optimize=True)
+        return nome
+    except Exception as e:
+        avisos.append('capa do post %s: %s' % (p['id'], type(e).__name__))
+        return None
+
+
 def posts(ig, desde):
     out, url_after = [], None
     while True:
-        kw = {'fields': 'id,caption,media_type,media_product_type,timestamp,permalink,like_count,comments_count',
+        kw = {'fields': 'id,caption,media_type,media_product_type,timestamp,permalink,like_count,comments_count,'
+                        'media_url,thumbnail_url,children{media_type,media_url,thumbnail_url}',
               'limit': 50}
         if url_after:
             kw['after'] = url_after
@@ -213,6 +240,7 @@ def posts(ig, desde):
                 'curtidas': p.get('like_count'), 'comentarios': p.get('comments_count'),
                 'alcance': m.get('reach'), 'visualizacoes': m.get('views'), 'salvamentos': m.get('saved'),
                 'compartilhamentos': m.get('shares'), 'interacoes': m.get('total_interactions'),
+                'capa': capa(p),
             })
         url_after = r.get('paging', {}).get('cursors', {}).get('after') if r.get('paging', {}).get('next') else None
         if not url_after or not pagina:

@@ -159,6 +159,8 @@
   }
   async function start(errCb){
     if(started) return; started=true;
+    /* Se o banco não responder em 12 s, avisa em vez de ficar em "Lendo a planilha…". */
+    setTimeout(function(){ if(!window.belleRole&&!(overlay&&overlay.style.display!=='none')){ window.belleSemBanco=true; if(window.belleApp) belleApp.rerender(); } },12000);
     try{
       await ensureSession(); var remote=await readAll();
       if(!Object.keys(remote).length){

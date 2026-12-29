@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T13:05:02-03:00",
+  "generated_at": "2026-12-29T19:05:03-03:00",
   "window_days": 4,
   "ad_account_id": "act_202455107872931",
   "currency": "BRL",
@@ -9,19 +9,19 @@
   "primary_kpi": "cpl",
   "kpis_summary": {
     "cpl": {
-      "value": 18.565,
+      "value": 9.1612,
       "target": 30.0,
-      "delta_pct": -38.1,
+      "delta_pct": -69.5,
       "status": "green"
     }
   },
-  "spend_total": 37.13,
+  "spend_total": 73.29,
   "raws_total": {
-    "spend": 37.129999999999995,
-    "impressions": 2511,
-    "clicks": 23,
-    "reach": 2049,
-    "leads": 2.0,
+    "spend": 73.28999999999999,
+    "impressions": 5693,
+    "clicks": 53,
+    "reach": 4541,
+    "leads": 8.0,
     "purchases": 0.0,
     "purchase_value": 0.0,
     "messages": 0.0,
@@ -33,11 +33,11 @@
       "name": "[03/02][LEADS - LP AUTOMAÇÃO]",
       "objective": "OUTCOME_LEADS",
       "raws": {
-        "spend": 37.129999999999995,
-        "impressions": 2511,
-        "clicks": 23,
-        "reach": 2049,
-        "leads": 2.0,
+        "spend": 73.28999999999999,
+        "impressions": 5693,
+        "clicks": 53,
+        "reach": 4541,
+        "leads": 8.0,
         "purchases": 0.0,
         "purchase_value": 0.0,
         "messages": 0.0,
@@ -48,11 +48,11 @@
           "adset_id": "120252935551270409",
           "name": "[04][ADV]",
           "raws": {
-            "spend": 37.129999999999995,
-            "impressions": 2511,
-            "clicks": 23,
-            "reach": 2049,
-            "leads": 2.0,
+            "spend": 73.28999999999999,
+            "impressions": 5693,
+            "clicks": 53,
+            "reach": 4541,
+            "leads": 8.0,
             "purchases": 0.0,
             "purchase_value": 0.0,
             "messages": 0.0,
@@ -84,35 +84,35 @@
               "ad_id": "120254164489420409",
               "ad_name": "[28/12][VIDEO][WHATSAPP NO AUTOMATICO CORRIGIDO]",
               "raws": {
-                "spend": 35.47,
-                "impressions": 2465,
-                "clicks": 20,
-                "reach": 2011,
-                "leads": 2.0,
+                "spend": 71.63,
+                "impressions": 5647,
+                "clicks": 50,
+                "reach": 4503,
+                "leads": 8.0,
                 "purchases": 0.0,
                 "purchase_value": 0.0,
                 "messages": 0.0,
                 "installs": 0.0
               },
-              "spend": 35.47,
+              "spend": 71.63,
               "metrics": {
-                "cpl": 17.735
+                "cpl": 8.95375
               },
-              "decide": "KEEP-amostra",
-              "decide_reason": "spend R$35.47 < min R$36.00"
+              "decide": "SCALE",
+              "decide_reason": "cpl 8.95 ≤ 24.00 (70% abaixo da meta)"
             }
           ],
-          "spend": 37.129999999999995,
+          "spend": 73.28999999999999,
           "metrics": {
-            "cpl": 18.564999999999998
+            "cpl": 9.161249999999999
           }
         }
       ],
-      "spend": 37.129999999999995,
+      "spend": 73.28999999999999,
       "metrics": {
-        "cpl": 18.564999999999998
+        "cpl": 9.161249999999999
       },
-      "decide": "KEEP-amostra",
+      "decide": "SCALE",
       "effective_status": "ACTIVE",
       "daily_budget": null,
       "lifetime_budget": null,

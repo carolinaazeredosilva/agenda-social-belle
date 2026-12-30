@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-29T19:20:08-03:00",
+  "generated_at": "2026-12-30T08:20:09-03:00",
   "customer_id": "5616239123",
   "currency": "BRL",
   "period": {
-    "start": "2026-12-22",
-    "end": "2026-12-28",
+    "start": "2026-12-23",
+    "end": "2026-12-29",
     "days": 7
   },
   "kpi_acoes": [
@@ -22,16 +22,16 @@
       "budget_daily": 100.0,
       "budget_resource": "customers/5616239123/campaignBudgets/14650649218",
       "budget_shared": false,
-      "impressions": 3898,
-      "clicks": 121,
-      "spend": 560.79,
-      "conversions": 8.0,
+      "impressions": 3154,
+      "clicks": 98,
+      "spend": 503.49,
+      "conversions": 5.0,
       "conversion_value": 0.0,
-      "conversions_todas": 8.0,
+      "conversions_todas": 5.0,
       "conversion_value_todas": 0.0,
-      "cpa": 70.1,
+      "cpa": 100.7,
       "decide": "KEEP",
-      "decide_reason": "CPA 70.10 entre os limiares"
+      "decide_reason": "CPA 100.70 entre os limiares"
     },
     {
       "id": "21708075117",
@@ -41,16 +41,16 @@
       "budget_daily": 25.0,
       "budget_resource": "customers/5616239123/campaignBudgets/13936392922",
       "budget_shared": false,
-      "impressions": 1284,
-      "clicks": 259,
-      "spend": 312.83,
-      "conversions": 0.0,
+      "impressions": 1077,
+      "clicks": 278,
+      "spend": 242.37,
+      "conversions": 1.0,
       "conversion_value": 0.0,
-      "conversions_todas": 0.0,
+      "conversions_todas": 1.0,
       "conversion_value_todas": 0.0,
-      "cpa": null,
-      "decide": "KILL",
-      "decide_reason": "312.83 gastos sem conversão (kill_at 300)"
+      "cpa": 242.37,
+      "decide": "KEEP",
+      "decide_reason": "CPA 242.37 entre os limiares"
     },
     {
       "id": "24542195906",
@@ -60,16 +60,16 @@
       "budget_daily": 20.0,
       "budget_resource": "customers/5616239123/campaignBudgets/16106568870",
       "budget_shared": false,
-      "impressions": 351,
-      "clicks": 20,
-      "spend": 86.16,
-      "conversions": 0.0,
+      "impressions": 261,
+      "clicks": 17,
+      "spend": 103.66,
+      "conversions": 1.0,
       "conversion_value": 0.0,
-      "conversions_todas": 0.0,
+      "conversions_todas": 1.0,
       "conversion_value_todas": 0.0,
-      "cpa": null,
+      "cpa": 103.66,
       "decide": "KEEP",
-      "decide_reason": "gasto 86.16 abaixo do mínimo para julgar (150)"
+      "decide_reason": "gasto 103.66 abaixo do mínimo para julgar (150)"
     },
     {
       "id": "84871980",
@@ -889,14 +889,14 @@
     }
   ],
   "totals": {
-    "spend": 959.78,
-    "impressions": 5533,
-    "clicks": 400,
-    "conversions": 8.0
+    "spend": 849.52,
+    "impressions": 4492,
+    "clicks": 393,
+    "conversions": 7.0
   },
   "kpi": {
     "nome": "cpa",
-    "valor": 119.97,
+    "valor": 121.36,
     "scale_at": 60,
     "kill_at": 300,
     "gasto_minimo_para_julgar": 150

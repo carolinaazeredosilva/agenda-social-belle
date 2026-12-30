@@ -1,16 +1,18 @@
 {
-  "generated_at": "2026-12-29T19:20:05-03:00",
+  "generated_at": "2026-12-30T08:20:06-03:00",
   "customer_id": "5616239123",
   "currency": "BRL",
   "period": {
-    "start": "2026-12-25",
-    "end": "2026-12-28",
+    "start": "2026-12-26",
+    "end": "2026-12-29",
     "days": 4
   },
   "kpi_acoes": [
     "[LEAD] Cadastro no trial - Belle Software"
   ],
-  "kpi_acoes_encontradas": [],
+  "kpi_acoes_encontradas": [
+    "[LEAD] Cadastro no trial - Belle Software"
+  ],
   "campaigns": [
     {
       "id": "22652857170",
@@ -20,35 +22,16 @@
       "budget_daily": 100.0,
       "budget_resource": "customers/5616239123/campaignBudgets/14650649218",
       "budget_shared": false,
-      "impressions": 701,
-      "clicks": 21,
-      "spend": 151.6,
-      "conversions": 0.0,
+      "impressions": 228,
+      "clicks": 11,
+      "spend": 110.67,
+      "conversions": 1.0,
       "conversion_value": 0.0,
-      "conversions_todas": 0.0,
+      "conversions_todas": 1.0,
       "conversion_value_todas": 0.0,
-      "cpa": null,
+      "cpa": 110.67,
       "decide": "KEEP",
-      "decide_reason": "sem conversões ainda, gasto 151.60 abaixo do kill_at 300"
-    },
-    {
-      "id": "21708075117",
-      "name": "[SEARCH][TRAFEGO] Branding Belle",
-      "status": "ENABLED",
-      "channel": "SEARCH",
-      "budget_daily": 25.0,
-      "budget_resource": "customers/5616239123/campaignBudgets/13936392922",
-      "budget_shared": false,
-      "impressions": 346,
-      "clicks": 49,
-      "spend": 48.99,
-      "conversions": 0.0,
-      "conversion_value": 0.0,
-      "conversions_todas": 0.0,
-      "conversion_value_todas": 0.0,
-      "cpa": null,
-      "decide": "KEEP",
-      "decide_reason": "gasto 48.99 abaixo do mínimo para julgar (150)"
+      "decide_reason": "gasto 110.67 abaixo do mínimo para julgar (150)"
     },
     {
       "id": "24542195906",
@@ -58,16 +41,35 @@
       "budget_daily": 20.0,
       "budget_resource": "customers/5616239123/campaignBudgets/16106568870",
       "budget_shared": false,
-      "impressions": 18,
-      "clicks": 3,
-      "spend": 23.52,
-      "conversions": 0.0,
+      "impressions": 14,
+      "clicks": 2,
+      "spend": 34.84,
+      "conversions": 1.0,
       "conversion_value": 0.0,
-      "conversions_todas": 0.0,
+      "conversions_todas": 1.0,
       "conversion_value_todas": 0.0,
-      "cpa": null,
+      "cpa": 34.84,
       "decide": "KEEP",
-      "decide_reason": "gasto 23.52 abaixo do mínimo para julgar (150)"
+      "decide_reason": "gasto 34.84 abaixo do mínimo para julgar (150)"
+    },
+    {
+      "id": "21708075117",
+      "name": "[SEARCH][TRAFEGO] Branding Belle",
+      "status": "ENABLED",
+      "channel": "SEARCH",
+      "budget_daily": 25.0,
+      "budget_resource": "customers/5616239123/campaignBudgets/13936392922",
+      "budget_shared": false,
+      "impressions": 199,
+      "clicks": 111,
+      "spend": 21.03,
+      "conversions": 1.0,
+      "conversion_value": 0.0,
+      "conversions_todas": 1.0,
+      "conversion_value_todas": 0.0,
+      "cpa": 21.03,
+      "decide": "KEEP",
+      "decide_reason": "gasto 21.03 abaixo do mínimo para julgar (150)"
     },
     {
       "id": "84871980",
@@ -887,14 +889,14 @@
     }
   ],
   "totals": {
-    "spend": 224.11,
-    "impressions": 1065,
-    "clicks": 73,
-    "conversions": 0.0
+    "spend": 166.54,
+    "impressions": 441,
+    "clicks": 124,
+    "conversions": 3.0
   },
   "kpi": {
     "nome": "cpa",
-    "valor": null,
+    "valor": 55.51,
     "scale_at": 60,
     "kill_at": 300,
     "gasto_minimo_para_julgar": 150

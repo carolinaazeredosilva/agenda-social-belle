@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T13:05:03-03:00",
+  "generated_at": "2026-12-30T19:05:03-03:00",
   "window_days": 4,
   "ad_account_id": "act_202455107872931",
   "currency": "BRL",
@@ -9,19 +9,19 @@
   "primary_kpi": "cpl",
   "kpis_summary": {
     "cpl": {
-      "value": 7.8644,
+      "value": 7.4595,
       "target": 30.0,
-      "delta_pct": -73.8,
+      "delta_pct": -75.1,
       "status": "green"
     }
   },
-  "spend_total": 141.56,
+  "spend_total": 164.11,
   "raws_total": {
-    "spend": 141.56,
-    "impressions": 12062,
-    "clicks": 112,
-    "reach": 8519,
-    "leads": 18.0,
+    "spend": 164.10999999999999,
+    "impressions": 14455,
+    "clicks": 129,
+    "reach": 9886,
+    "leads": 22.0,
     "purchases": 0.0,
     "purchase_value": 0.0,
     "messages": 2.0,
@@ -33,11 +33,11 @@
       "name": "[03/02][LEADS - LP AUTOMAÇÃO]",
       "objective": "OUTCOME_LEADS",
       "raws": {
-        "spend": 141.56,
-        "impressions": 12062,
-        "clicks": 112,
-        "reach": 8519,
-        "leads": 18.0,
+        "spend": 164.10999999999999,
+        "impressions": 14455,
+        "clicks": 129,
+        "reach": 9886,
+        "leads": 22.0,
         "purchases": 0.0,
         "purchase_value": 0.0,
         "messages": 2.0,
@@ -48,11 +48,11 @@
           "adset_id": "120252935551270409",
           "name": "[04][ADV]",
           "raws": {
-            "spend": 141.56,
-            "impressions": 12062,
-            "clicks": 112,
-            "reach": 8519,
-            "leads": 18.0,
+            "spend": 164.10999999999999,
+            "impressions": 14455,
+            "clicks": 129,
+            "reach": 9886,
+            "leads": 22.0,
             "purchases": 0.0,
             "purchase_value": 0.0,
             "messages": 2.0,
@@ -84,33 +84,33 @@
               "ad_id": "120254164489420409",
               "ad_name": "[28/12][VIDEO][WHATSAPP NO AUTOMATICO CORRIGIDO]",
               "raws": {
-                "spend": 139.9,
-                "impressions": 12016,
-                "clicks": 109,
-                "reach": 8481,
-                "leads": 18.0,
+                "spend": 162.45,
+                "impressions": 14409,
+                "clicks": 126,
+                "reach": 9848,
+                "leads": 22.0,
                 "purchases": 0.0,
                 "purchase_value": 0.0,
                 "messages": 2.0,
                 "installs": 0.0
               },
-              "spend": 139.9,
+              "spend": 162.45,
               "metrics": {
-                "cpl": 7.772222222222222
+                "cpl": 7.384090909090909
               },
               "decide": "SCALE",
-              "decide_reason": "cpl 7.77 ≤ 24.00 (74% abaixo da meta)"
+              "decide_reason": "cpl 7.38 ≤ 24.00 (75% abaixo da meta)"
             }
           ],
-          "spend": 141.56,
+          "spend": 164.10999999999999,
           "metrics": {
-            "cpl": 7.864444444444445
+            "cpl": 7.459545454545454
           }
         }
       ],
-      "spend": 141.56,
+      "spend": 164.10999999999999,
       "metrics": {
-        "cpl": 7.864444444444445
+        "cpl": 7.459545454545454
       },
       "decide": "SCALE",
       "effective_status": "ACTIVE",

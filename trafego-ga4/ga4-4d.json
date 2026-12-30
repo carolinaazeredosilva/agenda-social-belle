@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T08:20:25-03:00",
+  "generated_at": "2026-12-30T13:20:23-03:00",
   "property_id": "322913055",
   "period": {
     "start": "2026-12-26",
@@ -24,7 +24,7 @@
       "campaign": "(organic)",
       "grupo": "busca_organica",
       "sessions": 512,
-      "engaged_sessions": 169,
+      "engaged_sessions": 171,
       "users": 338,
       "new_users": 139,
       "key_events": 1,
@@ -38,7 +38,7 @@
       "campaign": "(direct)",
       "grupo": "direto",
       "sessions": 442,
-      "engaged_sessions": 130,
+      "engaged_sessions": 131,
       "users": 316,
       "new_users": 165,
       "key_events": 0,
@@ -139,9 +139,9 @@
       "medium": "cpc",
       "campaign": "(not set)",
       "grupo": "google_pago",
-      "sessions": 21,
+      "sessions": 22,
       "engaged_sessions": 9,
-      "users": 11,
+      "users": 12,
       "new_users": 0,
       "key_events": 0,
       "eventos": {}
@@ -164,25 +164,13 @@
       "campaign": "(ai-assistant)",
       "grupo": "outros",
       "sessions": 19,
-      "engaged_sessions": 8,
+      "engaged_sessions": 10,
       "users": 14,
       "new_users": 13,
       "key_events": 1,
       "eventos": {
         "sign_up": 1
       }
-    },
-    {
-      "source": "(not set)",
-      "medium": "(not set)",
-      "campaign": "(not set)",
-      "grupo": "outros",
-      "sessions": 15,
-      "engaged_sessions": 0,
-      "users": 13,
-      "new_users": 0,
-      "key_events": 0,
-      "eventos": {}
     },
     {
       "source": "google",
@@ -319,6 +307,18 @@
       "eventos": {}
     },
     {
+      "source": "(not set)",
+      "medium": "(not set)",
+      "campaign": "(not set)",
+      "grupo": "outros",
+      "sessions": 2,
+      "engaged_sessions": 0,
+      "users": 2,
+      "new_users": 0,
+      "key_events": 0,
+      "eventos": {}
+    },
+    {
       "source": "cr.m365copilotapp.svc.cloud.microsoft",
       "medium": "referral",
       "campaign": "(referral)",
@@ -411,18 +411,6 @@
       "engaged_sessions": 0,
       "users": 1,
       "new_users": 1,
-      "key_events": 0,
-      "eventos": {}
-    },
-    {
-      "source": "google",
-      "medium": "cpc",
-      "campaign": "",
-      "grupo": "google_pago",
-      "sessions": 1,
-      "engaged_sessions": 0,
-      "users": 1,
-      "new_users": 0,
       "key_events": 0,
       "eventos": {}
     },

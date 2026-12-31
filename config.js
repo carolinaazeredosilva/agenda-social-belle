@@ -6,6 +6,8 @@
 const JANEIRO_2027='1fDMTBjZkeIehBU6OYtxUYHcBn9XzGW3CAUpHfeBMoX0';
 const DEZEMBRO_2026='1RFwjDGnIlmnaEQgu3hLn1FmTnQ50RIFIH0mNErorILM';
 const NOVEMBRO_2026='1iEN3AKjzzQcGcVVFjm1qB5kxCizmHHLOxRk-wo2tCz4';
+/* Gestão de Estética (@gestaodeestetica): planilhas só dele, da mais nova para a mais antiga. Também "Qualquer pessoa com o link: Leitor". */
+const GESTAO_MESES=['1vEJ2d1_5LC_bjkdDXpkCE3f1ihIx4paBm91KBz7ZqOg' /* Janeiro 2027 */];
 const MESES=[JANEIRO_2027,DEZEMBRO_2026,NOVEMBRO_2026].filter(Boolean);
 window.BELLE_CONFIG={
   SUPABASE_URL:'https://bthjozkfxppgvkzwfabh.supabase.co',
@@ -21,6 +23,14 @@ window.BELLE_CONFIG={
   PLANILHAS:MESES,
   /* Nomes das abas da planilha. Se renomear uma aba, mude aqui. */
   ABA_FEED:'Calendário',
-  ABA_STORIES:'Stories'
+  ABA_STORIES:'Stories',
+  /* Perfil aberto. PREFIXO vai na frente do id de cada item: é por ele que o app e o servidor (perfilDe em
+     supabase/functions/_shared/meta.ts) sabem de qual Instagram é a peça. Não mude depois de usar. */
+  PERFIL:'belle', PREFIXO:'', MARCA:'Belle Software', CONTA:'@bellesoftware', PASTA:'Instagram'
 };
+/* ?perfil=gestao abre o Gestão no lugar do Belle: outra planilha, outra pasta de artes, outro Instagram. */
+if(new URLSearchParams(location.search).get('perfil')==='gestao') Object.assign(window.BELLE_CONFIG,{
+  PERFIL:'gestao', PREFIXO:'g', MARCA:'Gestão de Estética', CONTA:'@gestaodeestetica', PASTA:'Instagram Gestão de Estética',
+  PLANILHA:GESTAO_MESES[0], PLANILHAS:GESTAO_MESES, WHATSAPP:''
+});
 })();

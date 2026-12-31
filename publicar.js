@@ -10,6 +10,22 @@
   var YT_URL=((window.BELLE_CONFIG&&BELLE_CONFIG.SUPABASE_URL)||'')+'/functions/v1/yt-conectar';
   var REDE={instagram:'Instagram',facebook:'Facebook',youtube:'YouTube Shorts'};
   var TIPO={foto:'Post de imagem',carrossel:'Carrossel',reels:'Reels',story:'Story'};
+  /* Perfil aberto. O id do item diz de quem é a peça (gf_... e gs_... são do Gestão): cada perfil só vê e só agenda o que é dele.
+     O servidor faz a mesma conta (perfilDe em supabase/functions/_shared/meta.ts) para escolher o Instagram. */
+  var CF=window.BELLE_CONFIG||{}, GE=CF.PERFIL==='gestao', CONTA=CF.CONTA||'@bellesoftware';
+  function meu(id){ return /^g[fs]_/.test(id||'')===GE; }
+  function meuNoAr(L){ return L.filter(function(m){ return (m.id.indexOf('gestao:')===0)===GE; }).map(function(m){ return Object.assign({},m,{id:m.id.replace(/^gestao:/,'')}); }); }
+  /* Gestão: o botão só abre depois que o servidor confirma que publica no Instagram dele. Servidor antigo não responde e fica travado. */
+  var conta={ok:!GE};
+  function contaAviso(){
+    if(conta.ok) return '';
+    if(conta.erro) return '<p class="hint">Agendamento travado: '+esc(conta.erro)+'</p><div class="row"><button class="btn" data-pub="conta">Conferir de novo</button></div>';
+    if(!conta.lendo){ conta.lendo=true;
+      fetch(FN_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:'{"acao":"perfis"}'}).then(function(r){ return r.json(); })
+        .then(function(j){ if(j.perfis&&j.perfis.gestao===true) conta={ok:true}; else conta={erro:j.perfis?'a chave da Meta não alcança o '+CONTA+'.':'o servidor ainda não está pronto para o '+CONTA+'.'}; })
+        .catch(function(){ conta={erro:'não consegui falar com o servidor.'}; }).then(redraw); }
+    return '<p class="hint">Conferindo o acesso ao '+esc(CONTA)+'…</p>';
+  }
   function A(){ return window.belleApp; }
   function sb(){ return window.belleSb&&window.belleSb.client(); }
   function dona(){ return window.belleRole==='dona'; }
@@ -26,7 +42,7 @@
       var desde=new Date(Date.now()-40*864e5).toISOString();
       var r=await sb().from('ig_agendamentos').select('*').or('quando.gte."'+desde+'",status.in.(pendente,processando,erro)').order('quando').order('ordem').limit(1000);
       if(r.error) throw r.error;
-      S.rows=r.data||[]; S.erro=null; marcarPublicados();
+      S.rows=(r.data||[]).filter(function(x){ return meu(x.item_id); }); S.erro=null; marcarPublicados();
     }catch(e){
       S.erro=/relation|does not exist|schema cache/i.test(e.message||'')?'falta criar a tabela':(e.message||String(e));
       if(!S.rows) S.rows=[];
@@ -58,6 +74,7 @@
   }
   var YT_HORA='19:00'; /* horário do Short pedido pela Kaká */
   function ytCampos(it,sozinho){
+    if(GE) return ''; /* o canal ligado é o do Belle */
     if(!S.yt){ ytStatus(); return '<p class="hint">Conferindo o YouTube…</p>'; }
     if(S.yt.carregando) return '<p class="hint">Conferindo o YouTube…</p>';
     if(S.yt.erro) return '<p class="hint">Não consegui conferir o YouTube: '+esc(S.yt.erro)+'</p>';
@@ -140,16 +157,19 @@
   /* Único caminho para gravar agendamentos. Lê a tabela na hora (pode ter mudado em outra aba), barra item repetido
      e pergunta quando o conteúdo é igual a outro. A trava final é o índice único do banco. Devolve false se não gravou. */
   async function inserir(rows){
+    if(!rows.every(function(r){ return meu(r.item_id)&&!(GE&&r.rede==='youtube'); })) throw new Error('esta peça é de outro perfil');
+    if(!conta.ok) throw new Error('o acesso ao '+CONTA+' ainda não foi confirmado');
+    if(GE&&!confirm('Vai sair no '+CONTA+' (Gestão de Estética). Se já programou no Business Suite, sai duas vezes. Agendar?')) return false;
     var ids=rows.map(function(r){ return r.item_id; }).filter(function(x,i,a){ return a.indexOf(x)===i; });
     var desde=new Date(Date.now()-35*864e5).toISOString(), campos='item_id,rede,status,quando,publicado_em,legenda,midias';
     var q=await Promise.all([
       sb().from('ig_agendamentos').select(campos).in('item_id',ids).neq('status','cancelado'),
       sb().from('ig_agendamentos').select(campos).neq('status','cancelado').gte('quando',desde).order('quando',{ascending:false}).limit(1000),
-      sb().from('ig_meta_midias').select('rede,tipo,legenda,quando,sig').gte('quando',desde).order('quando',{ascending:false}).limit(500)]);
+      sb().from('ig_meta_midias').select('id,rede,tipo,legenda,quando,sig').gte('quando',desde).order('quando',{ascending:false}).limit(500)]);
     q.forEach(function(r){ if(r.error) throw r.error; });
     var ja=q[0].data.filter(function(o){ return rows.some(function(r){ return r.item_id===o.item_id&&r.rede===o.rede; }); });
     if(ja.length){ alert('Nada foi agendado, porque isto já está na Agenda:\n\n'+linhasTxt(ja.map(function(o){ return nomeItem(o.item_id)+' · '+REDE[o.rede]+' · '+quandoTxt(o.publicado_em||o.quando); }))+'\n\nPara mudar, cancele o agendamento atual primeiro.'); return false; }
-    var av=acharRepetidos(rows,q[1].data,q[2].data);
+    var av=acharRepetidos(rows,q[1].data.filter(function(o){ return meu(o.item_id); }),meuNoAr(q[2].data));
     if(av.length&&!confirm('Este conteúdo parece repetido:\n\n'+linhasTxt(av)+'\n\nAgendar mesmo assim?')) return false;
     rows.forEach(function(r){ r.repetir=!!r.repetido; delete r.repetido; });
     var r=await sb().from('ig_agendamentos').insert(rows);
@@ -249,7 +269,7 @@
       h+='<div class="row">'+(pend?'<button class="btn" data-pub="now" data-id="'+esc(it.id)+'">Publicar agora</button><button class="btn danger" data-pub="cancel" data-id="'+esc(it.id)+'">Cancelar agendamento</button>':'')
         +'<button class="btn" data-pub="reload">Atualizar</button></div>';
       var pl=plano(it);
-      if(pl.tipo==='reels'&&!L.some(function(r){ return r.rede==='youtube'; })){
+      if(!GE&&pl.tipo==='reels'&&!L.some(function(r){ return r.rede==='youtube'; })){
         var yc=ytCampos(it,true);
         h+='<h4 style="margin-top:14px">YouTube Shorts</h4>'+yc;
         if(/pub-yt-tit/.test(yc)) h+='<div class="row" style="margin-top:10px"><button class="btn primary" data-pub="ytgo" data-id="'+esc(it.id)+'"'+(S.busy[it.id]?' disabled':'')+'>'+(S.busy[it.id]?esc(S.busy[it.id]):'Agendar no YouTube')+'</button></div>';
@@ -259,6 +279,8 @@
     }
     var p=plano(it);
     if(p.nao) return h+'<p class="txt sm">'+esc(p.nao)+'</p>';
+    if(!conta.ok) return h+contaAviso();
+    if(GE) h+='<p class="txt sm">Sai no <b>'+esc(CONTA)+'</b></p>';
     var m=a.M(it.id), rd=redesPadrao(it), jaMeta=p.tipo==='reels'&&/^(Agendado|Publicado)$/.test(a.statusOf(it));
     if(jaMeta) rd={instagram:false,facebook:false}; /* já agendado por fora: não duplicar na Meta */
     var hora=m.hora||a.suggestHora(it)||'19:00';
@@ -342,7 +364,7 @@
     S.busy[it.id]='Preparando as artes…'; redraw();
     try{
       await window.belleSb.ensureSession();
-      var rows=[], grupo=itens.length>1||it.kind==='story'?'seq:'+dia+':'+(it.seq||it.id):null;
+      var rows=[], grupo=itens.length>1||it.kind==='story'?(GE?'gestao:':'')+'seq:'+dia+':'+(it.seq||it.id):null;
       for(var i=0;i<itens.length;i++){
         var x=itens[i], p=plano(x), arts=p.tipo==='reels'?[p.video,p.capa].filter(Boolean):a.artIds(x), md=[];
         for(var k=0;k<arts.length&&k<20;k++) md.push(await midiaPronta(arts[k]));
@@ -398,13 +420,14 @@
     if(!dona()||!sb()||!its.length) return null;
     if(S.rows===null){ carregar(); return {resumo:'Carregando…', corpo:'<p class="hint">Carregando…</p>'}; }
     if(S.erro) return {resumo:['Não consegui ler os agendamentos','warm'], corpo:'<p class="hint">'+esc(S.erro)+'</p><div class="row"><button class="btn" data-pub="reload">Tentar de novo</button></div>'};
+    if(!conta.ok) return {resumo:conta.erro?['Agendamento travado','warm']:'Conferindo…', corpo:contaAviso()};
     diaEstado(d);
     var tipo=its[0].kind, story=ehStory(tipo), L=diaLista(its,tipo), livres=L.filter(function(o){ return !o.trava; }), on=L.filter(function(o){ return o.on; }).length, busy=S.busy['dia'];
-    if(livres.some(function(o){ return o.p.tipo==='reels'; })&&!S.yt) ytStatus();
+    if(!GE&&livres.some(function(o){ return o.p.tipo==='reels'; })&&!S.yt) ytStatus();
     var rd=diaRedes(L,tipo), comYt=livres.some(ytCabe);
     var ja=L.filter(function(o){ return doItem(o.it.id).length||porFora(o.it); }).length;
     var res=on?qtd(on,tipo)+(on===1?' pronto para sair sozinho':' prontos para sair sozinhos'):ja===L.length?(L.length===1?L[0].trava:'Todos já agendados'):L.length===1&&L[0].trava?L[0].trava:livres.length?'Escolha quais agendar':'Nenhum pronto para agendar';
-    var h=L.map(function(o){
+    var h=(GE?'<p class="txt sm">Sai no <b>'+esc(CONTA)+'</b></p>':'')+L.map(function(o){
       var nome=story?(o.it.seq?o.it.seq+' ':'Story ')+(o.it.of>1?o.it.n+' de '+o.it.of:''):(TIPO[o.p.tipo]||o.it.formato||'Post');
       return '<label style="display:flex;gap:10px;align-items:flex-start;padding:8px 0'+(o.trava?';opacity:.65':'')+'"><input type="checkbox" data-pubdia="'+esc(o.it.id)+'"'+(o.on?' checked':'')+(o.trava||busy?' disabled':'')+' style="margin-top:3px">'
         +'<span style="min-width:0"><b>'+esc((o.hora?o.hora+' · ':'')+nome)+'</b><small style="display:block;color:var(--muted)">'+esc([String((story?o.it.copy:o.it.tema)||'').replace(/\s+/g,' ').slice(0,60),o.nota].filter(Boolean).join(' · '))+'</small></span></label>';
@@ -432,7 +455,7 @@
         (story?md.map(function(m){ return [m]; }):[md]).forEach(function(g,j){ redes.forEach(function(rede){
           if(rede==='facebook'&&o.p.semFb) return;
           rows.push({item_id:x.id, rede:rede, tipo:o.p.tipo, midias:g, legenda:story?null:(x.legenda||''), quando:quando,
-            grupo:story?'seq:'+x.date+':'+(x.seq||x.id):null, ordem:story?posSeq(x)*10+j:0}); }); });
+            grupo:story?(GE?'gestao:':'')+'seq:'+x.date+':'+(x.seq||x.id):null, ordem:story?posSeq(x)*10+j:0}); }); });
         if(rd.youtube&&ytCabe(o)) rows.push(ytLinhaPadrao(x,[md[0]]));
       }
       S.busy['dia']='Agendando…'; redraw();
@@ -447,13 +470,13 @@
   function nomeItem(id){
     var a=A(), it=a&&a.itemById(id); if(it&&it.kind==='feed') return it.tema||it.formato||'Post';
     if(it) return (it.seq||'Story')+(it.of>1?' '+it.n+' de '+it.of:'');
-    var m=String(id).match(/^[a-z]_(\d{4})-(\d\d)-(\d\d)_(.*)$/); if(!m) return String(id);
+    var m=String(id).match(/^g?[a-z]_(\d{4})-(\d\d)-(\d\d)_(.*)$/); if(!m) return String(id);
     var t=m[4].replace(/-/g,' ').replace(/_(\d+)$/,' $1'); return (/^\d+$/.test(t)?'Post':t.charAt(0).toUpperCase()+t.slice(1))+' de '+m[3]+'/'+m[2];
   }
   /* O item saiu da planilha ou mudou de data (o id muda junto), mas o agendamento antigo continua na fila. */
   function orfao(r){
     var a=A(); if(r.status!=='pendente'||!a.temMes||a.itemById(r.item_id)) return false;
-    return a.temMes(r.item_id.slice(2,9));
+    return a.temMes(r.item_id.replace(/^g/,'').slice(2,9));
   }
   async function carregarAud(){
     if(S.audBusy||!sb()||!dona()) return; S.audBusy=true;
@@ -462,7 +485,7 @@
       var q=await Promise.all([sb().from('ig_auditoria').select('*').eq('id',1).maybeSingle(),
         sb().from('ig_meta_midias').select('*').gte('quando',new Date(Date.now()-10*864e5).toISOString()).order('quando',{ascending:false}).limit(300)]);
       q.forEach(function(r){ if(r.error) throw r.error; });
-      S.aud={em:q[0].data&&q[0].data.conferido_em, erros:(q[0].data&&q[0].data.erros)||[], noAr:q[1].data||[], lido:Date.now()};
+      S.aud={em:q[0].data&&q[0].data.conferido_em, erros:((q[0].data&&q[0].data.erros)||[]).filter(function(e){ return (e.indexOf('gestao:')===0)===GE; }).map(function(e){ return e.replace(/^gestao:/,''); }), noAr:meuNoAr(q[1].data||[]), lido:Date.now()};
       await conferirPorFora();
     }catch(e){ S.aud={erro:e.message||String(e), erros:[], noAr:[], lido:Date.now()}; }
     finally{ S.audBusy=false; redraw(); }
@@ -561,6 +584,7 @@
     var el=e.target.closest&&e.target.closest('[data-pub]'); if(!el) return;
     var a=A(); if(!a) return; var act=el.dataset.pub, it=el.dataset.id&&a.itemById(el.dataset.id);
     if(act==='reload'){ carregar(); return; }
+    if(act==='conta'){ conta={ok:!GE}; redraw(); return; }
     if(act==='diago'){ agendarDia(el.dataset.tipo); return; }
     if(act==='ytgo'&&it){ ytSozinho(it); return; }
     if(act==='ytcon'){ try{ location.href=(await ytChamar('iniciar')).url; }catch(e2){ a.toast('Não consegui abrir o Google: '+(e2.message||e2)); } return; }

@@ -49,18 +49,28 @@ async function pedir(url: URL, init: RequestInit) {
   return j;
 }
 
+/** De quem é a linha. O app põe "g" na frente do id dos itens do Gestão de Estética (gf_..., gs_...); o resto é do Belle. */
+export type Perfil = "belle" | "gestao";
+export const perfilDe = (itemId: string): Perfil => /^g[fs]_/.test(itemId || "") ? "gestao" : "belle";
+const GESTAO_USER = "gestaodeestetica";
+
 export type Pagina = { id: string; token: string; igId: string };
-let paginaCache: Pagina | null = null;
-export async function pagina(): Promise<Pagina> {
-  if (paginaCache) return paginaCache;
+const paginaCache: Partial<Record<Perfil, Pagina>> = {};
+export async function pagina(perfil: Perfil): Promise<Pagina> {
+  const pronta = paginaCache[perfil];
+  if (pronta) return pronta;
   const r = await meta("GET", "me/accounts", { fields: "id,name,access_token,instagram_business_account{id,username}", limit: 100 });
   const ps = (r.data || []).filter((p: any) => p.instagram_business_account);
   if (!ps.length) throw new MetaErro("a chave não enxerga nenhuma página do Facebook com o Instagram da Belle ligado");
-  const p = ps.find((p: any) => p.instagram_business_account.id === IG_USER_ID)
-    || ps.find((p: any) => /belle/i.test(p.instagram_business_account.username || ""))
-    || ps[0];
-  paginaCache = { id: p.id, token: p.access_token, igId: p.instagram_business_account.id };
-  return paginaCache;
+  const user = (p: any) => String(p.instagram_business_account.username || "").toLowerCase();
+  // Cada perfil só usa a própria conta. O do Gestão nunca cai em outra: sem ela, a linha dá erro e nada é publicado.
+  const p = perfil === "gestao"
+    ? ps.find((p: any) => user(p) === GESTAO_USER)
+    : ps.find((p: any) => p.instagram_business_account.id === IG_USER_ID)
+      || ps.find((p: any) => /belle/.test(user(p)))
+      || ps.find((p: any) => user(p) !== GESTAO_USER);
+  if (!p) throw new MetaErro(perfil === "gestao" ? `a chave não alcança o Instagram @${GESTAO_USER}` : "a chave não alcança o Instagram do Belle");
+  return paginaCache[perfil] = { id: p.id, token: p.access_token, igId: p.instagram_business_account.id };
 }
 
-export const instagramId = async () => IG_USER_ID || (await pagina()).igId;
+export const instagramId = async (perfil: Perfil) => (perfil === "belle" && IG_USER_ID) || (await pagina(perfil)).igId;

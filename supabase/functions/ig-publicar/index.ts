@@ -9,9 +9,10 @@
 // Antes de publicar, confere se o mesmo conteúdo já está no ar (ver liberar) e, a cada 10 minutos, se o que
 // saiu está mesmo lá (ver _shared/auditoria.ts).
 // Capa do Reels: no Instagram vai junto (cover_url); no Facebook entra logo depois de publicar (ver porCapas).
+// Perfil: a linha do Gestão de Estética sai só no @gestaodeestetica, e a do Belle só no @bellesoftware (ver perfilDe em _shared/meta.ts).
 // YouTube: envia o vídeo do Reels como Short público (ver _shared/youtube.ts).
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2";
-import { instagramId, meta, metaArquivo, MetaErro, type Pagina, pagina } from "../_shared/meta.ts";
+import { instagramId, meta, metaArquivo, MetaErro, type Pagina, pagina, type Perfil, perfilDe } from "../_shared/meta.ts";
 import { auditar, Conferente, type Linha, type Midia } from "../_shared/auditoria.ts";
 import { publicarShort, YtErro } from "../_shared/youtube.ts";
 
@@ -98,7 +99,7 @@ async function igStatus(id: string): Promise<string> {
 
 /** Um passo do Instagram. Devolve "pronto" quando publicou, "esperando" quando o vídeo ainda processa. */
 async function passoInstagram(db: SupabaseClient, l: Linha, et: Record<string, any>, liberar: Liberar) {
-  const ig = await instagramId();
+  const ig = await instagramId(perfilDe(l.item_id));
   const leg = l.legenda || "";
   const url = (m: Midia) => linkAssinado(db, m.path);
 
@@ -162,7 +163,7 @@ async function fbVideo(pg: Pagina, rota: "video_reels" | "video_stories", arquiv
 }
 
 async function passoFacebook(db: SupabaseClient, l: Linha, et: Record<string, any>, liberar: Liberar) {
-  const pg = await pagina();
+  const pg = await pagina(perfilDe(l.item_id));
   const leg = l.legenda || "";
   const url = (m: Midia) => linkAssinado(db, m.path);
   let id = "";
@@ -211,7 +212,7 @@ async function porCapas(db: SupabaseClient): Promise<Record<string, string>> {
     const c = { ...l.etapa.capa_fb };
     const velha = Date.now() - Date.parse(l.publicado_em || l.quando) > CAPA_MAX_MIN * 60e3;
     try {
-      const pg = await pagina();
+      const pg = await pagina(perfilDe(l.item_id));
       const st = (await meta("GET", c.video, { fields: "status" }, pg.token)).status?.video_status;
       if (st === "ready") {
         const r = await fetch(await linkAssinado(db, l.midias[1].path), { signal: AbortSignal.timeout(30e3) }).catch(() => null);
@@ -239,6 +240,7 @@ async function porCapas(db: SupabaseClient): Promise<Record<string, string>> {
 
 async function passoYoutube(db: SupabaseClient, l: Linha, et: Record<string, any>, liberar: Liberar) {
   if (l.tipo !== "reels") throw new YtErro("só Reels vai para o YouTube Shorts");
+  if (perfilDe(l.item_id) !== "belle") throw new YtErro("o canal do YouTube ligado aqui é o do Belle");
   await liberar();
   return await publicarShort(db, {
     titulo: (l.titulo || "").trim() || "Belle Software", descricao: l.legenda || "", arquivo: await linkAssinado(db, l.midias[0].path),
@@ -311,6 +313,11 @@ Deno.serve(async (req) => {
   if (pedido?.acao === "conferir") {
     const r = await auditar(db, c);
     return resp(200, { ok: true, recente: !r, erros: r?.erros || [] });
+  }
+  // O app pergunta quais contas a chave alcança antes de liberar o botão do Gestão. Só leitura.
+  if (pedido?.acao === "perfis") {
+    const alcanca = (p: Perfil) => pagina(p).then(() => true, () => false);
+    return resp(200, { ok: true, perfis: { belle: await alcanca("belle"), gestao: await alcanca("gestao") } });
   }
   const agora = new Date().toISOString();
   const { data, error } = await db.from("ig_agendamentos").select("*")

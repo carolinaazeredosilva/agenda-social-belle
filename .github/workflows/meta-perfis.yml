@@ -1,0 +1,20 @@
+name: Conferir contas da Meta
+
+# Só leitura: diz se a chave de publicar alcança o Instagram do Belle e o do Gestão de Estética.
+# Rode pelo botão "Run workflow" depois de trocar a chave ou de mudar os acessos no Business Suite.
+on:
+  workflow_dispatch:
+  push:
+    paths: ['scripts/meta_perfis.py', '.github/workflows/meta-perfis.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/meta_perfis.py
+        env:
+          IG_PUBLICAR_TOKEN: ${{ secrets.IG_PUBLICAR_TOKEN }}

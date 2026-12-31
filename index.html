@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="belle-ver" content="20261231133756">
+<meta name="belle-ver" content="20261231152800">
 <title>Agenda Social Belle</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#A11176">
@@ -14,13 +14,13 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>try{var t=localStorage.getItem('belle_theme');if(t)document.documentElement.dataset.theme=t;}catch(_){}</script>
-<script src="config.js?v=20261231133756"></script>
+<script src="config.js?v=20261231152800"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=20261231133756"></script>
-<script src="respostas.js?v=20261231133756"></script>
-<script src="publicar.js?v=20261231133756"></script>
-<script src="evento.js?v=20261231133756"></script>
-<script src="gestor.js?v=20261231133756"></script>
+<script src="shim.js?v=20261231152800"></script>
+<script src="respostas.js?v=20261231152800"></script>
+<script src="publicar.js?v=20261231152800"></script>
+<script src="evento.js?v=20261231152800"></script>
+<script src="gestor.js?v=20261231152800"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Open+Sans:wght@400;600&display=swap">
 <style>
@@ -1424,7 +1424,7 @@ body.perfil-ge .in-tabs>*:not(#tab-fold):not(#tree),body.perfil-ge #tab-ideias{d
   async function horaAuto(){
     if(horaAutoBusy||!dbReady||!loaded||RO()) return; horaAutoBusy=true;
     try{
-      const t=todayIso(), list=feed.concat(stories).filter(x=>x.date>=t&&x.kind!=='destaque'&&statusOf(x)!=='Publicado'&&(!M(x.id).hora&&!M(x.id).horaAuto||M(x.id).horaAuto&&M(x.id).hora===M(x.id).horaAuto&&!alarmOk(x)&&statusOf(x)!=='Agendado'));
+      const t=todayIso(), list=feed.concat(stories).filter(x=>x.date>=t&&x.kind!=='destaque'&&statusOf(x)!=='Publicado'&&(!M(x.id).hora&&!M(x.id).horaAuto||M(x.id).horaAuto&&M(x.id).hora===M(x.id).horaAuto&&!alarmOk(x)&&(GE||statusOf(x)!=='Agendado')));
       let n=0; for(const x of list){ const h=suggestHora(x); if(!h||h===M(x.id).hora) continue; await saveItem(x.id,{hora:h,horaAuto:h},true); n++; }
       if(n){ renderAll(); toast(n===1?'1 publicação ganhou o horário sugerido':n+' publicações ganharam o horário sugerido'); }
     }catch(_){ }
@@ -1513,7 +1513,7 @@ body.perfil-ge .in-tabs>*:not(#tab-fold):not(#tree),body.perfil-ge #tab-ideias{d
     const m=M(it.id), st=statusOf(it), pub=st==='Publicado', ok=pub||st==='Agendado', fd=it.kind==='feed', na=artIds(it).length, arr=dOrd&&it.kind==='story'&&!RO(), on=dAb.has(it.id)&&!dOrd;
     const tit=fd?(it.tema||it.gancho||'Sem título'):stHead(it), corpo=(fd?it.gancho||it.tema:it.copy||it.sticker)||'Sem texto na planilha.', cop=fd?it.legenda:it.copy;
     const sub=[fd?esc(it.formato||'Feed'):'','<span class="'+(ok?'ok':'')+'">'+esc(st)+'</span>',comHora?(m.hora?esc(m.hora):'Sem horário'):''].concat(stickersOf(it.sticker).map(esc),
-      [na>1?na+' artes':!na&&m.semArte?'Repost':'',impUpd.has(it.id)&&!RO()?'<span class="warm">Arte nova na pasta</span>':'',!hasArt(it)&&!pub?'<span class="hot">Falta a arte</span>':'']).filter(Boolean).join(' · ');
+      [na>1?na+' artes':!na&&m.semArte?'Repost':'',impUpd.has(it.id)&&!RO()?'<span class="warm">Arte nova na pasta</span>':'',!hasArt(it)&&!pub&&!(GE&&ok)?'<span class="hot">Falta a arte</span>':'']).filter(Boolean).join(' · ');
     const txt='<span class="fx-x"><b>'+esc(tit)+'</b><small>'+sub+'</small></span>'+(na&&dOrd?thumbHTML(it):'');
     return '<div class="fx dr'+(it.kind==='story'?' st':'')+(na&&!dOrd?' ha':'')+'" data-id="'+esc(it.id)+'"><div class="fx-h">'
       +'<button class="ck" data-act="done" data-id="'+esc(it.id)+'" aria-pressed="'+ok+'" aria-label="'+(pub?st:ok?'Desmarcar agendado':'Marcar como agendado')+'" title="'+(pub?st:ok?'Agendado (toque para desmarcar)':'Marcar como agendado')+'">'+ic.check+'</button>'

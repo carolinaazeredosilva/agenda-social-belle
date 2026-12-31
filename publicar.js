@@ -159,6 +159,7 @@
   async function inserir(rows){
     if(!rows.every(function(r){ return meu(r.item_id)&&!(GE&&r.rede==='youtube'); })) throw new Error('esta peça é de outro perfil');
     if(!conta.ok) throw new Error('o acesso ao '+CONTA+' ainda não foi confirmado');
+    if(GE&&rows.some(function(r){ var x=A().itemById(r.item_id); return x&&porFora(x); })) throw new Error('já está programado no Business Suite');
     if(GE&&!confirm('Vai sair no '+CONTA+' (Gestão de Estética). Se já programou no Business Suite, sai duas vezes. Agendar?')) return false;
     var ids=rows.map(function(r){ return r.item_id; }).filter(function(x,i,a){ return a.indexOf(x)===i; });
     var desde=new Date(Date.now()-35*864e5).toISOString(), campos='item_id,rede,status,quando,publicado_em,legenda,midias';
@@ -277,6 +278,7 @@
       if(pend) h+='<p class="hint">A Agenda publica sozinha na hora marcada (até 1 minuto depois). Não aparece no Planner do Business Suite.</p>';
       return h;
     }
+    if(GE&&porFora(it)) return h+'<p class="txt sm">Já está programado no Business Suite. O botão fica travado aqui para não sair duas vezes.</p><p class="hint">Se tirou do Business Suite e quer agendar por aqui, mude a situação para Aprovado.</p>';
     var p=plano(it);
     if(p.nao) return h+'<p class="txt sm">'+esc(p.nao)+'</p>';
     if(!conta.ok) return h+contaAviso();
@@ -317,8 +319,8 @@
     if(pe.length) return 'Agendado para '+quandoTxt(pe[0].quando)+' · '+nomes(pe);
     if(L.some(function(r){ return r.status==='publicado'&&(r.conferencia||{}).ok===false; })) return ['Publicado, mas não está mais na rede','hot'];
     if(L.length) return 'Publicado · '+nomes(L);
-    var p=plano(it); if(p.nao&&!(p.curto&&porFora(it))) return p.curto||p.nao;
-    var st=A().statusOf(it); if(/^(Agendado|Publicado)$/.test(st)) return 'Já está como '+st;
+    var p=plano(it); if(p.nao&&!((p.curto||GE)&&porFora(it))) return p.curto||p.nao;
+    var st=A().statusOf(it); if(/^(Agendado|Publicado)$/.test(st)) return GE?'Já programado no Business Suite':'Já está como '+st;
     if(p.fig) return 'Tem '+p.fig+': postar à mão ou agendar só a arte';
     var rd=redesPadrao(it), h=A().M(it.id).hora;
     return [rd.instagram&&'Instagram',rd.facebook&&'Facebook'].filter(Boolean).join(' e ')+(h?', às '+h:', falta o horário');
@@ -394,7 +396,7 @@
     return its.filter(function(x){ return x.kind===tipo; }).map(function(x){
       var p=plano(x), L=doItem(x.id), st=a.statusOf(x), hora=a.M(x.id).hora||a.suggestHora(x)||'', o={it:x, p:p, hora:hora, fig:p.fig||''};
       if(L.length) o.trava=resumo(x);
-      else if(porFora(x)) o.trava='Já está como '+st;
+      else if(porFora(x)) o.trava=GE?'Já programado no Business Suite':'Já está como '+st;
       else if(p.nao) o.trava=p.curto||p.nao;
       else if(p.tipo==='reels'&&!p.capa) o.trava='Reels sem capa: coloque a imagem da capa na pasta e use Atualizar artes';
       else if(!hora) o.trava='Falta o horário';
